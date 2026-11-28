@@ -5,7 +5,6 @@ import emu.nebula.net.NetMsgId;
 import emu.nebula.proto.JointDrill2Apply.JointDrill2ApplyReq;
 import emu.nebula.proto.JointDrill2Apply.JointDrill2ApplyResp;
 import emu.nebula.net.HandlerId;
-import emu.nebula.Nebula;
 import emu.nebula.game.activity.type.JointDrillActivity;
 import emu.nebula.net.GameSession;
 
@@ -25,7 +24,7 @@ public class HandlerJointDrill2ApplyReq extends NetHandler {
         var req = JointDrill2ApplyReq.parseFrom(message);
         
         // Apply for joint drill stage
-        var change = activity.apply(req.getLevelId(), req.getBuildId(), req.getSimulate());
+        var change = activity.apply(req.getLevelId(), req.getBuildId(), req.getSimulate(), req.getBossHps(), req.getBossHpMaxes());
         
         if (change == null) {
             return session.encodeMsg(NetMsgId.joint_drill_2_apply_failed_ack);
@@ -33,7 +32,7 @@ public class HandlerJointDrill2ApplyReq extends NetHandler {
         
         // Create response packet
         var rsp = JointDrill2ApplyResp.newInstance()
-                .setStarTime(Nebula.getCurrentServerTime() + activity.getLevel().getBattleTime())
+                .setStarTime(activity.getRunStartTime())
                 .setChange(change.toProto());
         
         // Encode and send

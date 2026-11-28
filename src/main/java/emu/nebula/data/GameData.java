@@ -207,7 +207,11 @@ public class GameData {
     @Getter private static DataTable<TrialGroupDef> TrialGroupDataTable = new DataTable<>();
 
     // Activity: Joint Drill
+    @Getter private static DataTable<JointDrillControlDef> JointDrillControlDataTable = new DataTable<>();
+    @Getter private static DataTable<JointDrillLevelDef> JointDrillLevelDataTable = new DataTable<>();
     @Getter private static DataTable<JointDrill2LevelDef> JointDrill2LevelDataTable = new DataTable<>();
+    @Getter private static DataTable<JointDrillQuestDef> JointDrillQuestDataTable = new DataTable<>();
+    @Getter private static DataTable<JointDrillRankDef> JointDrillRankDataTable = new DataTable<>();
     
     // Activity: Levels
     @Getter private static DataTable<ActivityLevelsLevelDef> ActivityLevelsLevelDataTable = new DataTable<>();

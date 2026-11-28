@@ -3,7 +3,6 @@ package emu.nebula.server.handlers;
 import emu.nebula.net.NetHandler;
 import emu.nebula.net.NetMsgId;
 import emu.nebula.proto.JointDrill2Settle.JointDrill2SettleReq;
-import emu.nebula.proto.PublicJointDrill.JointDrillSettle;
 import emu.nebula.net.HandlerId;
 import emu.nebula.game.activity.type.JointDrillActivity;
 import emu.nebula.net.GameSession;
@@ -34,11 +33,7 @@ public class HandlerJointDrill2SettleReq extends NetHandler {
         session.getPlayer().getAchievementManager().handleClientEvents(req.getEvents());
         
         // Build response
-        var rsp = JointDrillSettle.newInstance()
-                .setFightScore(score.getFight())
-                .setDifficultyScore(score.getDifficulty())
-                .setHpScore(score.getHp())
-                .setChange(score.getChange().toProto());
+        var rsp = score.toProto();
         
         score.getRewards().toItemTemplateStream().forEach(rsp::addItems);
         
