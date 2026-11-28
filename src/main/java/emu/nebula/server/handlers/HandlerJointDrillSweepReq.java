@@ -37,6 +37,7 @@ public class HandlerJointDrillSweepReq extends NetHandler {
         
         // Create response packet
         var rsp = JointDrillSweepResp.newInstance()
+                .setScore(activity.getTotalScore())
                 .setChange(change.toProto());
         
         // Encode sweep rewards to proto

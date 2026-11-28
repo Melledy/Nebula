@@ -1,7 +1,9 @@
 package emu.nebula.game.activity;
 
+import emu.nebula.Nebula;
 import emu.nebula.game.GameContext;
 import emu.nebula.game.GameContextModule;
+import emu.nebula.game.jointdrill.JointDrillModule;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
 import lombok.Getter;
@@ -102,7 +104,14 @@ public class ActivityModule extends GameContextModule {
         this.activities.add(1011304);
         
         // ===== Joint Drills (Finale Echoing) =====
-        //this.activities.add(510003); // Causes soft lock in event screen
+        // Register one season at a time (configured or latest started) so the client does not
+        // list duplicate event entries or mix rankings across seasons.
+        int drillSeason = JointDrillModule.resolveSeason();
+
+        if (drillSeason > 0) {
+            this.activities.add(drillSeason);
+            Nebula.getLogger().info("Joint Drill season {} registered.", drillSeason);
+        }
         
         // ===== Etc Events =====
         

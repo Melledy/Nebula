@@ -151,9 +151,19 @@ public class ActivityManager extends PlayerManager implements GameDatabaseObject
     // Events
     
     public synchronized void onLogin() {
+        // Pay out any season that ended while the player was away, before the activity rolls over
+        Nebula.getGameContext().getJointDrillModule().checkSeasonPayout(this.getPlayer());
+
         for (var activity : this.getActivities().values()) {
             activity.onLogin();
         }
+    }
+
+    /**
+     * Daily reset hook, called once per player when the server day rolls over.
+     */
+    public synchronized void onDailyReset() {
+        Nebula.getGameContext().getJointDrillModule().checkSeasonPayout(this.getPlayer());
     }
 
     // Database

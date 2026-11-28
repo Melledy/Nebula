@@ -741,6 +741,9 @@ public class Player implements GameDatabaseObject {
         // Reset dorm dailies
         this.getDormManager().resetDailies();
         
+        // Pay out any season that ended since the last reset
+        this.getActivityManager().onDailyReset();
+
         // Check to reset weeklies
         if (resetWeekly) {
             // Add weekly boss entry item

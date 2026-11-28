@@ -2,6 +2,7 @@ package emu.nebula.data.resources;
 
 import emu.nebula.data.BaseDef;
 import emu.nebula.data.ResourceType;
+import emu.nebula.util.Utils;
 
 import lombok.Getter;
 
@@ -10,12 +11,12 @@ import lombok.Getter;
 public class ActivityDef extends BaseDef {
     private int Id;
     private int ActivityType;
-    //private String StartTime;
-    //private String EndTime;
+    private String StartTime;
+    private String EndTime;
     
     private transient emu.nebula.game.activity.ActivityType type;
-    //private transient long startTimeSec;
-    //private transient long endTimeSec;
+    private transient long startTimeSec;
+    private transient long endTimeSec;
     
     @Override
     public int getId() {
@@ -28,16 +29,7 @@ public class ActivityDef extends BaseDef {
         this.type = emu.nebula.game.activity.ActivityType.getByValue(this.ActivityType);
         
         // Parse start/end times
-        /*
-        if (this.StartTime != null) {
-            var start = OffsetDateTime.parse(this.StartTime);
-            this.startTimeSec = start.toEpochSecond();
-        }
-        
-        if (this.EndTime != null) {
-            var end = OffsetDateTime.parse(this.EndTime);
-            this.endTimeSec = end.toEpochSecond();
-        }
-        */
+        this.startTimeSec = Utils.dateToSeconds(this.StartTime);
+        this.endTimeSec = Utils.dateToSeconds(this.EndTime);
     }
 }

@@ -140,6 +140,14 @@ public class Config {
         public int dailyResetHour = 4;
         // Leaderboard for Boss Blitz refresh time in seconds.
         public int leaderboardRefreshTime = 60;
+        // Ignores the real Activity.json / JointDrillControl.json window and keeps the A Finale
+        // Echoing season open at all times.
+        public boolean finaleEchoingForceOpen = true;
+        // Which A Finale Echoing season to run. 0 = the newest season whose start time has passed.
+        // Accepts either the full control id (e.g. 510003) or the season number (e.g. 3).
+        public int finaleEchoingSeasonId = 0;
+        // Automatically unlocks all A Finale Echoing difficulty levels for the active season.
+        public boolean finaleEchoingUnlockAll = true;
         // The welcome mail to send when a player is created. Set to null to disable.
         public WelcomeMail welcomeMail = new WelcomeMail();
     }

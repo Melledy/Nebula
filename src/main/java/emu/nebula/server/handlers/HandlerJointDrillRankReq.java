@@ -20,32 +20,38 @@ public class HandlerJointDrillRankReq extends NetHandler {
             return session.encodeMsg(NetMsgId.joint_drill_rank_failed_ack);
         }
         
+        var module = Nebula.getGameContext().getJointDrillModule();
+
         // Build response
         var rsp = JointDrillRankInfo.newInstance()
                 .setLastRefreshTime(Nebula.getCurrentServerTime());
         
-        // Get self
-        var self = activity.getRankEntry();
-        
-        if (self != null) {
-            rsp.setSelf(self.toProto());
-        }
-        
         // Get ranking
-        var ranking = Nebula.getGameContext().getJointDrillModule().getRanking(activity.getId());
+        var ranking = module.getRanking(activity.getId());
+        var self = activity.getRankEntry();
+        boolean hasSelfRank = self != null && self.getActivityId() == activity.getId() && self.getScore() > 0;
         
+        int selfRank = 0;
+
         for (var entry : ranking) {
-            // Check self
-            if (self != null && self.getPlayerUid() == entry.getId()) {
-                rsp.getMutableSelf().setRank(entry.getRank());
+            if (hasSelfRank && self.getPlayerUid() == entry.getId()) {
+                selfRank = entry.getRank();
             }
-            
-            // Add to ranking
+
             rsp.addRank(entry);
         }
         
-        // Set total
-        rsp.setTotal(ranking.size());
+        // Include self row when the player has a score in this season
+        if (hasSelfRank) {
+            if (selfRank == 0) {
+                selfRank = module.getRankPosition(self.getPlayerUid(), activity.getId()).rank();
+            }
+
+            rsp.setSelf(self.toProto().setRank(selfRank));
+        }
+
+        // Set total ranked count
+        rsp.setTotal(module.getTotalRanked(activity.getId()));
         
         // Encode and send
         return session.encodeMsg(NetMsgId.joint_drill_rank_succeed_ack, rsp);
