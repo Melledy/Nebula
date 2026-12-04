@@ -17,6 +17,7 @@ import lombok.Getter;
 public class InfinityTowerLevelDef extends BaseDef {
     private int Id;
     private int DifficultyId;
+    private int Floor;
     private String BaseAwardPreview;
     
     private transient List<ItemRewardParam> rewards;

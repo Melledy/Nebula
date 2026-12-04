@@ -105,6 +105,11 @@ public class GameConstants {
     public static final int JOINT_DRILL_RANK_LIST_LIMIT = 50;
     public static final int JOINT_DRILL_MIN_RANK_DENOMINATOR = 100;
     public static final int JOINT_DRILL_SEASON_ID_PREFIX = 510000;
+
+    // Infinity Tower
+    public static final int INFINITY_TOWER_SEASON_PREV_LEVEL_ID = 11090;
+    public static final int INFINITY_TOWER_SEASON_STAGE_TYPE_HARD = 2;
+    public static final int INFINITY_TOWER_SEASON_BUILD_TYPE_TRIAL = 2;
     
     // Etc
     public static final int REFRESH_TYPE_DAILY = 1;

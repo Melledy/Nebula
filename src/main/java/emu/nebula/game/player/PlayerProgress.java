@@ -11,6 +11,7 @@ import emu.nebula.Nebula;
 import emu.nebula.data.GameData;
 import emu.nebula.data.resources.InfinityTowerLevelDef;
 import emu.nebula.database.GameDatabaseObject;
+import emu.nebula.game.infinitytower.InfinityTowerSeasonLog;
 import emu.nebula.game.tower.StarTowerNpcData;
 import emu.nebula.game.tower.StarTowerVitaData;
 import emu.nebula.game.tutorial.TutorialLevelLog;
@@ -53,7 +54,8 @@ public class PlayerProgress extends PlayerManager implements GameDatabaseObject 
     
     // Infinite Arena
     private Int2IntMap infinityTowerLog;
-    @Deprecated private Int2IntMap infinityArenaLog;
+    private Map<Integer, InfinityTowerSeasonLog> infinityTowerSeasonLog;
+    @Deprecated private Int2IntMap infinityArenaLog; // Old save format
     
     // Vampire Survivors
     private Map<Integer, VampireSurvivorLog> vampireLog;
@@ -87,6 +89,7 @@ public class PlayerProgress extends PlayerManager implements GameDatabaseObject 
         
         // Infinity Tower
         this.infinityTowerLog = new Int2IntOpenHashMap();
+        this.infinityTowerSeasonLog = new HashMap<>();
         
         // Vampire Survivor
         this.vampireLog = new HashMap<>();
@@ -349,6 +352,12 @@ public class PlayerProgress extends PlayerManager implements GameDatabaseObject 
         // Fix missing infinity tower log
         if (this.infinityTowerLog == null) {
             this.infinityTowerLog = new Int2IntOpenHashMap();
+            shouldSave = true;
+        }
+
+        // Fix missing infinity tower season log
+        if (this.infinityTowerSeasonLog == null) {
+            this.infinityTowerSeasonLog = new HashMap<>();
             shouldSave = true;
         }
         
