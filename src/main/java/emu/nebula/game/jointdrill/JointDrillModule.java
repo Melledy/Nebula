@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import emu.nebula.GameConstants;
 import emu.nebula.Nebula;
 import emu.nebula.data.GameData;
 import emu.nebula.data.resources.JointDrillRankDef;
@@ -16,17 +17,10 @@ import emu.nebula.game.player.Player;
 import emu.nebula.proto.JointDrillRank.JointDrillRankData;
 
 public class JointDrillModule extends GameContextModule {
-    private static final int RANK_LIST_LIMIT = 50;
-    private static final int MIN_RANK_DENOMINATOR = 100;
-    private static final int SEASON_ID_PREFIX = 510000;
-
     private int cachedActivityId;
     private int totalRanked;
     private long nextUpdate;
     private List<JointDrillRankData> ranking;
-
-    public record RankPosition(int rank, int total) {
-    }
     
     public JointDrillModule(GameContext context) {
         super(context);
@@ -39,11 +33,11 @@ public class JointDrillModule extends GameContextModule {
      * number like 3, if valid), or the newest season whose start time has already passed. Falls
      * back to the earliest season when every row is still in the future.
      */
-    public static int resolveSeason() {
+    public int resolveSeason() {
         int configured = Nebula.getConfig().getServerOptions().getFinaleEchoingSeasonId();
 
         if (configured > 0) {
-            int seasonId = configured < 10000 ? SEASON_ID_PREFIX + configured : configured;
+            int seasonId = configured < 10000 ? GameConstants.JOINT_DRILL_SEASON_ID_PREFIX + configured : configured;
 
             if (GameData.getJointDrillControlDataTable().get(seasonId) != null
                     && GameData.getActivityDataTable().get(seasonId) != null) {
@@ -84,7 +78,7 @@ public class JointDrillModule extends GameContextModule {
         return started > 0 ? started : any;
     }
 
-    public static long getChallengeStart(int seasonId) {
+    public long getChallengeStart(int seasonId) {
         var data = GameData.getActivityDataTable().get(seasonId);
         var control = GameData.getJointDrillControlDataTable().get(seasonId);
 
@@ -95,7 +89,7 @@ public class JointDrillModule extends GameContextModule {
         return data.getStartTimeSec() + control.getDrillStartTime();
     }
 
-    public static long getChallengeEnd(int seasonId) {
+    public long getChallengeEnd(int seasonId) {
         long start = getChallengeStart(seasonId);
         var control = GameData.getJointDrillControlDataTable().get(seasonId);
 
@@ -106,7 +100,7 @@ public class JointDrillModule extends GameContextModule {
         return start + control.getDrillDurationTime();
     }
 
-    public static boolean isSeasonEnded(int seasonId) {
+    public boolean isSeasonEnded(int seasonId) {
         long end = getChallengeEnd(seasonId);
 
         return end > 0 && Nebula.getCurrentServerTime() > end;
@@ -117,12 +111,12 @@ public class JointDrillModule extends GameContextModule {
      * Matches client logic: section = rank / max(totalRanked, 100), compared against RankLower
      * in basis points (1000 = top 10%, 10000 = top 100%).
      */
-    public static ItemParamMap getRankRewards(int rank, int totalRanked) {
+    public ItemParamMap getRankRewards(int rank, int totalRanked) {
         if (rank <= 0 || totalRanked <= 0) {
             return null;
         }
 
-        double sectionBps = (rank * 10000.0) / Math.max(totalRanked, MIN_RANK_DENOMINATOR);
+        double sectionBps = (rank * 10000.0) / Math.max(totalRanked, GameConstants.JOINT_DRILL_MIN_RANK_DENOMINATOR);
 
         JointDrillRankDef best = null;
 
@@ -261,7 +255,7 @@ public class JointDrillModule extends GameContextModule {
         
         this.totalRanked = ranked.size();
 
-        int limit = Math.min(ranked.size(), RANK_LIST_LIMIT);
+        int limit = Math.min(ranked.size(), GameConstants.JOINT_DRILL_RANK_LIST_LIMIT);
 
         for (int i = 0; i < limit; i++) {
             var entry = ranked.get(i);
@@ -271,5 +265,11 @@ public class JointDrillModule extends GameContextModule {
         
         this.cachedActivityId = activityId;
         this.nextUpdate = System.currentTimeMillis() + this.getRefreshTime();
+    }
+    
+    // Records
+
+    public record RankPosition(int rank, int total) {
+        
     }
 }

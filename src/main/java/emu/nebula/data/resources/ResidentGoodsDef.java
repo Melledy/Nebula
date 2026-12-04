@@ -3,6 +3,7 @@ package emu.nebula.data.resources;
 import emu.nebula.data.BaseDef;
 import emu.nebula.data.ResourceType;
 import emu.nebula.game.inventory.ItemParamMap;
+import emu.nebula.game.inventory.ShopCondition;
 import emu.nebula.game.player.Player;
 import emu.nebula.util.JsonUtils;
 import lombok.Getter;

@@ -8,17 +8,17 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 import dev.morphia.annotations.Entity;
+
 import emu.nebula.GameConstants;
 import emu.nebula.Nebula;
 import emu.nebula.data.GameData;
 import emu.nebula.data.resources.ActivityDef;
 import emu.nebula.data.resources.JointDrillControlDef;
-import emu.nebula.data.resources.JointDrillLevel;
 import emu.nebula.game.activity.ActivityManager;
 import emu.nebula.game.activity.GameActivity;
 import emu.nebula.game.inventory.ItemParamMap;
 import emu.nebula.game.jointdrill.JointDrillBuild;
-import emu.nebula.game.jointdrill.JointDrillModule;
+import emu.nebula.game.jointdrill.JointDrillLevelData;
 import emu.nebula.game.jointdrill.JointDrillQuest;
 import emu.nebula.game.jointdrill.JointDrillRankEntry;
 import emu.nebula.game.jointdrill.JointDrillScore;
@@ -30,11 +30,14 @@ import emu.nebula.proto.PublicJointDrill;
 import emu.nebula.proto.PublicJointDrill.JointDrillBossHp;
 import emu.nebula.proto.PublicJointDrill.JointDrillChar;
 import emu.nebula.proto.PublicJointDrill.JointDrillTeam;
+
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
 import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
 import it.unimi.dsi.fastutil.ints.Int2LongLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.ints.Int2LongMap;
+
 import lombok.Getter;
+
 import us.hebi.quickbuf.RepeatedMessage;
 
 @Getter
@@ -46,7 +49,7 @@ public class JointDrillActivity extends GameActivity {
     
     // Current run
     private transient JointDrillControlDef control;
-    private transient JointDrillLevel level;
+    private transient JointDrillLevelData level;
     private transient StarTowerBuild build;
     private transient boolean simulate;
     private transient long runStartTime;
@@ -170,7 +173,7 @@ public class JointDrillActivity extends GameActivity {
             return data.getEndTimeSec();
         }
 
-        long challengeEnd = JointDrillModule.getChallengeEnd(this.getId());
+        long challengeEnd = Nebula.getGameContext().getJointDrillModule().getChallengeEnd(this.getId());
 
         if (challengeEnd > 0) {
             return challengeEnd;
@@ -185,8 +188,8 @@ public class JointDrillActivity extends GameActivity {
         }
 
         long now = Nebula.getCurrentServerTime();
-        long start = JointDrillModule.getChallengeStart(this.getId());
-        long end = JointDrillModule.getChallengeEnd(this.getId());
+        long start = Nebula.getGameContext().getJointDrillModule().getChallengeStart(this.getId());
+        long end = Nebula.getGameContext().getJointDrillModule().getChallengeEnd(this.getId());
 
         if (start <= 0 || end <= 0) {
             return now >= this.getStartTime() && now < this.getEndTime();
@@ -207,7 +210,7 @@ public class JointDrillActivity extends GameActivity {
 
     // Levels
 
-    private boolean inSeasonGroup(JointDrillLevel level) {
+    private boolean inSeasonGroup(JointDrillLevelData level) {
         var control = this.getControl();
 
         return control == null || control.getDrillLevelGroupId() == level.getDrillLevelGroupId();
@@ -236,7 +239,7 @@ public class JointDrillActivity extends GameActivity {
         return ids;
     }
 
-    public JointDrillLevel getLevelData(int levelId) {
+    public JointDrillLevelData getLevelData(int levelId) {
         var control = this.getControl();
 
         if (control != null && control.isMode2()) {

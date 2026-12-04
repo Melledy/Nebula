@@ -53,10 +53,10 @@ public class GameContext implements Runnable {
         this.playerModule = new PlayerModule(this);
         this.gachaModule = new GachaModule(this);
         this.tutorialModule = new TutorialModule(this);
+        this.jointDrillModule = new JointDrillModule(this); // Needs to be before ActivityModule
         this.activityModule = new ActivityModule(this);
         this.scoreBossModule = new ScoreBossModule(this);
         this.traceHuntModule = new TraceHuntModule(this);
-        this.jointDrillModule = new JointDrillModule(this);
         this.banModule = new BanModule(this);
         this.payModule = new PayModule(this);
         

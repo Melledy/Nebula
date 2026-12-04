@@ -1,6 +1,7 @@
-package emu.nebula.data.resources;
+package emu.nebula.game.inventory;
 
 import emu.nebula.data.GameData;
+import emu.nebula.data.resources.ResidentGoodsDef;
 import emu.nebula.game.player.Player;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;

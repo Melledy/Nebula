@@ -43,7 +43,12 @@ public final class PlayerLogin {
     /**
      * <code>Harmonyos = 4;</code>
      */
-    Harmonyos("Harmonyos", 4);
+    Harmonyos("Harmonyos", 4),
+
+    /**
+     * <code>Steam = 5;</code>
+     */
+    Steam("Steam", 5);
 
     /**
      * <code>Unknown = 0;</code>
@@ -69,6 +74,11 @@ public final class PlayerLogin {
      * <code>Harmonyos = 4;</code>
      */
     public static final int Harmonyos_VALUE = 4;
+
+    /**
+     * <code>Steam = 5;</code>
+     */
+    public static final int Steam_VALUE = 5;
 
     private final String name;
 
@@ -123,7 +133,7 @@ public final class PlayerLogin {
     enum PlatformConverter implements ProtoEnum.EnumConverter<Platform> {
       INSTANCE;
 
-      private static final Platform[] lookup = new Platform[5];
+      private static final Platform[] lookup = new Platform[6];
 
       static {
         lookup[0] = Unknown;
@@ -131,6 +141,7 @@ public final class PlayerLogin {
         lookup[2] = Android;
         lookup[3] = PC;
         lookup[4] = Harmonyos;
+        lookup[5] = Steam;
       }
 
       @Override
@@ -153,6 +164,12 @@ public final class PlayerLogin {
           case 3: {
             if (ProtoUtil.isEqual("Ios", value)) {
               return Ios;
+            }
+            break;
+          }
+          case 5: {
+            if (ProtoUtil.isEqual("Steam", value)) {
+              return Steam;
             }
             break;
           }

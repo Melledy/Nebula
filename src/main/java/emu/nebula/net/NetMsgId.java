@@ -3,6 +3,8 @@ package emu.nebula.net;
 public class NetMsgId {
     public static final int none = 0;
 
+    public static final int infinity_tower_season_reset_notify = -10061;
+    public static final int infinity_tower_season_complete_notify = -10060;
     public static final int handbook_complete_notify = -10059;
     public static final int clear_all_activity_mathParkour_levels_notify = -10058;
     public static final int clear_all_activity_iceCream_levels_notify = -10057;
@@ -230,6 +232,9 @@ public class NetMsgId {
     public static final int char_affinity_gift_send_req = 2328;
     public static final int char_affinity_gift_send_succeed_ack = 2329;
     public static final int char_affinity_gift_send_failed_ack = 2330;
+    public static final int char_advance_auto_req = 2331;
+    public static final int char_advance_auto_succeed_ack = 2332;
+    public static final int char_advance_auto_failed_ack = 2333;
     public static final int char_dating_landmark_select_req = 2401;
     public static final int char_dating_landmark_select_succeed_ack = 2402;
     public static final int char_dating_landmark_select_failed_ack = 2403;
@@ -293,6 +298,9 @@ public class NetMsgId {
     public static final int disc_all_limit_break_req = 3131;
     public static final int disc_all_limit_break_succeed_ack = 3132;
     public static final int disc_all_limit_break_failed_ack = 3133;
+    public static final int disc_promote_auto_req = 3134;
+    public static final int disc_promote_auto_succeed_ack = 3135;
+    public static final int disc_promote_auto_failed_ack = 3136;
     public static final int agent_apply_req = 3301;
     public static final int agent_apply_succeed_ack = 3302;
     public static final int agent_apply_failed_ack = 3303;
@@ -509,6 +517,12 @@ public class NetMsgId {
     public static final int mall_activity_order_req = 5134;
     public static final int mall_activity_order_succeed_ack = 5135;
     public static final int mall_activity_order_failed_ack = 5136;
+    public static final int mall_custom_package_list_req = 5137;
+    public static final int mall_custom_package_list_succeed_ack = 5138;
+    public static final int mall_custom_package_list_failed_ack = 5139;
+    public static final int mall_custom_package_order_req = 5140;
+    public static final int mall_custom_package_order_succeed_ack = 5141;
+    public static final int mall_custom_package_order_failed_ack = 5142;
     public static final int trace_hunt_info_req = 5201;
     public static final int trace_hunt_info_succeed_ack = 5202;
     public static final int trace_hunt_info_failed_ack = 5203;
@@ -527,6 +541,12 @@ public class NetMsgId {
     public static final int trace_hunt_trace_req = 5216;
     public static final int trace_hunt_trace_succeed_ack = 5217;
     public static final int trace_hunt_trace_failed_ack = 5218;
+    public static final int trace_hunt_npc_settle_req = 5222;
+    public static final int trace_hunt_npc_settle_succeed_ack = 5223;
+    public static final int trace_hunt_npc_settle_failed_ack = 5224;
+    public static final int trace_hunt_sweep_req = 5225;
+    public static final int trace_hunt_sweep_succeed_ack = 5226;
+    public static final int trace_hunt_sweep_failed_ack = 5227;
     public static final int soldier_apply_req = 5301;
     public static final int soldier_apply_succeed_ack = 5302;
     public static final int soldier_apply_failed_ack = 5303;
@@ -726,6 +746,9 @@ public class NetMsgId {
     public static final int week_boss_settle_req = 7413;
     public static final int week_boss_settle_succeed_ack = 7414;
     public static final int week_boss_settle_failed_ack = 7415;
+    public static final int week_boss_sweep_req = 7416;
+    public static final int week_boss_sweep_succeed_ack = 7417;
+    public static final int week_boss_sweep_failed_ack = 7418;
     public static final int tutorial_level_settle_req = 7501;
     public static final int tutorial_level_settle_succeed_ack = 7502;
     public static final int tutorial_level_settle_failed_ack = 7503;
@@ -738,6 +761,21 @@ public class NetMsgId {
     public static final int story_set_reward_receive_req = 7604;
     public static final int story_set_reward_receive_succeed_ack = 7605;
     public static final int story_set_reward_receive_failed_ack = 7606;
+    public static final int infinity_tower_season_info_req = 7701;
+    public static final int infinity_tower_season_info_succeed_ack = 7702;
+    public static final int infinity_tower_season_info_failed_ack = 7703;
+    public static final int infinity_tower_season_level_apply_req = 7704;
+    public static final int infinity_tower_season_level_apply_succeed_ack = 7705;
+    public static final int infinity_tower_season_level_apply_failed_ack = 7706;
+    public static final int infinity_tower_season_level_settle_req = 7707;
+    public static final int infinity_tower_season_level_settle_succeed_ack = 7708;
+    public static final int infinity_tower_season_level_settle_failed_ack = 7709;
+    public static final int infinity_tower_season_stage_star_reward_receive_req = 7710;
+    public static final int infinity_tower_season_stage_star_reward_receive_succeed_ack = 7711;
+    public static final int infinity_tower_season_stage_star_reward_receive_failed_ack = 7712;
+    public static final int infinity_tower_season_star_reward_receive_req = 7713;
+    public static final int infinity_tower_season_star_reward_receive_succeed_ack = 7714;
+    public static final int infinity_tower_season_star_reward_receive_failed_ack = 7715;
     public static final int energy_buy_req = 8001;
     public static final int energy_buy_succeed_ack = 8002;
     public static final int energy_buy_failed_ack = 8003;
@@ -948,6 +986,9 @@ public class NetMsgId {
     public static final int activity_share_reward_receive_req = 9210;
     public static final int activity_share_reward_receive_succeed_ack = 9211;
     public static final int activity_share_reward_receive_failed_ack = 9212;
+    public static final int phone_set_dating_top_req = 9213;
+    public static final int phone_set_dating_top_succeed_ack = 9214;
+    public static final int phone_set_dating_top_failed_ack = 9215;
     public static final int talent_unlock_req = 9301;
     public static final int talent_unlock_succeed_ack = 9302;
     public static final int talent_unlock_failed_ack = 9303;

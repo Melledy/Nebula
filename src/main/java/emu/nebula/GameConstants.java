@@ -7,7 +7,7 @@ import emu.nebula.game.inventory.ItemParamMap;
 import emu.nebula.util.WeightedList;
 
 public class GameConstants {
-    public static final String VERSION = "2.1.0";
+    public static final String VERSION = "2.2.0";
     public static int DATA_VERSION = 0;
     
     public static final ZoneId UTC_ZONE = ZoneId.of("UTC");
@@ -100,6 +100,11 @@ public class GameConstants {
     public static final int DORM_BLOCKS_CONVERT_PROP = 1;
     public static final int DORM_DEFAULT_ROOM_ID = 701001;
     public static final int DORM_MAX_NAME_LENGTH = 20;
+    
+    // Joint Drill
+    public static final int JOINT_DRILL_RANK_LIST_LIMIT = 50;
+    public static final int JOINT_DRILL_MIN_RANK_DENOMINATOR = 100;
+    public static final int JOINT_DRILL_SEASON_ID_PREFIX = 510000;
     
     // Etc
     public static final int REFRESH_TYPE_DAILY = 1;

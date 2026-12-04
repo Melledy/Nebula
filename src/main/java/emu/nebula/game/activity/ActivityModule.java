@@ -3,9 +3,10 @@ package emu.nebula.game.activity;
 import emu.nebula.Nebula;
 import emu.nebula.game.GameContext;
 import emu.nebula.game.GameContextModule;
-import emu.nebula.game.jointdrill.JointDrillModule;
+
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntList;
+
 import lombok.Getter;
 
 @Getter
@@ -98,15 +99,21 @@ public class ActivityModule extends GameContextModule {
         //this.activities.add(2010404);
         
         // The Brushstrokes of the Unknown
-        this.activities.add(1011301);
-        this.activities.add(1011302);
-        this.activities.add(1011303);
-        this.activities.add(1011304);
+        //this.activities.add(1011301);
+        //this.activities.add(1011302);
+        //this.activities.add(1011303);
+        //this.activities.add(1011304);
+        
+        // A Riot of Blooms, A Scent of Sweetbrew
+        this.activities.add(1011401);
+        this.activities.add(1011402);
+        this.activities.add(1011403);
+        this.activities.add(1011404);
         
         // ===== Joint Drills (Finale Echoing) =====
         // Register one season at a time (configured or latest started) so the client does not
         // list duplicate event entries or mix rankings across seasons.
-        int drillSeason = JointDrillModule.resolveSeason();
+        int drillSeason = context.getJointDrillModule().resolveSeason();
 
         if (drillSeason > 0) {
             this.activities.add(drillSeason);
@@ -116,9 +123,8 @@ public class ActivityModule extends GameContextModule {
         // ===== Etc Events =====
         
         // Trial activities
-        this.activities.add(700133);
-        this.activities.add(700134);
-        this.activities.add(700135);
+        this.activities.add(700136);
+        this.activities.add(700137);
         
         // Tower defense activity
         //this.activities.add(102002); // Missing image on client - probably removed

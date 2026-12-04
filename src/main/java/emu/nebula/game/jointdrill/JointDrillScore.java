@@ -1,6 +1,5 @@
 package emu.nebula.game.jointdrill;
 
-import emu.nebula.data.resources.JointDrillLevel;
 import emu.nebula.game.inventory.ItemParamMap;
 import emu.nebula.game.player.PlayerChangeInfo;
 import emu.nebula.proto.PublicJointDrill.JointDrillSettle;
@@ -28,7 +27,7 @@ public class JointDrillScore {
         this.rewards = new ItemParamMap();
     }
     
-    public void calculateScore(JointDrillLevel level, int time) {
+    public void calculateScore(JointDrillLevelData level, int time) {
         // Clamp time
         time = Math.max(time, 0);
         
@@ -44,7 +43,7 @@ public class JointDrillScore {
         this.total = this.difficulty + this.hp + this.fight;
     }
 
-    public void calculatePartialScore(JointDrillLevel level, long dealtHp, long totalHp) {
+    public void calculatePartialScore(JointDrillLevelData level, long dealtHp, long totalHp) {
         // Damage ratio, clamped to 0..1
         double ratio = 0D;
 

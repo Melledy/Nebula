@@ -36,7 +36,8 @@ public enum ActivityType {
     MailBind          (28),
     NewStory          (30),
     MallLogin         (31),
-    SignIn            (32);
+    SignIn            (32),
+    Gingerbread       (33);
 
     @Getter
     private final int value;

@@ -2,7 +2,6 @@ package emu.nebula.data.resources;
 
 import emu.nebula.data.BaseDef;
 import emu.nebula.data.ResourceType;
-import emu.nebula.data.RewardPreviewParser;
 import emu.nebula.game.instance.InstanceData;
 import emu.nebula.game.inventory.ItemRewardList;
 
@@ -36,6 +35,6 @@ public class ActivityLevelsLevelDef extends BaseDef implements InstanceData {
         this.rewards = new ItemRewardList();
         
         // Parse rewards
-        RewardPreviewParser.parse(this.CompleteRewardPreview, this.firstRewards, this.rewards);
+        this.parseRewards(this.CompleteRewardPreview, this.firstRewards, this.rewards);
     }
 }

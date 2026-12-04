@@ -11,6 +11,7 @@ import us.hebi.quickbuf.ProtoMessage;
 import us.hebi.quickbuf.ProtoSink;
 import us.hebi.quickbuf.ProtoSource;
 import us.hebi.quickbuf.RepeatedByte;
+import us.hebi.quickbuf.RepeatedInt;
 import us.hebi.quickbuf.RepeatedMessage;
 
 public final class PhoneContactsInfo {
@@ -24,6 +25,11 @@ public final class PhoneContactsInfo {
      * <code>optional bytes NextPackage = 2047;</code>
      */
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 2;</code>
+     */
+    private final RepeatedInt topDatingCharIds = RepeatedInt.newEmptyInstance();
 
     /**
      * <code>repeated .Contacts List = 1;</code>
@@ -120,11 +126,79 @@ public final class PhoneContactsInfo {
     }
 
     /**
+     * <code>repeated uint32 TopDatingCharIds = 2;</code>
+     * @return whether the topDatingCharIds field is set
+     */
+    public boolean hasTopDatingCharIds() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 2;</code>
+     * @return this
+     */
+    public PhoneContactsInfoResp clearTopDatingCharIds() {
+      bitField0_ &= ~0x00000002;
+      topDatingCharIds.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 2;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableTopDatingCharIds()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getTopDatingCharIds() {
+      return topDatingCharIds;
+    }
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 2;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableTopDatingCharIds() {
+      bitField0_ |= 0x00000002;
+      return topDatingCharIds;
+    }
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 2;</code>
+     * @param value the topDatingCharIds to add
+     * @return this
+     */
+    public PhoneContactsInfoResp addTopDatingCharIds(final int value) {
+      bitField0_ |= 0x00000002;
+      topDatingCharIds.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 2;</code>
+     * @param values the topDatingCharIds to add
+     * @return this
+     */
+    public PhoneContactsInfoResp addAllTopDatingCharIds(final int... values) {
+      bitField0_ |= 0x00000002;
+      topDatingCharIds.addAll(values);
+      return this;
+    }
+
+    /**
      * <code>repeated .Contacts List = 1;</code>
      * @return whether the list field is set
      */
     public boolean hasList() {
-      return (bitField0_ & 0x00000002) != 0;
+      return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
@@ -132,7 +206,7 @@ public final class PhoneContactsInfo {
      * @return this
      */
     public PhoneContactsInfoResp clearList() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000004;
       list.clear();
       return this;
     }
@@ -161,7 +235,7 @@ public final class PhoneContactsInfo {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.Contacts> getMutableList() {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       return list;
     }
 
@@ -171,7 +245,7 @@ public final class PhoneContactsInfo {
      * @return this
      */
     public PhoneContactsInfoResp addList(final Public.Contacts value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       list.add(value);
       return this;
     }
@@ -182,7 +256,7 @@ public final class PhoneContactsInfo {
      * @return this
      */
     public PhoneContactsInfoResp addAllList(final Public.Contacts... values) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       list.addAll(values);
       return this;
     }
@@ -193,6 +267,7 @@ public final class PhoneContactsInfo {
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         nextPackage.copyFrom(other.nextPackage);
+        topDatingCharIds.copyFrom(other.topDatingCharIds);
         list.copyFrom(other.list);
       }
       return this;
@@ -206,6 +281,9 @@ public final class PhoneContactsInfo {
       cachedSize = -1;
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasTopDatingCharIds()) {
+        getMutableTopDatingCharIds().addAll(other.topDatingCharIds);
       }
       if (other.hasList()) {
         getMutableList().addAll(other.list);
@@ -221,6 +299,7 @@ public final class PhoneContactsInfo {
       cachedSize = -1;
       bitField0_ = 0;
       nextPackage.clear();
+      topDatingCharIds.clear();
       list.clear();
       return this;
     }
@@ -233,6 +312,7 @@ public final class PhoneContactsInfo {
       cachedSize = -1;
       bitField0_ = 0;
       nextPackage.clear();
+      topDatingCharIds.clear();
       list.clearQuick();
       return this;
     }
@@ -248,6 +328,7 @@ public final class PhoneContactsInfo {
       PhoneContactsInfoResp other = (PhoneContactsInfoResp) o;
       return bitField0_ == other.bitField0_
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasTopDatingCharIds() || topDatingCharIds.equals(other.topDatingCharIds))
         && (!hasList() || list.equals(other.list));
     }
 
@@ -258,6 +339,12 @@ public final class PhoneContactsInfo {
         output.writeBytesNoTag(nextPackage);
       }
       if ((bitField0_ & 0x00000002) != 0) {
+        for (int i = 0; i < topDatingCharIds.length(); i++) {
+          output.writeRawByte((byte) 16);
+          output.writeUInt32NoTag(topDatingCharIds.array()[i]);
+        }
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
         for (int i = 0; i < list.length(); i++) {
           output.writeRawByte((byte) 10);
           output.writeMessageNoTag(list.get(i));
@@ -272,6 +359,9 @@ public final class PhoneContactsInfo {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       if ((bitField0_ & 0x00000002) != 0) {
+        size += (1 * topDatingCharIds.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(topDatingCharIds);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
         size += (1 * list.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(list);
       }
       return size;
@@ -289,6 +379,15 @@ public final class PhoneContactsInfo {
             input.readBytes(nextPackage);
             bitField0_ |= 0x00000001;
             tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // topDatingCharIds [packed=true]
+            input.readPackedUInt32(topDatingCharIds, tag);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
             if (tag != 10) {
               break;
             }
@@ -296,7 +395,7 @@ public final class PhoneContactsInfo {
           case 10: {
             // list
             tag = input.readRepeatedMessage(list, tag);
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000004;
             if (tag != 0) {
               break;
             }
@@ -311,6 +410,12 @@ public final class PhoneContactsInfo {
             tag = input.readTag();
             break;
           }
+          case 16: {
+            // topDatingCharIds [packed=false]
+            tag = input.readRepeatedUInt32(topDatingCharIds, tag);
+            bitField0_ |= 0x00000002;
+            break;
+          }
         }
       }
     }
@@ -322,6 +427,9 @@ public final class PhoneContactsInfo {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRepeatedUInt32(FieldNames.topDatingCharIds, topDatingCharIds);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
         output.writeRepeatedMessage(FieldNames.list, list);
       }
       output.endObject();
@@ -345,11 +453,22 @@ public final class PhoneContactsInfo {
             }
             break;
           }
+          case -903087902: {
+            if (input.isAtField(FieldNames.topDatingCharIds)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(topDatingCharIds);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case 2368702: {
             if (input.isAtField(FieldNames.list)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(list);
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -411,7 +530,865 @@ public final class PhoneContactsInfo {
     static class FieldNames {
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
+      static final FieldName topDatingCharIds = FieldName.forField("TopDatingCharIds");
+
       static final FieldName list = FieldName.forField("List");
+    }
+  }
+
+  /**
+   * Protobuf type {@code PhoneSetDatingTopReq}
+   */
+  public static final class PhoneSetDatingTopReq extends ProtoMessage<PhoneSetDatingTopReq> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 CharId = 1;</code>
+     */
+    private int charId;
+
+    /**
+     * <code>optional bool IsTop = 2;</code>
+     */
+    private boolean isTop;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private PhoneSetDatingTopReq() {
+    }
+
+    /**
+     * @return a new empty instance of {@code PhoneSetDatingTopReq}
+     */
+    public static PhoneSetDatingTopReq newInstance() {
+      return new PhoneSetDatingTopReq();
+    }
+
+    /**
+     * <code>optional uint32 CharId = 1;</code>
+     * @return whether the charId field is set
+     */
+    public boolean hasCharId() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 CharId = 1;</code>
+     * @return this
+     */
+    public PhoneSetDatingTopReq clearCharId() {
+      bitField0_ &= ~0x00000001;
+      charId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 CharId = 1;</code>
+     * @return the charId
+     */
+    public int getCharId() {
+      return charId;
+    }
+
+    /**
+     * <code>optional uint32 CharId = 1;</code>
+     * @param value the charId to set
+     * @return this
+     */
+    public PhoneSetDatingTopReq setCharId(final int value) {
+      bitField0_ |= 0x00000001;
+      charId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bool IsTop = 2;</code>
+     * @return whether the isTop field is set
+     */
+    public boolean hasIsTop() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bool IsTop = 2;</code>
+     * @return this
+     */
+    public PhoneSetDatingTopReq clearIsTop() {
+      bitField0_ &= ~0x00000002;
+      isTop = false;
+      return this;
+    }
+
+    /**
+     * <code>optional bool IsTop = 2;</code>
+     * @return the isTop
+     */
+    public boolean getIsTop() {
+      return isTop;
+    }
+
+    /**
+     * <code>optional bool IsTop = 2;</code>
+     * @param value the isTop to set
+     * @return this
+     */
+    public PhoneSetDatingTopReq setIsTop(final boolean value) {
+      bitField0_ |= 0x00000002;
+      isTop = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public PhoneSetDatingTopReq clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public PhoneSetDatingTopReq addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public PhoneSetDatingTopReq addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public PhoneSetDatingTopReq setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public PhoneSetDatingTopReq copyFrom(final PhoneSetDatingTopReq other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        charId = other.charId;
+        isTop = other.isTop;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public PhoneSetDatingTopReq mergeFrom(final PhoneSetDatingTopReq other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasCharId()) {
+        setCharId(other.charId);
+      }
+      if (other.hasIsTop()) {
+        setIsTop(other.isTop);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public PhoneSetDatingTopReq clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      charId = 0;
+      isTop = false;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public PhoneSetDatingTopReq clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof PhoneSetDatingTopReq)) {
+        return false;
+      }
+      PhoneSetDatingTopReq other = (PhoneSetDatingTopReq) o;
+      return bitField0_ == other.bitField0_
+        && (!hasCharId() || charId == other.charId)
+        && (!hasIsTop() || isTop == other.isTop)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(charId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeBoolNoTag(isTop);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(charId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2;
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public PhoneSetDatingTopReq mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // charId
+            charId = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // isTop
+            isTop = input.readBool();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.charId, charId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBool(FieldNames.isTop, isTop);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public PhoneSetDatingTopReq mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 2017200945: {
+            if (input.isAtField(FieldNames.charId)) {
+              if (!input.trySkipNullValue()) {
+                charId = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 70927275: {
+            if (input.isAtField(FieldNames.isTop)) {
+              if (!input.trySkipNullValue()) {
+                isTop = input.readBool();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public PhoneSetDatingTopReq clone() {
+      return new PhoneSetDatingTopReq().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static PhoneSetDatingTopReq parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new PhoneSetDatingTopReq(), data).checkInitialized();
+    }
+
+    public static PhoneSetDatingTopReq parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new PhoneSetDatingTopReq(), input).checkInitialized();
+    }
+
+    public static PhoneSetDatingTopReq parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new PhoneSetDatingTopReq(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating PhoneSetDatingTopReq messages
+     */
+    public static MessageFactory<PhoneSetDatingTopReq> getFactory() {
+      return PhoneSetDatingTopReqFactory.INSTANCE;
+    }
+
+    private enum PhoneSetDatingTopReqFactory implements MessageFactory<PhoneSetDatingTopReq> {
+      INSTANCE;
+
+      @Override
+      public PhoneSetDatingTopReq create() {
+        return PhoneSetDatingTopReq.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName charId = FieldName.forField("CharId");
+
+      static final FieldName isTop = FieldName.forField("IsTop");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code PhoneSetDatingTopResp}
+   */
+  public static final class PhoneSetDatingTopResp extends ProtoMessage<PhoneSetDatingTopResp> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 1;</code>
+     */
+    private final RepeatedInt topDatingCharIds = RepeatedInt.newEmptyInstance();
+
+    private PhoneSetDatingTopResp() {
+    }
+
+    /**
+     * @return a new empty instance of {@code PhoneSetDatingTopResp}
+     */
+    public static PhoneSetDatingTopResp newInstance() {
+      return new PhoneSetDatingTopResp();
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public PhoneSetDatingTopResp clearNextPackage() {
+      bitField0_ &= ~0x00000001;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000001;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public PhoneSetDatingTopResp addNextPackage(final byte value) {
+      bitField0_ |= 0x00000001;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public PhoneSetDatingTopResp addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public PhoneSetDatingTopResp setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 1;</code>
+     * @return whether the topDatingCharIds field is set
+     */
+    public boolean hasTopDatingCharIds() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 1;</code>
+     * @return this
+     */
+    public PhoneSetDatingTopResp clearTopDatingCharIds() {
+      bitField0_ &= ~0x00000002;
+      topDatingCharIds.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 1;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableTopDatingCharIds()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getTopDatingCharIds() {
+      return topDatingCharIds;
+    }
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 1;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableTopDatingCharIds() {
+      bitField0_ |= 0x00000002;
+      return topDatingCharIds;
+    }
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 1;</code>
+     * @param value the topDatingCharIds to add
+     * @return this
+     */
+    public PhoneSetDatingTopResp addTopDatingCharIds(final int value) {
+      bitField0_ |= 0x00000002;
+      topDatingCharIds.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 TopDatingCharIds = 1;</code>
+     * @param values the topDatingCharIds to add
+     * @return this
+     */
+    public PhoneSetDatingTopResp addAllTopDatingCharIds(final int... values) {
+      bitField0_ |= 0x00000002;
+      topDatingCharIds.addAll(values);
+      return this;
+    }
+
+    @Override
+    public PhoneSetDatingTopResp copyFrom(final PhoneSetDatingTopResp other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        nextPackage.copyFrom(other.nextPackage);
+        topDatingCharIds.copyFrom(other.topDatingCharIds);
+      }
+      return this;
+    }
+
+    @Override
+    public PhoneSetDatingTopResp mergeFrom(final PhoneSetDatingTopResp other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasTopDatingCharIds()) {
+        getMutableTopDatingCharIds().addAll(other.topDatingCharIds);
+      }
+      return this;
+    }
+
+    @Override
+    public PhoneSetDatingTopResp clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      topDatingCharIds.clear();
+      return this;
+    }
+
+    @Override
+    public PhoneSetDatingTopResp clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      topDatingCharIds.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof PhoneSetDatingTopResp)) {
+        return false;
+      }
+      PhoneSetDatingTopResp other = (PhoneSetDatingTopResp) o;
+      return bitField0_ == other.bitField0_
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasTopDatingCharIds() || topDatingCharIds.equals(other.topDatingCharIds));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        for (int i = 0; i < topDatingCharIds.length(); i++) {
+          output.writeRawByte((byte) 8);
+          output.writeUInt32NoTag(topDatingCharIds.array()[i]);
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += (1 * topDatingCharIds.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(topDatingCharIds);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public PhoneSetDatingTopResp mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 10) {
+              break;
+            }
+          }
+          case 10: {
+            // topDatingCharIds [packed=true]
+            input.readPackedUInt32(topDatingCharIds, tag);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+          case 8: {
+            // topDatingCharIds [packed=false]
+            tag = input.readRepeatedUInt32(topDatingCharIds, tag);
+            bitField0_ |= 0x00000002;
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRepeatedUInt32(FieldNames.topDatingCharIds, topDatingCharIds);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public PhoneSetDatingTopResp mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -903087902: {
+            if (input.isAtField(FieldNames.topDatingCharIds)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(topDatingCharIds);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public PhoneSetDatingTopResp clone() {
+      return new PhoneSetDatingTopResp().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static PhoneSetDatingTopResp parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new PhoneSetDatingTopResp(), data).checkInitialized();
+    }
+
+    public static PhoneSetDatingTopResp parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new PhoneSetDatingTopResp(), input).checkInitialized();
+    }
+
+    public static PhoneSetDatingTopResp parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new PhoneSetDatingTopResp(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating PhoneSetDatingTopResp messages
+     */
+    public static MessageFactory<PhoneSetDatingTopResp> getFactory() {
+      return PhoneSetDatingTopRespFactory.INSTANCE;
+    }
+
+    private enum PhoneSetDatingTopRespFactory implements MessageFactory<PhoneSetDatingTopResp> {
+      INSTANCE;
+
+      @Override
+      public PhoneSetDatingTopResp create() {
+        return PhoneSetDatingTopResp.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName topDatingCharIds = FieldName.forField("TopDatingCharIds");
     }
   }
 }

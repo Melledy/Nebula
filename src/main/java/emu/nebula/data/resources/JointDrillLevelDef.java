@@ -2,13 +2,14 @@ package emu.nebula.data.resources;
 
 import emu.nebula.data.BaseDef;
 import emu.nebula.data.ResourceType;
-import emu.nebula.data.RewardPreviewParser;
 import emu.nebula.game.inventory.ItemRewardList;
+import emu.nebula.game.jointdrill.JointDrillLevelData;
+
 import lombok.Getter;
 
 @Getter
 @ResourceType(name = "JointDrillLevel.json")
-public class JointDrillLevelDef extends BaseDef implements JointDrillLevel {
+public class JointDrillLevelDef extends BaseDef implements JointDrillLevelData {
     private int Id;
     private int DrillLevelGroupId;
     private int PreLevelId;
@@ -36,6 +37,6 @@ public class JointDrillLevelDef extends BaseDef implements JointDrillLevel {
         this.firstRewards = new ItemRewardList();
         this.rewards = new ItemRewardList();
 
-        RewardPreviewParser.parse(this.RewardPreview, this.firstRewards, this.rewards);
+        this.parseRewards(this.RewardPreview, this.firstRewards, this.rewards);
     }
 }

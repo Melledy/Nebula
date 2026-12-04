@@ -1,8 +1,8 @@
-package emu.nebula.data.resources;
+package emu.nebula.game.jointdrill;
 
 import emu.nebula.game.inventory.ItemRewardList;
 
-public interface JointDrillLevel {
+public interface JointDrillLevelData {
     int getId();
 
     int getDrillLevelGroupId();

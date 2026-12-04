@@ -34280,6 +34280,554 @@ public final class Public {
   }
 
   /**
+   * Protobuf type {@code BattlePassExp}
+   */
+  public static final class BattlePassExp extends ProtoMessage<BattlePassExp> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Lv = 2;</code>
+     */
+    private int lv;
+
+    /**
+     * <code>optional uint32 Exp = 3;</code>
+     */
+    private int exp;
+
+    /**
+     * <code>optional .ItemTpl Item = 1;</code>
+     */
+    private final ItemTpl item = ItemTpl.newInstance();
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private BattlePassExp() {
+    }
+
+    /**
+     * @return a new empty instance of {@code BattlePassExp}
+     */
+    public static BattlePassExp newInstance() {
+      return new BattlePassExp();
+    }
+
+    /**
+     * <code>optional uint32 Lv = 2;</code>
+     * @return whether the lv field is set
+     */
+    public boolean hasLv() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Lv = 2;</code>
+     * @return this
+     */
+    public BattlePassExp clearLv() {
+      bitField0_ &= ~0x00000001;
+      lv = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Lv = 2;</code>
+     * @return the lv
+     */
+    public int getLv() {
+      return lv;
+    }
+
+    /**
+     * <code>optional uint32 Lv = 2;</code>
+     * @param value the lv to set
+     * @return this
+     */
+    public BattlePassExp setLv(final int value) {
+      bitField0_ |= 0x00000001;
+      lv = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Exp = 3;</code>
+     * @return whether the exp field is set
+     */
+    public boolean hasExp() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Exp = 3;</code>
+     * @return this
+     */
+    public BattlePassExp clearExp() {
+      bitField0_ &= ~0x00000002;
+      exp = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Exp = 3;</code>
+     * @return the exp
+     */
+    public int getExp() {
+      return exp;
+    }
+
+    /**
+     * <code>optional uint32 Exp = 3;</code>
+     * @param value the exp to set
+     * @return this
+     */
+    public BattlePassExp setExp(final int value) {
+      bitField0_ |= 0x00000002;
+      exp = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .ItemTpl Item = 1;</code>
+     * @return whether the item field is set
+     */
+    public boolean hasItem() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional .ItemTpl Item = 1;</code>
+     * @return this
+     */
+    public BattlePassExp clearItem() {
+      bitField0_ &= ~0x00000004;
+      item.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .ItemTpl Item = 1;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableItem()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public ItemTpl getItem() {
+      return item;
+    }
+
+    /**
+     * <code>optional .ItemTpl Item = 1;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public ItemTpl getMutableItem() {
+      bitField0_ |= 0x00000004;
+      return item;
+    }
+
+    /**
+     * <code>optional .ItemTpl Item = 1;</code>
+     * @param value the item to set
+     * @return this
+     */
+    public BattlePassExp setItem(final ItemTpl value) {
+      bitField0_ |= 0x00000004;
+      item.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public BattlePassExp clearNextPackage() {
+      bitField0_ &= ~0x00000008;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000008;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public BattlePassExp addNextPackage(final byte value) {
+      bitField0_ |= 0x00000008;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public BattlePassExp addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000008;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public BattlePassExp setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000008;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public BattlePassExp copyFrom(final BattlePassExp other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        lv = other.lv;
+        exp = other.exp;
+        item.copyFrom(other.item);
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public BattlePassExp mergeFrom(final BattlePassExp other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasLv()) {
+        setLv(other.lv);
+      }
+      if (other.hasExp()) {
+        setExp(other.exp);
+      }
+      if (other.hasItem()) {
+        getMutableItem().mergeFrom(other.item);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public BattlePassExp clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      lv = 0;
+      exp = 0;
+      item.clear();
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public BattlePassExp clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      item.clearQuick();
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof BattlePassExp)) {
+        return false;
+      }
+      BattlePassExp other = (BattlePassExp) o;
+      return bitField0_ == other.bitField0_
+        && (!hasLv() || lv == other.lv)
+        && (!hasExp() || exp == other.exp)
+        && (!hasItem() || item.equals(other.item))
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(lv);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 24);
+        output.writeUInt32NoTag(exp);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 10);
+        output.writeMessageNoTag(item);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(lv);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(exp);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(item);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public BattlePassExp mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16: {
+            // lv
+            lv = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 24) {
+              break;
+            }
+          }
+          case 24: {
+            // exp
+            exp = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 10) {
+              break;
+            }
+          }
+          case 10: {
+            // item
+            input.readMessage(item);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.lv, lv);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.exp, exp);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeMessage(FieldNames.item, item);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public BattlePassExp mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 2474: {
+            if (input.isAtField(FieldNames.lv)) {
+              if (!input.trySkipNullValue()) {
+                lv = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 70141: {
+            if (input.isAtField(FieldNames.exp)) {
+              if (!input.trySkipNullValue()) {
+                exp = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2289459: {
+            if (input.isAtField(FieldNames.item)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(item);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public BattlePassExp clone() {
+      return new BattlePassExp().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static BattlePassExp parseFrom(final byte[] data) throws InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new BattlePassExp(), data).checkInitialized();
+    }
+
+    public static BattlePassExp parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new BattlePassExp(), input).checkInitialized();
+    }
+
+    public static BattlePassExp parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new BattlePassExp(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating BattlePassExp messages
+     */
+    public static MessageFactory<BattlePassExp> getFactory() {
+      return BattlePassExpFactory.INSTANCE;
+    }
+
+    private enum BattlePassExpFactory implements MessageFactory<BattlePassExp> {
+      INSTANCE;
+
+      @Override
+      public BattlePassExp create() {
+        return BattlePassExp.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName lv = FieldName.forField("Lv");
+
+      static final FieldName exp = FieldName.forField("Exp");
+
+      static final FieldName item = FieldName.forField("Item");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
    * Protobuf type {@code ChangeInfo}
    */
   public static final class ChangeInfo extends ProtoMessage<ChangeInfo> implements Cloneable {
@@ -90798,6 +91346,460 @@ public final class Public {
   }
 
   /**
+   * Protobuf type {@code TraceHuntBossCollectionDifficultyStar}
+   */
+  public static final class TraceHuntBossCollectionDifficultyStar extends ProtoMessage<TraceHuntBossCollectionDifficultyStar> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Difficulty = 1;</code>
+     */
+    private int difficulty;
+
+    /**
+     * <code>optional uint32 MaxStar = 2;</code>
+     */
+    private int maxStar;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private TraceHuntBossCollectionDifficultyStar() {
+    }
+
+    /**
+     * @return a new empty instance of {@code TraceHuntBossCollectionDifficultyStar}
+     */
+    public static TraceHuntBossCollectionDifficultyStar newInstance() {
+      return new TraceHuntBossCollectionDifficultyStar();
+    }
+
+    /**
+     * <code>optional uint32 Difficulty = 1;</code>
+     * @return whether the difficulty field is set
+     */
+    public boolean hasDifficulty() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Difficulty = 1;</code>
+     * @return this
+     */
+    public TraceHuntBossCollectionDifficultyStar clearDifficulty() {
+      bitField0_ &= ~0x00000001;
+      difficulty = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Difficulty = 1;</code>
+     * @return the difficulty
+     */
+    public int getDifficulty() {
+      return difficulty;
+    }
+
+    /**
+     * <code>optional uint32 Difficulty = 1;</code>
+     * @param value the difficulty to set
+     * @return this
+     */
+    public TraceHuntBossCollectionDifficultyStar setDifficulty(final int value) {
+      bitField0_ |= 0x00000001;
+      difficulty = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 MaxStar = 2;</code>
+     * @return whether the maxStar field is set
+     */
+    public boolean hasMaxStar() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 MaxStar = 2;</code>
+     * @return this
+     */
+    public TraceHuntBossCollectionDifficultyStar clearMaxStar() {
+      bitField0_ &= ~0x00000002;
+      maxStar = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 MaxStar = 2;</code>
+     * @return the maxStar
+     */
+    public int getMaxStar() {
+      return maxStar;
+    }
+
+    /**
+     * <code>optional uint32 MaxStar = 2;</code>
+     * @param value the maxStar to set
+     * @return this
+     */
+    public TraceHuntBossCollectionDifficultyStar setMaxStar(final int value) {
+      bitField0_ |= 0x00000002;
+      maxStar = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public TraceHuntBossCollectionDifficultyStar clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public TraceHuntBossCollectionDifficultyStar addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public TraceHuntBossCollectionDifficultyStar addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public TraceHuntBossCollectionDifficultyStar setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public TraceHuntBossCollectionDifficultyStar copyFrom(
+        final TraceHuntBossCollectionDifficultyStar other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        difficulty = other.difficulty;
+        maxStar = other.maxStar;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public TraceHuntBossCollectionDifficultyStar mergeFrom(
+        final TraceHuntBossCollectionDifficultyStar other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasDifficulty()) {
+        setDifficulty(other.difficulty);
+      }
+      if (other.hasMaxStar()) {
+        setMaxStar(other.maxStar);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public TraceHuntBossCollectionDifficultyStar clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      difficulty = 0;
+      maxStar = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public TraceHuntBossCollectionDifficultyStar clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof TraceHuntBossCollectionDifficultyStar)) {
+        return false;
+      }
+      TraceHuntBossCollectionDifficultyStar other = (TraceHuntBossCollectionDifficultyStar) o;
+      return bitField0_ == other.bitField0_
+        && (!hasDifficulty() || difficulty == other.difficulty)
+        && (!hasMaxStar() || maxStar == other.maxStar)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(difficulty);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(maxStar);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(difficulty);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(maxStar);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public TraceHuntBossCollectionDifficultyStar mergeFrom(final ProtoSource input) throws
+        IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // difficulty
+            difficulty = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // maxStar
+            maxStar = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.difficulty, difficulty);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.maxStar, maxStar);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public TraceHuntBossCollectionDifficultyStar mergeFrom(final JsonSource input) throws
+        IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -472001573: {
+            if (input.isAtField(FieldNames.difficulty)) {
+              if (!input.trySkipNullValue()) {
+                difficulty = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1786223178: {
+            if (input.isAtField(FieldNames.maxStar)) {
+              if (!input.trySkipNullValue()) {
+                maxStar = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public TraceHuntBossCollectionDifficultyStar clone() {
+      return new TraceHuntBossCollectionDifficultyStar().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static TraceHuntBossCollectionDifficultyStar parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new TraceHuntBossCollectionDifficultyStar(), data).checkInitialized();
+    }
+
+    public static TraceHuntBossCollectionDifficultyStar parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new TraceHuntBossCollectionDifficultyStar(), input).checkInitialized();
+    }
+
+    public static TraceHuntBossCollectionDifficultyStar parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new TraceHuntBossCollectionDifficultyStar(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating TraceHuntBossCollectionDifficultyStar messages
+     */
+    public static MessageFactory<TraceHuntBossCollectionDifficultyStar> getFactory() {
+      return TraceHuntBossCollectionDifficultyStarFactory.INSTANCE;
+    }
+
+    private enum TraceHuntBossCollectionDifficultyStarFactory implements MessageFactory<TraceHuntBossCollectionDifficultyStar> {
+      INSTANCE;
+
+      @Override
+      public TraceHuntBossCollectionDifficultyStar create() {
+        return TraceHuntBossCollectionDifficultyStar.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName difficulty = FieldName.forField("Difficulty");
+
+      static final FieldName maxStar = FieldName.forField("MaxStar");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
    * Protobuf type {@code TraceHuntBossCollection}
    */
   public static final class TraceHuntBossCollection extends ProtoMessage<TraceHuntBossCollection> implements Cloneable {
@@ -90822,6 +91824,11 @@ public final class Public {
      * <code>optional bytes NextPackage = 2047;</code>
      */
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .TraceHuntBossCollectionDifficultyStar DifficultyStars = 4;</code>
+     */
+    private final RepeatedMessage<TraceHuntBossCollectionDifficultyStar> difficultyStars = RepeatedMessage.newEmptyInstance(TraceHuntBossCollectionDifficultyStar.getFactory());
 
     private TraceHuntBossCollection() {
     }
@@ -91023,6 +92030,76 @@ public final class Public {
       return this;
     }
 
+    /**
+     * <code>repeated .TraceHuntBossCollectionDifficultyStar DifficultyStars = 4;</code>
+     * @return whether the difficultyStars field is set
+     */
+    public boolean hasDifficultyStars() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>repeated .TraceHuntBossCollectionDifficultyStar DifficultyStars = 4;</code>
+     * @return this
+     */
+    public TraceHuntBossCollection clearDifficultyStars() {
+      bitField0_ &= ~0x00000010;
+      difficultyStars.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .TraceHuntBossCollectionDifficultyStar DifficultyStars = 4;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDifficultyStars()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<TraceHuntBossCollectionDifficultyStar> getDifficultyStars() {
+      return difficultyStars;
+    }
+
+    /**
+     * <code>repeated .TraceHuntBossCollectionDifficultyStar DifficultyStars = 4;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<TraceHuntBossCollectionDifficultyStar> getMutableDifficultyStars() {
+      bitField0_ |= 0x00000010;
+      return difficultyStars;
+    }
+
+    /**
+     * <code>repeated .TraceHuntBossCollectionDifficultyStar DifficultyStars = 4;</code>
+     * @param value the difficultyStars to add
+     * @return this
+     */
+    public TraceHuntBossCollection addDifficultyStars(
+        final TraceHuntBossCollectionDifficultyStar value) {
+      bitField0_ |= 0x00000010;
+      difficultyStars.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .TraceHuntBossCollectionDifficultyStar DifficultyStars = 4;</code>
+     * @param values the difficultyStars to add
+     * @return this
+     */
+    public TraceHuntBossCollection addAllDifficultyStars(
+        final TraceHuntBossCollectionDifficultyStar... values) {
+      bitField0_ |= 0x00000010;
+      difficultyStars.addAll(values);
+      return this;
+    }
+
     @Override
     public TraceHuntBossCollection copyFrom(final TraceHuntBossCollection other) {
       cachedSize = other.cachedSize;
@@ -91032,6 +92109,7 @@ public final class Public {
         huntCount = other.huntCount;
         assistHuntCount = other.assistHuntCount;
         nextPackage.copyFrom(other.nextPackage);
+        difficultyStars.copyFrom(other.difficultyStars);
       }
       return this;
     }
@@ -91054,6 +92132,9 @@ public final class Public {
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
+      if (other.hasDifficultyStars()) {
+        getMutableDifficultyStars().addAll(other.difficultyStars);
+      }
       return this;
     }
 
@@ -91068,6 +92149,7 @@ public final class Public {
       huntCount = 0;
       assistHuntCount = 0;
       nextPackage.clear();
+      difficultyStars.clear();
       return this;
     }
 
@@ -91079,6 +92161,7 @@ public final class Public {
       cachedSize = -1;
       bitField0_ = 0;
       nextPackage.clear();
+      difficultyStars.clearQuick();
       return this;
     }
 
@@ -91095,7 +92178,8 @@ public final class Public {
         && (!hasId() || id == other.id)
         && (!hasHuntCount() || huntCount == other.huntCount)
         && (!hasAssistHuntCount() || assistHuntCount == other.assistHuntCount)
-        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasDifficultyStars() || difficultyStars.equals(other.difficultyStars));
     }
 
     @Override
@@ -91116,6 +92200,12 @@ public final class Public {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
+      if ((bitField0_ & 0x00000010) != 0) {
+        for (int i = 0; i < difficultyStars.length(); i++) {
+          output.writeRawByte((byte) 34);
+          output.writeMessageNoTag(difficultyStars.get(i));
+        }
+      }
     }
 
     @Override
@@ -91132,6 +92222,9 @@ public final class Public {
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += (1 * difficultyStars.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(difficultyStars);
       }
       return size;
     }
@@ -91175,6 +92268,14 @@ public final class Public {
             input.readBytes(nextPackage);
             bitField0_ |= 0x00000008;
             tag = input.readTag();
+            if (tag != 34) {
+              break;
+            }
+          }
+          case 34: {
+            // difficultyStars
+            tag = input.readRepeatedMessage(difficultyStars, tag);
+            bitField0_ |= 0x00000010;
             if (tag != 0) {
               break;
             }
@@ -91207,6 +92308,9 @@ public final class Public {
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRepeatedMessage(FieldNames.difficultyStars, difficultyStars);
       }
       output.endObject();
     }
@@ -91256,6 +92360,17 @@ public final class Public {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
                 bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2025115322: {
+            if (input.isAtField(FieldNames.difficultyStars)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(difficultyStars);
+                bitField0_ |= 0x00000010;
               }
             } else {
               input.skipUnknownField();
@@ -91322,6 +92437,8 @@ public final class Public {
       static final FieldName assistHuntCount = FieldName.forField("AssistHuntCount");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName difficultyStars = FieldName.forField("DifficultyStars");
     }
   }
 
@@ -102886,6 +104003,2412 @@ public final class Public {
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
       static final FieldName dormName = FieldName.forField("DormName");
+    }
+  }
+
+  /**
+   * Protobuf type {@code InfinityTowerSeason}
+   */
+  public static final class InfinityTowerSeason extends ProtoMessage<InfinityTowerSeason> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 SeasonId = 1;</code>
+     */
+    private int seasonId;
+
+    /**
+     * <code>optional uint32 StarRewards = 2;</code>
+     */
+    private int starRewards;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .InfinityTowerSeasonStage Stages = 3;</code>
+     */
+    private final RepeatedMessage<InfinityTowerSeasonStage> stages = RepeatedMessage.newEmptyInstance(InfinityTowerSeasonStage.getFactory());
+
+    private InfinityTowerSeason() {
+    }
+
+    /**
+     * @return a new empty instance of {@code InfinityTowerSeason}
+     */
+    public static InfinityTowerSeason newInstance() {
+      return new InfinityTowerSeason();
+    }
+
+    /**
+     * <code>optional uint32 SeasonId = 1;</code>
+     * @return whether the seasonId field is set
+     */
+    public boolean hasSeasonId() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 SeasonId = 1;</code>
+     * @return this
+     */
+    public InfinityTowerSeason clearSeasonId() {
+      bitField0_ &= ~0x00000001;
+      seasonId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 SeasonId = 1;</code>
+     * @return the seasonId
+     */
+    public int getSeasonId() {
+      return seasonId;
+    }
+
+    /**
+     * <code>optional uint32 SeasonId = 1;</code>
+     * @param value the seasonId to set
+     * @return this
+     */
+    public InfinityTowerSeason setSeasonId(final int value) {
+      bitField0_ |= 0x00000001;
+      seasonId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 StarRewards = 2;</code>
+     * @return whether the starRewards field is set
+     */
+    public boolean hasStarRewards() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 StarRewards = 2;</code>
+     * @return this
+     */
+    public InfinityTowerSeason clearStarRewards() {
+      bitField0_ &= ~0x00000002;
+      starRewards = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 StarRewards = 2;</code>
+     * @return the starRewards
+     */
+    public int getStarRewards() {
+      return starRewards;
+    }
+
+    /**
+     * <code>optional uint32 StarRewards = 2;</code>
+     * @param value the starRewards to set
+     * @return this
+     */
+    public InfinityTowerSeason setStarRewards(final int value) {
+      bitField0_ |= 0x00000002;
+      starRewards = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public InfinityTowerSeason clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public InfinityTowerSeason addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public InfinityTowerSeason addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public InfinityTowerSeason setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonStage Stages = 3;</code>
+     * @return whether the stages field is set
+     */
+    public boolean hasStages() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonStage Stages = 3;</code>
+     * @return this
+     */
+    public InfinityTowerSeason clearStages() {
+      bitField0_ &= ~0x00000008;
+      stages.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonStage Stages = 3;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableStages()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<InfinityTowerSeasonStage> getStages() {
+      return stages;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonStage Stages = 3;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<InfinityTowerSeasonStage> getMutableStages() {
+      bitField0_ |= 0x00000008;
+      return stages;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonStage Stages = 3;</code>
+     * @param value the stages to add
+     * @return this
+     */
+    public InfinityTowerSeason addStages(final InfinityTowerSeasonStage value) {
+      bitField0_ |= 0x00000008;
+      stages.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonStage Stages = 3;</code>
+     * @param values the stages to add
+     * @return this
+     */
+    public InfinityTowerSeason addAllStages(final InfinityTowerSeasonStage... values) {
+      bitField0_ |= 0x00000008;
+      stages.addAll(values);
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeason copyFrom(final InfinityTowerSeason other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        seasonId = other.seasonId;
+        starRewards = other.starRewards;
+        nextPackage.copyFrom(other.nextPackage);
+        stages.copyFrom(other.stages);
+      }
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeason mergeFrom(final InfinityTowerSeason other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasSeasonId()) {
+        setSeasonId(other.seasonId);
+      }
+      if (other.hasStarRewards()) {
+        setStarRewards(other.starRewards);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasStages()) {
+        getMutableStages().addAll(other.stages);
+      }
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeason clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      seasonId = 0;
+      starRewards = 0;
+      nextPackage.clear();
+      stages.clear();
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeason clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      stages.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof InfinityTowerSeason)) {
+        return false;
+      }
+      InfinityTowerSeason other = (InfinityTowerSeason) o;
+      return bitField0_ == other.bitField0_
+        && (!hasSeasonId() || seasonId == other.seasonId)
+        && (!hasStarRewards() || starRewards == other.starRewards)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasStages() || stages.equals(other.stages));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(seasonId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(starRewards);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        for (int i = 0; i < stages.length(); i++) {
+          output.writeRawByte((byte) 26);
+          output.writeMessageNoTag(stages.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(seasonId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(starRewards);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += (1 * stages.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(stages);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public InfinityTowerSeason mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // seasonId
+            seasonId = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // starRewards
+            starRewards = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 26) {
+              break;
+            }
+          }
+          case 26: {
+            // stages
+            tag = input.readRepeatedMessage(stages, tag);
+            bitField0_ |= 0x00000008;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.seasonId, seasonId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.starRewards, starRewards);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRepeatedMessage(FieldNames.stages, stages);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public InfinityTowerSeason mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 954575742: {
+            if (input.isAtField(FieldNames.seasonId)) {
+              if (!input.trySkipNullValue()) {
+                seasonId = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 208957522: {
+            if (input.isAtField(FieldNames.starRewards)) {
+              if (!input.trySkipNullValue()) {
+                starRewards = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1808627371: {
+            if (input.isAtField(FieldNames.stages)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(stages);
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeason clone() {
+      return new InfinityTowerSeason().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static InfinityTowerSeason parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new InfinityTowerSeason(), data).checkInitialized();
+    }
+
+    public static InfinityTowerSeason parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InfinityTowerSeason(), input).checkInitialized();
+    }
+
+    public static InfinityTowerSeason parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InfinityTowerSeason(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating InfinityTowerSeason messages
+     */
+    public static MessageFactory<InfinityTowerSeason> getFactory() {
+      return InfinityTowerSeasonFactory.INSTANCE;
+    }
+
+    private enum InfinityTowerSeasonFactory implements MessageFactory<InfinityTowerSeason> {
+      INSTANCE;
+
+      @Override
+      public InfinityTowerSeason create() {
+        return InfinityTowerSeason.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName seasonId = FieldName.forField("SeasonId");
+
+      static final FieldName starRewards = FieldName.forField("StarRewards");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName stages = FieldName.forField("Stages");
+    }
+  }
+
+  /**
+   * Protobuf type {@code InfinityTowerSeasonStage}
+   */
+  public static final class InfinityTowerSeasonStage extends ProtoMessage<InfinityTowerSeasonStage> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 StageId = 1;</code>
+     */
+    private int stageId;
+
+    /**
+     * <code>optional uint32 StarRewards = 2;</code>
+     */
+    private int starRewards;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevel Levels = 3;</code>
+     */
+    private final RepeatedMessage<InfinityTowerSeasonLevel> levels = RepeatedMessage.newEmptyInstance(InfinityTowerSeasonLevel.getFactory());
+
+    private InfinityTowerSeasonStage() {
+    }
+
+    /**
+     * @return a new empty instance of {@code InfinityTowerSeasonStage}
+     */
+    public static InfinityTowerSeasonStage newInstance() {
+      return new InfinityTowerSeasonStage();
+    }
+
+    /**
+     * <code>optional uint32 StageId = 1;</code>
+     * @return whether the stageId field is set
+     */
+    public boolean hasStageId() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 StageId = 1;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonStage clearStageId() {
+      bitField0_ &= ~0x00000001;
+      stageId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 StageId = 1;</code>
+     * @return the stageId
+     */
+    public int getStageId() {
+      return stageId;
+    }
+
+    /**
+     * <code>optional uint32 StageId = 1;</code>
+     * @param value the stageId to set
+     * @return this
+     */
+    public InfinityTowerSeasonStage setStageId(final int value) {
+      bitField0_ |= 0x00000001;
+      stageId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 StarRewards = 2;</code>
+     * @return whether the starRewards field is set
+     */
+    public boolean hasStarRewards() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 StarRewards = 2;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonStage clearStarRewards() {
+      bitField0_ &= ~0x00000002;
+      starRewards = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 StarRewards = 2;</code>
+     * @return the starRewards
+     */
+    public int getStarRewards() {
+      return starRewards;
+    }
+
+    /**
+     * <code>optional uint32 StarRewards = 2;</code>
+     * @param value the starRewards to set
+     * @return this
+     */
+    public InfinityTowerSeasonStage setStarRewards(final int value) {
+      bitField0_ |= 0x00000002;
+      starRewards = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonStage clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public InfinityTowerSeasonStage addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public InfinityTowerSeasonStage addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public InfinityTowerSeasonStage setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevel Levels = 3;</code>
+     * @return whether the levels field is set
+     */
+    public boolean hasLevels() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevel Levels = 3;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonStage clearLevels() {
+      bitField0_ &= ~0x00000008;
+      levels.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevel Levels = 3;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableLevels()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<InfinityTowerSeasonLevel> getLevels() {
+      return levels;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevel Levels = 3;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<InfinityTowerSeasonLevel> getMutableLevels() {
+      bitField0_ |= 0x00000008;
+      return levels;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevel Levels = 3;</code>
+     * @param value the levels to add
+     * @return this
+     */
+    public InfinityTowerSeasonStage addLevels(final InfinityTowerSeasonLevel value) {
+      bitField0_ |= 0x00000008;
+      levels.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevel Levels = 3;</code>
+     * @param values the levels to add
+     * @return this
+     */
+    public InfinityTowerSeasonStage addAllLevels(final InfinityTowerSeasonLevel... values) {
+      bitField0_ |= 0x00000008;
+      levels.addAll(values);
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonStage copyFrom(final InfinityTowerSeasonStage other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        stageId = other.stageId;
+        starRewards = other.starRewards;
+        nextPackage.copyFrom(other.nextPackage);
+        levels.copyFrom(other.levels);
+      }
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonStage mergeFrom(final InfinityTowerSeasonStage other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasStageId()) {
+        setStageId(other.stageId);
+      }
+      if (other.hasStarRewards()) {
+        setStarRewards(other.starRewards);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasLevels()) {
+        getMutableLevels().addAll(other.levels);
+      }
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonStage clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      stageId = 0;
+      starRewards = 0;
+      nextPackage.clear();
+      levels.clear();
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonStage clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      levels.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof InfinityTowerSeasonStage)) {
+        return false;
+      }
+      InfinityTowerSeasonStage other = (InfinityTowerSeasonStage) o;
+      return bitField0_ == other.bitField0_
+        && (!hasStageId() || stageId == other.stageId)
+        && (!hasStarRewards() || starRewards == other.starRewards)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasLevels() || levels.equals(other.levels));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(stageId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(starRewards);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        for (int i = 0; i < levels.length(); i++) {
+          output.writeRawByte((byte) 26);
+          output.writeMessageNoTag(levels.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(stageId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(starRewards);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += (1 * levels.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(levels);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public InfinityTowerSeasonStage mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // stageId
+            stageId = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // starRewards
+            starRewards = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 26) {
+              break;
+            }
+          }
+          case 26: {
+            // levels
+            tag = input.readRepeatedMessage(levels, tag);
+            bitField0_ |= 0x00000008;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.stageId, stageId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.starRewards, starRewards);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRepeatedMessage(FieldNames.levels, levels);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public InfinityTowerSeasonStage mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -232874855: {
+            if (input.isAtField(FieldNames.stageId)) {
+              if (!input.trySkipNullValue()) {
+                stageId = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 208957522: {
+            if (input.isAtField(FieldNames.starRewards)) {
+              if (!input.trySkipNullValue()) {
+                starRewards = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2022260337: {
+            if (input.isAtField(FieldNames.levels)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(levels);
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonStage clone() {
+      return new InfinityTowerSeasonStage().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static InfinityTowerSeasonStage parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new InfinityTowerSeasonStage(), data).checkInitialized();
+    }
+
+    public static InfinityTowerSeasonStage parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InfinityTowerSeasonStage(), input).checkInitialized();
+    }
+
+    public static InfinityTowerSeasonStage parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InfinityTowerSeasonStage(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating InfinityTowerSeasonStage messages
+     */
+    public static MessageFactory<InfinityTowerSeasonStage> getFactory() {
+      return InfinityTowerSeasonStageFactory.INSTANCE;
+    }
+
+    private enum InfinityTowerSeasonStageFactory implements MessageFactory<InfinityTowerSeasonStage> {
+      INSTANCE;
+
+      @Override
+      public InfinityTowerSeasonStage create() {
+        return InfinityTowerSeasonStage.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName stageId = FieldName.forField("StageId");
+
+      static final FieldName starRewards = FieldName.forField("StarRewards");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName levels = FieldName.forField("Levels");
+    }
+  }
+
+  /**
+   * Protobuf type {@code InfinityTowerSeasonLevel}
+   */
+  public static final class InfinityTowerSeasonLevel extends ProtoMessage<InfinityTowerSeasonLevel> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint64 BuildId = 2;</code>
+     */
+    private long buildId;
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     */
+    private int id;
+
+    /**
+     * <code>optional uint32 Score = 4;</code>
+     */
+    private int score;
+
+    /**
+     * <code>optional uint32 CostSeconds = 6;</code>
+     */
+    private int costSeconds;
+
+    /**
+     * <code>optional .BuildType BuildType = 3;</code>
+     */
+    private int buildType;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevelChar Chars = 5;</code>
+     */
+    private final RepeatedMessage<InfinityTowerSeasonLevelChar> chars = RepeatedMessage.newEmptyInstance(InfinityTowerSeasonLevelChar.getFactory());
+
+    private InfinityTowerSeasonLevel() {
+    }
+
+    /**
+     * @return a new empty instance of {@code InfinityTowerSeasonLevel}
+     */
+    public static InfinityTowerSeasonLevel newInstance() {
+      return new InfinityTowerSeasonLevel();
+    }
+
+    /**
+     * <code>optional uint64 BuildId = 2;</code>
+     * @return whether the buildId field is set
+     */
+    public boolean hasBuildId() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint64 BuildId = 2;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonLevel clearBuildId() {
+      bitField0_ &= ~0x00000001;
+      buildId = 0L;
+      return this;
+    }
+
+    /**
+     * <code>optional uint64 BuildId = 2;</code>
+     * @return the buildId
+     */
+    public long getBuildId() {
+      return buildId;
+    }
+
+    /**
+     * <code>optional uint64 BuildId = 2;</code>
+     * @param value the buildId to set
+     * @return this
+     */
+    public InfinityTowerSeasonLevel setBuildId(final long value) {
+      bitField0_ |= 0x00000001;
+      buildId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @return whether the id field is set
+     */
+    public boolean hasId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonLevel clearId() {
+      bitField0_ &= ~0x00000002;
+      id = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @return the id
+     */
+    public int getId() {
+      return id;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @param value the id to set
+     * @return this
+     */
+    public InfinityTowerSeasonLevel setId(final int value) {
+      bitField0_ |= 0x00000002;
+      id = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Score = 4;</code>
+     * @return whether the score field is set
+     */
+    public boolean hasScore() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Score = 4;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonLevel clearScore() {
+      bitField0_ &= ~0x00000004;
+      score = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Score = 4;</code>
+     * @return the score
+     */
+    public int getScore() {
+      return score;
+    }
+
+    /**
+     * <code>optional uint32 Score = 4;</code>
+     * @param value the score to set
+     * @return this
+     */
+    public InfinityTowerSeasonLevel setScore(final int value) {
+      bitField0_ |= 0x00000004;
+      score = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 CostSeconds = 6;</code>
+     * @return whether the costSeconds field is set
+     */
+    public boolean hasCostSeconds() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional uint32 CostSeconds = 6;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonLevel clearCostSeconds() {
+      bitField0_ &= ~0x00000008;
+      costSeconds = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 CostSeconds = 6;</code>
+     * @return the costSeconds
+     */
+    public int getCostSeconds() {
+      return costSeconds;
+    }
+
+    /**
+     * <code>optional uint32 CostSeconds = 6;</code>
+     * @param value the costSeconds to set
+     * @return this
+     */
+    public InfinityTowerSeasonLevel setCostSeconds(final int value) {
+      bitField0_ |= 0x00000008;
+      costSeconds = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .BuildType BuildType = 3;</code>
+     * @return whether the buildType field is set
+     */
+    public boolean hasBuildType() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>optional .BuildType BuildType = 3;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonLevel clearBuildType() {
+      bitField0_ &= ~0x00000010;
+      buildType = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional .BuildType BuildType = 3;</code>
+     * @return the buildType
+     */
+    public BuildType getBuildType() {
+      return BuildType.forNumber(buildType);
+    }
+
+    /**
+     * Gets the value of the internal enum store. The result is
+     * equivalent to {@link InfinityTowerSeasonLevel#getBuildType()}.getNumber().
+     *
+     * @return numeric wire representation
+     */
+    public int getBuildTypeValue() {
+      return buildType;
+    }
+
+    /**
+     * Sets the value of the internal enum store. This does not
+     * do any validity checks, so be sure to use appropriate value
+     * constants from {@link BuildType}. Setting an invalid value
+     * can cause {@link InfinityTowerSeasonLevel#getBuildType()} to return null
+     *
+     * @param value the numeric wire value to set
+     * @return this
+     */
+    public InfinityTowerSeasonLevel setBuildTypeValue(final int value) {
+      bitField0_ |= 0x00000010;
+      buildType = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .BuildType BuildType = 3;</code>
+     * @param value the buildType to set
+     * @return this
+     */
+    public InfinityTowerSeasonLevel setBuildType(final BuildType value) {
+      bitField0_ |= 0x00000010;
+      buildType = value.getNumber();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000020) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonLevel clearNextPackage() {
+      bitField0_ &= ~0x00000020;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000020;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public InfinityTowerSeasonLevel addNextPackage(final byte value) {
+      bitField0_ |= 0x00000020;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public InfinityTowerSeasonLevel addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000020;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public InfinityTowerSeasonLevel setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000020;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevelChar Chars = 5;</code>
+     * @return whether the chars field is set
+     */
+    public boolean hasChars() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevelChar Chars = 5;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonLevel clearChars() {
+      bitField0_ &= ~0x00000040;
+      chars.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevelChar Chars = 5;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableChars()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<InfinityTowerSeasonLevelChar> getChars() {
+      return chars;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevelChar Chars = 5;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<InfinityTowerSeasonLevelChar> getMutableChars() {
+      bitField0_ |= 0x00000040;
+      return chars;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevelChar Chars = 5;</code>
+     * @param value the chars to add
+     * @return this
+     */
+    public InfinityTowerSeasonLevel addChars(final InfinityTowerSeasonLevelChar value) {
+      bitField0_ |= 0x00000040;
+      chars.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .InfinityTowerSeasonLevelChar Chars = 5;</code>
+     * @param values the chars to add
+     * @return this
+     */
+    public InfinityTowerSeasonLevel addAllChars(final InfinityTowerSeasonLevelChar... values) {
+      bitField0_ |= 0x00000040;
+      chars.addAll(values);
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonLevel copyFrom(final InfinityTowerSeasonLevel other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        buildId = other.buildId;
+        id = other.id;
+        score = other.score;
+        costSeconds = other.costSeconds;
+        buildType = other.buildType;
+        nextPackage.copyFrom(other.nextPackage);
+        chars.copyFrom(other.chars);
+      }
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonLevel mergeFrom(final InfinityTowerSeasonLevel other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasBuildId()) {
+        setBuildId(other.buildId);
+      }
+      if (other.hasId()) {
+        setId(other.id);
+      }
+      if (other.hasScore()) {
+        setScore(other.score);
+      }
+      if (other.hasCostSeconds()) {
+        setCostSeconds(other.costSeconds);
+      }
+      if (other.hasBuildType()) {
+        setBuildTypeValue(other.buildType);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasChars()) {
+        getMutableChars().addAll(other.chars);
+      }
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonLevel clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      buildId = 0L;
+      id = 0;
+      score = 0;
+      costSeconds = 0;
+      buildType = 0;
+      nextPackage.clear();
+      chars.clear();
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonLevel clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      chars.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof InfinityTowerSeasonLevel)) {
+        return false;
+      }
+      InfinityTowerSeasonLevel other = (InfinityTowerSeasonLevel) o;
+      return bitField0_ == other.bitField0_
+        && (!hasBuildId() || buildId == other.buildId)
+        && (!hasId() || id == other.id)
+        && (!hasScore() || score == other.score)
+        && (!hasCostSeconds() || costSeconds == other.costSeconds)
+        && (!hasBuildType() || buildType == other.buildType)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasChars() || chars.equals(other.chars));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt64NoTag(buildId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(id);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 32);
+        output.writeUInt32NoTag(score);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawByte((byte) 48);
+        output.writeUInt32NoTag(costSeconds);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRawByte((byte) 24);
+        output.writeEnumNoTag(buildType);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        for (int i = 0; i < chars.length(); i++) {
+          output.writeRawByte((byte) 42);
+          output.writeMessageNoTag(chars.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt64SizeNoTag(buildId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(id);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(score);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(costSeconds);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += 1 + ProtoSink.computeEnumSizeNoTag(buildType);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        size += (1 * chars.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chars);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public InfinityTowerSeasonLevel mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16: {
+            // buildId
+            buildId = input.readUInt64();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 8) {
+              break;
+            }
+          }
+          case 8: {
+            // id
+            id = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 32) {
+              break;
+            }
+          }
+          case 32: {
+            // score
+            score = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 48) {
+              break;
+            }
+          }
+          case 48: {
+            // costSeconds
+            costSeconds = input.readUInt32();
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 24) {
+              break;
+            }
+          }
+          case 24: {
+            // buildType
+            final int value = input.readInt32();
+            if (BuildType.forNumber(value) != null) {
+              buildType = value;
+              bitField0_ |= 0x00000010;
+            }
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000020;
+            tag = input.readTag();
+            if (tag != 42) {
+              break;
+            }
+          }
+          case 42: {
+            // chars
+            tag = input.readRepeatedMessage(chars, tag);
+            bitField0_ |= 0x00000040;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt64(FieldNames.buildId, buildId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.id, id);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.score, score);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeUInt32(FieldNames.costSeconds, costSeconds);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeEnum(FieldNames.buildType, buildType, BuildType.converter());
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        output.writeRepeatedMessage(FieldNames.chars, chars);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public InfinityTowerSeasonLevel mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 1895597065: {
+            if (input.isAtField(FieldNames.buildId)) {
+              if (!input.trySkipNullValue()) {
+                buildId = input.readUInt64();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2363: {
+            if (input.isAtField(FieldNames.id)) {
+              if (!input.trySkipNullValue()) {
+                id = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 79711858: {
+            if (input.isAtField(FieldNames.score)) {
+              if (!input.trySkipNullValue()) {
+                score = input.readUInt32();
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1763633618: {
+            if (input.isAtField(FieldNames.costSeconds)) {
+              if (!input.trySkipNullValue()) {
+                costSeconds = input.readUInt32();
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 602997416: {
+            if (input.isAtField(FieldNames.buildType)) {
+              if (!input.trySkipNullValue()) {
+                final BuildType value = input.readEnum(BuildType.converter());
+                if (value != null) {
+                  buildType = value.getNumber();
+                  bitField0_ |= 0x00000010;
+                } else {
+                  input.skipUnknownEnumValue();
+                }
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000020;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 65071037: {
+            if (input.isAtField(FieldNames.chars)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(chars);
+                bitField0_ |= 0x00000040;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonLevel clone() {
+      return new InfinityTowerSeasonLevel().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static InfinityTowerSeasonLevel parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new InfinityTowerSeasonLevel(), data).checkInitialized();
+    }
+
+    public static InfinityTowerSeasonLevel parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InfinityTowerSeasonLevel(), input).checkInitialized();
+    }
+
+    public static InfinityTowerSeasonLevel parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InfinityTowerSeasonLevel(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating InfinityTowerSeasonLevel messages
+     */
+    public static MessageFactory<InfinityTowerSeasonLevel> getFactory() {
+      return InfinityTowerSeasonLevelFactory.INSTANCE;
+    }
+
+    private enum InfinityTowerSeasonLevelFactory implements MessageFactory<InfinityTowerSeasonLevel> {
+      INSTANCE;
+
+      @Override
+      public InfinityTowerSeasonLevel create() {
+        return InfinityTowerSeasonLevel.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName buildId = FieldName.forField("BuildId");
+
+      static final FieldName id = FieldName.forField("Id");
+
+      static final FieldName score = FieldName.forField("Score");
+
+      static final FieldName costSeconds = FieldName.forField("CostSeconds");
+
+      static final FieldName buildType = FieldName.forField("BuildType");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName chars = FieldName.forField("Chars");
+    }
+  }
+
+  /**
+   * Protobuf type {@code InfinityTowerSeasonLevelChar}
+   */
+  public static final class InfinityTowerSeasonLevelChar extends ProtoMessage<InfinityTowerSeasonLevelChar> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     */
+    private int id;
+
+    /**
+     * <code>optional uint32 Level = 2;</code>
+     */
+    private int level;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private InfinityTowerSeasonLevelChar() {
+    }
+
+    /**
+     * @return a new empty instance of {@code InfinityTowerSeasonLevelChar}
+     */
+    public static InfinityTowerSeasonLevelChar newInstance() {
+      return new InfinityTowerSeasonLevelChar();
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @return whether the id field is set
+     */
+    public boolean hasId() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonLevelChar clearId() {
+      bitField0_ &= ~0x00000001;
+      id = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @return the id
+     */
+    public int getId() {
+      return id;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @param value the id to set
+     * @return this
+     */
+    public InfinityTowerSeasonLevelChar setId(final int value) {
+      bitField0_ |= 0x00000001;
+      id = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Level = 2;</code>
+     * @return whether the level field is set
+     */
+    public boolean hasLevel() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Level = 2;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonLevelChar clearLevel() {
+      bitField0_ &= ~0x00000002;
+      level = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Level = 2;</code>
+     * @return the level
+     */
+    public int getLevel() {
+      return level;
+    }
+
+    /**
+     * <code>optional uint32 Level = 2;</code>
+     * @param value the level to set
+     * @return this
+     */
+    public InfinityTowerSeasonLevelChar setLevel(final int value) {
+      bitField0_ |= 0x00000002;
+      level = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public InfinityTowerSeasonLevelChar clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public InfinityTowerSeasonLevelChar addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public InfinityTowerSeasonLevelChar addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public InfinityTowerSeasonLevelChar setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonLevelChar copyFrom(final InfinityTowerSeasonLevelChar other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        id = other.id;
+        level = other.level;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonLevelChar mergeFrom(final InfinityTowerSeasonLevelChar other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasId()) {
+        setId(other.id);
+      }
+      if (other.hasLevel()) {
+        setLevel(other.level);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonLevelChar clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      id = 0;
+      level = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonLevelChar clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof InfinityTowerSeasonLevelChar)) {
+        return false;
+      }
+      InfinityTowerSeasonLevelChar other = (InfinityTowerSeasonLevelChar) o;
+      return bitField0_ == other.bitField0_
+        && (!hasId() || id == other.id)
+        && (!hasLevel() || level == other.level)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(id);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(level);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(id);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(level);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public InfinityTowerSeasonLevelChar mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // id
+            id = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // level
+            level = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.id, id);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.level, level);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public InfinityTowerSeasonLevelChar mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 2363: {
+            if (input.isAtField(FieldNames.id)) {
+              if (!input.trySkipNullValue()) {
+                id = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 73313124: {
+            if (input.isAtField(FieldNames.level)) {
+              if (!input.trySkipNullValue()) {
+                level = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public InfinityTowerSeasonLevelChar clone() {
+      return new InfinityTowerSeasonLevelChar().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static InfinityTowerSeasonLevelChar parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new InfinityTowerSeasonLevelChar(), data).checkInitialized();
+    }
+
+    public static InfinityTowerSeasonLevelChar parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new InfinityTowerSeasonLevelChar(), input).checkInitialized();
+    }
+
+    public static InfinityTowerSeasonLevelChar parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new InfinityTowerSeasonLevelChar(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating InfinityTowerSeasonLevelChar messages
+     */
+    public static MessageFactory<InfinityTowerSeasonLevelChar> getFactory() {
+      return InfinityTowerSeasonLevelCharFactory.INSTANCE;
+    }
+
+    private enum InfinityTowerSeasonLevelCharFactory implements MessageFactory<InfinityTowerSeasonLevelChar> {
+      INSTANCE;
+
+      @Override
+      public InfinityTowerSeasonLevelChar create() {
+        return InfinityTowerSeasonLevelChar.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName id = FieldName.forField("Id");
+
+      static final FieldName level = FieldName.forField("Level");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
     }
   }
 }
