@@ -249,14 +249,20 @@ public class CommandArgs {
      * @return
      */
     public Int2IntMap parsePresetCode(String code) {
-        // Init map
+        // Init variables
         var items = new Int2IntLinkedOpenHashMap();
+        ByteBuffer preset;
         
         // Decode preset data from base64
-        byte[] data = Base64.decode(code);
-        
-        var preset = ByteBuffer.wrap(data);
-        preset.order(ByteOrder.BIG_ENDIAN);
+        try {
+            byte[] data = Base64.decode(code);
+            
+            preset = ByteBuffer.wrap(data);
+            preset.order(ByteOrder.BIG_ENDIAN);
+        } catch (Exception e) {
+            // Not a preset code
+            return null;
+        }
         
         // Parse character ids
         int[] charIds = new int[3];

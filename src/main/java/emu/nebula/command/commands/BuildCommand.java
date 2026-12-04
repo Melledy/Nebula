@@ -41,6 +41,7 @@ public class BuildCommand implements CommandHandler {
             } else if (!Utils.isNumeric(arg)) {
                 // Might be a preset code
                 var items = args.parsePresetCode(arg);
+                
                 if (items != null) {
                     builder.parseItems(items);
                 }
