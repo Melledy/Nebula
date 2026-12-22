@@ -46,7 +46,9 @@ public enum ItemSubType {
     DormSkin            (54),
     DormRoom            (55),
     DormLayout          (56),
-    TokenItem           (57);
+    TokenItem           (57),
+    SoldierEquip        (58),
+    AvatarFrame         (59);
 
     @Getter
     private final int value;

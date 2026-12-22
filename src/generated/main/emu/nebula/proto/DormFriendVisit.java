@@ -389,6 +389,11 @@ public final class DormFriendVisit {
     private static final long serialVersionUID = 0L;
 
     /**
+     * <code>optional uint32 DefaultRoomId = 5;</code>
+     */
+    private int defaultRoomId;
+
+    /**
      * <code>optional .DormFriendInfo DormInfo = 3;</code>
      */
     private final PublicDorm.DormFriendInfo dormInfo = PublicDorm.DormFriendInfo.newInstance();
@@ -403,6 +408,11 @@ public final class DormFriendVisit {
      */
     private final RepeatedMessage<PublicDorm.DormRoomInfo> dormList = RepeatedMessage.newEmptyInstance(PublicDorm.DormRoomInfo.getFactory());
 
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 4;</code>
+     */
+    private final RepeatedMessage<PublicDorm.DormRoleSkin> roleSkinList = RepeatedMessage.newEmptyInstance(PublicDorm.DormRoleSkin.getFactory());
+
     private DormFriendVisitResp() {
     }
 
@@ -414,11 +424,48 @@ public final class DormFriendVisit {
     }
 
     /**
+     * <code>optional uint32 DefaultRoomId = 5;</code>
+     * @return whether the defaultRoomId field is set
+     */
+    public boolean hasDefaultRoomId() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 DefaultRoomId = 5;</code>
+     * @return this
+     */
+    public DormFriendVisitResp clearDefaultRoomId() {
+      bitField0_ &= ~0x00000001;
+      defaultRoomId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 DefaultRoomId = 5;</code>
+     * @return the defaultRoomId
+     */
+    public int getDefaultRoomId() {
+      return defaultRoomId;
+    }
+
+    /**
+     * <code>optional uint32 DefaultRoomId = 5;</code>
+     * @param value the defaultRoomId to set
+     * @return this
+     */
+    public DormFriendVisitResp setDefaultRoomId(final int value) {
+      bitField0_ |= 0x00000001;
+      defaultRoomId = value;
+      return this;
+    }
+
+    /**
      * <code>optional .DormFriendInfo DormInfo = 3;</code>
      * @return whether the dormInfo field is set
      */
     public boolean hasDormInfo() {
-      return (bitField0_ & 0x00000001) != 0;
+      return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
@@ -426,7 +473,7 @@ public final class DormFriendVisit {
      * @return this
      */
     public DormFriendVisitResp clearDormInfo() {
-      bitField0_ &= ~0x00000001;
+      bitField0_ &= ~0x00000002;
       dormInfo.clear();
       return this;
     }
@@ -455,7 +502,7 @@ public final class DormFriendVisit {
      * @return internal storage object for modifications
      */
     public PublicDorm.DormFriendInfo getMutableDormInfo() {
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       return dormInfo;
     }
 
@@ -465,7 +512,7 @@ public final class DormFriendVisit {
      * @return this
      */
     public DormFriendVisitResp setDormInfo(final PublicDorm.DormFriendInfo value) {
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       dormInfo.copyFrom(value);
       return this;
     }
@@ -475,7 +522,7 @@ public final class DormFriendVisit {
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000002) != 0;
+      return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
@@ -483,7 +530,7 @@ public final class DormFriendVisit {
      * @return this
      */
     public DormFriendVisitResp clearNextPackage() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000004;
       nextPackage.clear();
       return this;
     }
@@ -512,7 +559,7 @@ public final class DormFriendVisit {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       return nextPackage;
     }
 
@@ -522,7 +569,7 @@ public final class DormFriendVisit {
      * @return this
      */
     public DormFriendVisitResp addNextPackage(final byte value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       nextPackage.add(value);
       return this;
     }
@@ -533,7 +580,7 @@ public final class DormFriendVisit {
      * @return this
      */
     public DormFriendVisitResp addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       nextPackage.addAll(values);
       return this;
     }
@@ -544,7 +591,7 @@ public final class DormFriendVisit {
      * @return this
      */
     public DormFriendVisitResp setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -554,7 +601,7 @@ public final class DormFriendVisit {
      * @return whether the dormList field is set
      */
     public boolean hasDormList() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
@@ -562,7 +609,7 @@ public final class DormFriendVisit {
      * @return this
      */
     public DormFriendVisitResp clearDormList() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000008;
       dormList.clear();
       return this;
     }
@@ -591,7 +638,7 @@ public final class DormFriendVisit {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<PublicDorm.DormRoomInfo> getMutableDormList() {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       return dormList;
     }
 
@@ -601,7 +648,7 @@ public final class DormFriendVisit {
      * @return this
      */
     public DormFriendVisitResp addDormList(final PublicDorm.DormRoomInfo value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       dormList.add(value);
       return this;
     }
@@ -612,8 +659,76 @@ public final class DormFriendVisit {
      * @return this
      */
     public DormFriendVisitResp addAllDormList(final PublicDorm.DormRoomInfo... values) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       dormList.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 4;</code>
+     * @return whether the roleSkinList field is set
+     */
+    public boolean hasRoleSkinList() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 4;</code>
+     * @return this
+     */
+    public DormFriendVisitResp clearRoleSkinList() {
+      bitField0_ &= ~0x00000010;
+      roleSkinList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 4;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableRoleSkinList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<PublicDorm.DormRoleSkin> getRoleSkinList() {
+      return roleSkinList;
+    }
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 4;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<PublicDorm.DormRoleSkin> getMutableRoleSkinList() {
+      bitField0_ |= 0x00000010;
+      return roleSkinList;
+    }
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 4;</code>
+     * @param value the roleSkinList to add
+     * @return this
+     */
+    public DormFriendVisitResp addRoleSkinList(final PublicDorm.DormRoleSkin value) {
+      bitField0_ |= 0x00000010;
+      roleSkinList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 4;</code>
+     * @param values the roleSkinList to add
+     * @return this
+     */
+    public DormFriendVisitResp addAllRoleSkinList(final PublicDorm.DormRoleSkin... values) {
+      bitField0_ |= 0x00000010;
+      roleSkinList.addAll(values);
       return this;
     }
 
@@ -622,9 +737,11 @@ public final class DormFriendVisit {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
+        defaultRoomId = other.defaultRoomId;
         dormInfo.copyFrom(other.dormInfo);
         nextPackage.copyFrom(other.nextPackage);
         dormList.copyFrom(other.dormList);
+        roleSkinList.copyFrom(other.roleSkinList);
       }
       return this;
     }
@@ -635,6 +752,9 @@ public final class DormFriendVisit {
         return this;
       }
       cachedSize = -1;
+      if (other.hasDefaultRoomId()) {
+        setDefaultRoomId(other.defaultRoomId);
+      }
       if (other.hasDormInfo()) {
         getMutableDormInfo().mergeFrom(other.dormInfo);
       }
@@ -643,6 +763,9 @@ public final class DormFriendVisit {
       }
       if (other.hasDormList()) {
         getMutableDormList().addAll(other.dormList);
+      }
+      if (other.hasRoleSkinList()) {
+        getMutableRoleSkinList().addAll(other.roleSkinList);
       }
       return this;
     }
@@ -654,9 +777,11 @@ public final class DormFriendVisit {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      defaultRoomId = 0;
       dormInfo.clear();
       nextPackage.clear();
       dormList.clear();
+      roleSkinList.clear();
       return this;
     }
 
@@ -670,6 +795,7 @@ public final class DormFriendVisit {
       dormInfo.clearQuick();
       nextPackage.clear();
       dormList.clearQuick();
+      roleSkinList.clearQuick();
       return this;
     }
 
@@ -683,25 +809,37 @@ public final class DormFriendVisit {
       }
       DormFriendVisitResp other = (DormFriendVisitResp) o;
       return bitField0_ == other.bitField0_
+        && (!hasDefaultRoomId() || defaultRoomId == other.defaultRoomId)
         && (!hasDormInfo() || dormInfo.equals(other.dormInfo))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
-        && (!hasDormList() || dormList.equals(other.dormList));
+        && (!hasDormList() || dormList.equals(other.dormList))
+        && (!hasRoleSkinList() || roleSkinList.equals(other.roleSkinList));
     }
 
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 40);
+        output.writeUInt32NoTag(defaultRoomId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawByte((byte) 26);
         output.writeMessageNoTag(dormInfo);
       }
-      if ((bitField0_ & 0x00000002) != 0) {
+      if ((bitField0_ & 0x00000004) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000008) != 0) {
         for (int i = 0; i < dormList.length(); i++) {
           output.writeRawByte((byte) 10);
           output.writeMessageNoTag(dormList.get(i));
+        }
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        for (int i = 0; i < roleSkinList.length(); i++) {
+          output.writeRawByte((byte) 34);
+          output.writeMessageNoTag(roleSkinList.get(i));
         }
       }
     }
@@ -710,13 +848,19 @@ public final class DormFriendVisit {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(dormInfo);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(defaultRoomId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(dormInfo);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         size += (1 * dormList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(dormList);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += (1 * roleSkinList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(roleSkinList);
       }
       return size;
     }
@@ -728,10 +872,19 @@ public final class DormFriendVisit {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
+          case 40: {
+            // defaultRoomId
+            defaultRoomId = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 26) {
+              break;
+            }
+          }
           case 26: {
             // dormInfo
             input.readMessage(dormInfo);
-            bitField0_ |= 0x00000001;
+            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 16378) {
               break;
@@ -740,7 +893,7 @@ public final class DormFriendVisit {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 10) {
               break;
@@ -749,7 +902,15 @@ public final class DormFriendVisit {
           case 10: {
             // dormList
             tag = input.readRepeatedMessage(dormList, tag);
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000008;
+            if (tag != 34) {
+              break;
+            }
+          }
+          case 34: {
+            // roleSkinList
+            tag = input.readRepeatedMessage(roleSkinList, tag);
+            bitField0_ |= 0x00000010;
             if (tag != 0) {
               break;
             }
@@ -772,13 +933,19 @@ public final class DormFriendVisit {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeMessage(FieldNames.dormInfo, dormInfo);
+        output.writeUInt32(FieldNames.defaultRoomId, defaultRoomId);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeBytes(FieldNames.nextPackage, nextPackage);
+        output.writeMessage(FieldNames.dormInfo, dormInfo);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeRepeatedMessage(FieldNames.dormList, dormList);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRepeatedMessage(FieldNames.roleSkinList, roleSkinList);
       }
       output.endObject();
     }
@@ -790,11 +957,22 @@ public final class DormFriendVisit {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
+          case 1739406551: {
+            if (input.isAtField(FieldNames.defaultRoomId)) {
+              if (!input.trySkipNullValue()) {
+                defaultRoomId = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case 1347350004: {
             if (input.isAtField(FieldNames.dormInfo)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(dormInfo);
-                bitField0_ |= 0x00000001;
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
@@ -805,7 +983,7 @@ public final class DormFriendVisit {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -816,7 +994,18 @@ public final class DormFriendVisit {
             if (input.isAtField(FieldNames.dormList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(dormList);
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 396846705: {
+            if (input.isAtField(FieldNames.roleSkinList)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(roleSkinList);
+                bitField0_ |= 0x00000010;
               }
             } else {
               input.skipUnknownField();
@@ -876,11 +1065,15 @@ public final class DormFriendVisit {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
+      static final FieldName defaultRoomId = FieldName.forField("DefaultRoomId");
+
       static final FieldName dormInfo = FieldName.forField("DormInfo");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
       static final FieldName dormList = FieldName.forField("DormList");
+
+      static final FieldName roleSkinList = FieldName.forField("RoleSkinList");
     }
   }
 }

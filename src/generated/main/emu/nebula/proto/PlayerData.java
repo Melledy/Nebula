@@ -194,6 +194,11 @@ public final class PlayerData {
     private final RepeatedInt weeklyActiveIds = RepeatedInt.newEmptyInstance();
 
     /**
+     * <code>repeated uint32 MusicList = 43;</code>
+     */
+    private final RepeatedInt musicList = RepeatedInt.newEmptyInstance();
+
+    /**
      * <code>repeated uint32 HonorList = 123;</code>
      */
     private final RepeatedInt honorList = RepeatedInt.newEmptyInstance();
@@ -2106,11 +2111,79 @@ public final class PlayerData {
     }
 
     /**
+     * <code>repeated uint32 MusicList = 43;</code>
+     * @return whether the musicList field is set
+     */
+    public boolean hasMusicList() {
+      return (bitField1_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 MusicList = 43;</code>
+     * @return this
+     */
+    public PlayerInfo clearMusicList() {
+      bitField1_ &= ~0x00000004;
+      musicList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 MusicList = 43;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableMusicList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getMusicList() {
+      return musicList;
+    }
+
+    /**
+     * <code>repeated uint32 MusicList = 43;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableMusicList() {
+      bitField1_ |= 0x00000004;
+      return musicList;
+    }
+
+    /**
+     * <code>repeated uint32 MusicList = 43;</code>
+     * @param value the musicList to add
+     * @return this
+     */
+    public PlayerInfo addMusicList(final int value) {
+      bitField1_ |= 0x00000004;
+      musicList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 MusicList = 43;</code>
+     * @param values the musicList to add
+     * @return this
+     */
+    public PlayerInfo addAllMusicList(final int... values) {
+      bitField1_ |= 0x00000004;
+      musicList.addAll(values);
+      return this;
+    }
+
+    /**
      * <code>repeated uint32 HonorList = 123;</code>
      * @return whether the honorList field is set
      */
     public boolean hasHonorList() {
-      return (bitField1_ & 0x00000004) != 0;
+      return (bitField1_ & 0x00000008) != 0;
     }
 
     /**
@@ -2118,7 +2191,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearHonorList() {
-      bitField1_ &= ~0x00000004;
+      bitField1_ &= ~0x00000008;
       honorList.clear();
       return this;
     }
@@ -2147,7 +2220,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedInt getMutableHonorList() {
-      bitField1_ |= 0x00000004;
+      bitField1_ |= 0x00000008;
       return honorList;
     }
 
@@ -2157,7 +2230,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addHonorList(final int value) {
-      bitField1_ |= 0x00000004;
+      bitField1_ |= 0x00000008;
       honorList.add(value);
       return this;
     }
@@ -2168,7 +2241,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllHonorList(final int... values) {
-      bitField1_ |= 0x00000004;
+      bitField1_ |= 0x00000008;
       honorList.addAll(values);
       return this;
     }
@@ -2178,7 +2251,7 @@ public final class PlayerData {
      * @return whether the res field is set
      */
     public boolean hasRes() {
-      return (bitField1_ & 0x00000008) != 0;
+      return (bitField1_ & 0x00000010) != 0;
     }
 
     /**
@@ -2186,7 +2259,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearRes() {
-      bitField1_ &= ~0x00000008;
+      bitField1_ &= ~0x00000010;
       res.clear();
       return this;
     }
@@ -2215,7 +2288,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.Res> getMutableRes() {
-      bitField1_ |= 0x00000008;
+      bitField1_ |= 0x00000010;
       return res;
     }
 
@@ -2225,7 +2298,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addRes(final Public.Res value) {
-      bitField1_ |= 0x00000008;
+      bitField1_ |= 0x00000010;
       res.add(value);
       return this;
     }
@@ -2236,7 +2309,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllRes(final Public.Res... values) {
-      bitField1_ |= 0x00000008;
+      bitField1_ |= 0x00000010;
       res.addAll(values);
       return this;
     }
@@ -2246,7 +2319,7 @@ public final class PlayerData {
      * @return whether the items field is set
      */
     public boolean hasItems() {
-      return (bitField1_ & 0x00000010) != 0;
+      return (bitField1_ & 0x00000020) != 0;
     }
 
     /**
@@ -2254,7 +2327,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearItems() {
-      bitField1_ &= ~0x00000010;
+      bitField1_ &= ~0x00000020;
       items.clear();
       return this;
     }
@@ -2283,7 +2356,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.Item> getMutableItems() {
-      bitField1_ |= 0x00000010;
+      bitField1_ |= 0x00000020;
       return items;
     }
 
@@ -2293,7 +2366,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addItems(final Public.Item value) {
-      bitField1_ |= 0x00000010;
+      bitField1_ |= 0x00000020;
       items.add(value);
       return this;
     }
@@ -2304,7 +2377,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllItems(final Public.Item... values) {
-      bitField1_ |= 0x00000010;
+      bitField1_ |= 0x00000020;
       items.addAll(values);
       return this;
     }
@@ -2314,7 +2387,7 @@ public final class PlayerData {
      * @return whether the chars field is set
      */
     public boolean hasChars() {
-      return (bitField1_ & 0x00000020) != 0;
+      return (bitField1_ & 0x00000040) != 0;
     }
 
     /**
@@ -2322,7 +2395,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearChars() {
-      bitField1_ &= ~0x00000020;
+      bitField1_ &= ~0x00000040;
       chars.clear();
       return this;
     }
@@ -2351,7 +2424,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.Char> getMutableChars() {
-      bitField1_ |= 0x00000020;
+      bitField1_ |= 0x00000040;
       return chars;
     }
 
@@ -2361,7 +2434,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addChars(final Public.Char value) {
-      bitField1_ |= 0x00000020;
+      bitField1_ |= 0x00000040;
       chars.add(value);
       return this;
     }
@@ -2372,7 +2445,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllChars(final Public.Char... values) {
-      bitField1_ |= 0x00000020;
+      bitField1_ |= 0x00000040;
       chars.addAll(values);
       return this;
     }
@@ -2382,7 +2455,7 @@ public final class PlayerData {
      * @return whether the equipments field is set
      */
     public boolean hasEquipments() {
-      return (bitField1_ & 0x00000040) != 0;
+      return (bitField1_ & 0x00000080) != 0;
     }
 
     /**
@@ -2390,7 +2463,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearEquipments() {
-      bitField1_ &= ~0x00000040;
+      bitField1_ &= ~0x00000080;
       equipments.clear();
       return this;
     }
@@ -2419,7 +2492,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.EquipmentInfo> getMutableEquipments() {
-      bitField1_ |= 0x00000040;
+      bitField1_ |= 0x00000080;
       return equipments;
     }
 
@@ -2429,7 +2502,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addEquipments(final Public.EquipmentInfo value) {
-      bitField1_ |= 0x00000040;
+      bitField1_ |= 0x00000080;
       equipments.add(value);
       return this;
     }
@@ -2440,7 +2513,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllEquipments(final Public.EquipmentInfo... values) {
-      bitField1_ |= 0x00000040;
+      bitField1_ |= 0x00000080;
       equipments.addAll(values);
       return this;
     }
@@ -2450,7 +2523,7 @@ public final class PlayerData {
      * @return whether the regionBossLevels field is set
      */
     public boolean hasRegionBossLevels() {
-      return (bitField1_ & 0x00000080) != 0;
+      return (bitField1_ & 0x00000100) != 0;
     }
 
     /**
@@ -2458,7 +2531,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearRegionBossLevels() {
-      bitField1_ &= ~0x00000080;
+      bitField1_ &= ~0x00000100;
       regionBossLevels.clear();
       return this;
     }
@@ -2487,7 +2560,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.RegionBossLevel> getMutableRegionBossLevels() {
-      bitField1_ |= 0x00000080;
+      bitField1_ |= 0x00000100;
       return regionBossLevels;
     }
 
@@ -2497,7 +2570,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addRegionBossLevels(final Public.RegionBossLevel value) {
-      bitField1_ |= 0x00000080;
+      bitField1_ |= 0x00000100;
       regionBossLevels.add(value);
       return this;
     }
@@ -2508,7 +2581,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllRegionBossLevels(final Public.RegionBossLevel... values) {
-      bitField1_ |= 0x00000080;
+      bitField1_ |= 0x00000100;
       regionBossLevels.addAll(values);
       return this;
     }
@@ -2518,7 +2591,7 @@ public final class PlayerData {
      * @return whether the handbook field is set
      */
     public boolean hasHandbook() {
-      return (bitField1_ & 0x00000100) != 0;
+      return (bitField1_ & 0x00000200) != 0;
     }
 
     /**
@@ -2526,7 +2599,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearHandbook() {
-      bitField1_ &= ~0x00000100;
+      bitField1_ &= ~0x00000200;
       handbook.clear();
       return this;
     }
@@ -2555,7 +2628,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.HandbookInfo> getMutableHandbook() {
-      bitField1_ |= 0x00000100;
+      bitField1_ |= 0x00000200;
       return handbook;
     }
 
@@ -2565,7 +2638,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addHandbook(final Public.HandbookInfo value) {
-      bitField1_ |= 0x00000100;
+      bitField1_ |= 0x00000200;
       handbook.add(value);
       return this;
     }
@@ -2576,7 +2649,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllHandbook(final Public.HandbookInfo... values) {
-      bitField1_ |= 0x00000100;
+      bitField1_ |= 0x00000200;
       handbook.addAll(values);
       return this;
     }
@@ -2586,7 +2659,7 @@ public final class PlayerData {
      * @return whether the titles field is set
      */
     public boolean hasTitles() {
-      return (bitField1_ & 0x00000200) != 0;
+      return (bitField1_ & 0x00000400) != 0;
     }
 
     /**
@@ -2594,7 +2667,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearTitles() {
-      bitField1_ &= ~0x00000200;
+      bitField1_ &= ~0x00000400;
       titles.clear();
       return this;
     }
@@ -2623,7 +2696,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.Title> getMutableTitles() {
-      bitField1_ |= 0x00000200;
+      bitField1_ |= 0x00000400;
       return titles;
     }
 
@@ -2633,7 +2706,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addTitles(final Public.Title value) {
-      bitField1_ |= 0x00000200;
+      bitField1_ |= 0x00000400;
       titles.add(value);
       return this;
     }
@@ -2644,7 +2717,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllTitles(final Public.Title... values) {
-      bitField1_ |= 0x00000200;
+      bitField1_ |= 0x00000400;
       titles.addAll(values);
       return this;
     }
@@ -2654,7 +2727,7 @@ public final class PlayerData {
      * @return whether the dailyInstances field is set
      */
     public boolean hasDailyInstances() {
-      return (bitField1_ & 0x00000400) != 0;
+      return (bitField1_ & 0x00000800) != 0;
     }
 
     /**
@@ -2662,7 +2735,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearDailyInstances() {
-      bitField1_ &= ~0x00000400;
+      bitField1_ &= ~0x00000800;
       dailyInstances.clear();
       return this;
     }
@@ -2691,7 +2764,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.DailyInstance> getMutableDailyInstances() {
-      bitField1_ |= 0x00000400;
+      bitField1_ |= 0x00000800;
       return dailyInstances;
     }
 
@@ -2701,7 +2774,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addDailyInstances(final Public.DailyInstance value) {
-      bitField1_ |= 0x00000400;
+      bitField1_ |= 0x00000800;
       dailyInstances.add(value);
       return this;
     }
@@ -2712,7 +2785,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllDailyInstances(final Public.DailyInstance... values) {
-      bitField1_ |= 0x00000400;
+      bitField1_ |= 0x00000800;
       dailyInstances.addAll(values);
       return this;
     }
@@ -2722,7 +2795,7 @@ public final class PlayerData {
      * @return whether the dictionaries field is set
      */
     public boolean hasDictionaries() {
-      return (bitField1_ & 0x00000800) != 0;
+      return (bitField1_ & 0x00001000) != 0;
     }
 
     /**
@@ -2730,7 +2803,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearDictionaries() {
-      bitField1_ &= ~0x00000800;
+      bitField1_ &= ~0x00001000;
       dictionaries.clear();
       return this;
     }
@@ -2759,7 +2832,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<DictionaryTab> getMutableDictionaries() {
-      bitField1_ |= 0x00000800;
+      bitField1_ |= 0x00001000;
       return dictionaries;
     }
 
@@ -2769,7 +2842,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addDictionaries(final DictionaryTab value) {
-      bitField1_ |= 0x00000800;
+      bitField1_ |= 0x00001000;
       dictionaries.add(value);
       return this;
     }
@@ -2780,7 +2853,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllDictionaries(final DictionaryTab... values) {
-      bitField1_ |= 0x00000800;
+      bitField1_ |= 0x00001000;
       dictionaries.addAll(values);
       return this;
     }
@@ -2790,7 +2863,7 @@ public final class PlayerData {
      * @return whether the activities field is set
      */
     public boolean hasActivities() {
-      return (bitField1_ & 0x00001000) != 0;
+      return (bitField1_ & 0x00002000) != 0;
     }
 
     /**
@@ -2798,7 +2871,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearActivities() {
-      bitField1_ &= ~0x00001000;
+      bitField1_ &= ~0x00002000;
       activities.clear();
       return this;
     }
@@ -2827,7 +2900,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.Activity> getMutableActivities() {
-      bitField1_ |= 0x00001000;
+      bitField1_ |= 0x00002000;
       return activities;
     }
 
@@ -2837,7 +2910,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addActivities(final Public.Activity value) {
-      bitField1_ |= 0x00001000;
+      bitField1_ |= 0x00002000;
       activities.add(value);
       return this;
     }
@@ -2848,7 +2921,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllActivities(final Public.Activity... values) {
-      bitField1_ |= 0x00001000;
+      bitField1_ |= 0x00002000;
       activities.addAll(values);
       return this;
     }
@@ -2858,7 +2931,7 @@ public final class PlayerData {
      * @return whether the discs field is set
      */
     public boolean hasDiscs() {
-      return (bitField1_ & 0x00002000) != 0;
+      return (bitField1_ & 0x00004000) != 0;
     }
 
     /**
@@ -2866,7 +2939,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearDiscs() {
-      bitField1_ &= ~0x00002000;
+      bitField1_ &= ~0x00004000;
       discs.clear();
       return this;
     }
@@ -2895,7 +2968,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.Disc> getMutableDiscs() {
-      bitField1_ |= 0x00002000;
+      bitField1_ |= 0x00004000;
       return discs;
     }
 
@@ -2905,7 +2978,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addDiscs(final Public.Disc value) {
-      bitField1_ |= 0x00002000;
+      bitField1_ |= 0x00004000;
       discs.add(value);
       return this;
     }
@@ -2916,7 +2989,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllDiscs(final Public.Disc... values) {
-      bitField1_ |= 0x00002000;
+      bitField1_ |= 0x00004000;
       discs.addAll(values);
       return this;
     }
@@ -2926,7 +2999,7 @@ public final class PlayerData {
      * @return whether the equipmentInstances field is set
      */
     public boolean hasEquipmentInstances() {
-      return (bitField1_ & 0x00004000) != 0;
+      return (bitField1_ & 0x00008000) != 0;
     }
 
     /**
@@ -2934,7 +3007,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearEquipmentInstances() {
-      bitField1_ &= ~0x00004000;
+      bitField1_ &= ~0x00008000;
       equipmentInstances.clear();
       return this;
     }
@@ -2963,7 +3036,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.EquipmentInstance> getMutableEquipmentInstances() {
-      bitField1_ |= 0x00004000;
+      bitField1_ |= 0x00008000;
       return equipmentInstances;
     }
 
@@ -2973,7 +3046,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addEquipmentInstances(final Public.EquipmentInstance value) {
-      bitField1_ |= 0x00004000;
+      bitField1_ |= 0x00008000;
       equipmentInstances.add(value);
       return this;
     }
@@ -2984,7 +3057,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllEquipmentInstances(final Public.EquipmentInstance... values) {
-      bitField1_ |= 0x00004000;
+      bitField1_ |= 0x00008000;
       equipmentInstances.addAll(values);
       return this;
     }
@@ -2994,7 +3067,7 @@ public final class PlayerData {
      * @return whether the skillInstances field is set
      */
     public boolean hasSkillInstances() {
-      return (bitField1_ & 0x00008000) != 0;
+      return (bitField1_ & 0x00010000) != 0;
     }
 
     /**
@@ -3002,7 +3075,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearSkillInstances() {
-      bitField1_ &= ~0x00008000;
+      bitField1_ &= ~0x00010000;
       skillInstances.clear();
       return this;
     }
@@ -3031,7 +3104,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.SkillInstance> getMutableSkillInstances() {
-      bitField1_ |= 0x00008000;
+      bitField1_ |= 0x00010000;
       return skillInstances;
     }
 
@@ -3041,7 +3114,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addSkillInstances(final Public.SkillInstance value) {
-      bitField1_ |= 0x00008000;
+      bitField1_ |= 0x00010000;
       skillInstances.add(value);
       return this;
     }
@@ -3052,7 +3125,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllSkillInstances(final Public.SkillInstance... values) {
-      bitField1_ |= 0x00008000;
+      bitField1_ |= 0x00010000;
       skillInstances.addAll(values);
       return this;
     }
@@ -3062,7 +3135,7 @@ public final class PlayerData {
      * @return whether the weekBossLevels field is set
      */
     public boolean hasWeekBossLevels() {
-      return (bitField1_ & 0x00010000) != 0;
+      return (bitField1_ & 0x00020000) != 0;
     }
 
     /**
@@ -3070,7 +3143,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearWeekBossLevels() {
-      bitField1_ &= ~0x00010000;
+      bitField1_ &= ~0x00020000;
       weekBossLevels.clear();
       return this;
     }
@@ -3099,7 +3172,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.WeekBossLevel> getMutableWeekBossLevels() {
-      bitField1_ |= 0x00010000;
+      bitField1_ |= 0x00020000;
       return weekBossLevels;
     }
 
@@ -3109,7 +3182,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addWeekBossLevels(final Public.WeekBossLevel value) {
-      bitField1_ |= 0x00010000;
+      bitField1_ |= 0x00020000;
       weekBossLevels.add(value);
       return this;
     }
@@ -3120,7 +3193,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllWeekBossLevels(final Public.WeekBossLevel... values) {
-      bitField1_ |= 0x00010000;
+      bitField1_ |= 0x00020000;
       weekBossLevels.addAll(values);
       return this;
     }
@@ -3130,7 +3203,7 @@ public final class PlayerData {
      * @return whether the charGemInstances field is set
      */
     public boolean hasCharGemInstances() {
-      return (bitField1_ & 0x00020000) != 0;
+      return (bitField1_ & 0x00040000) != 0;
     }
 
     /**
@@ -3138,7 +3211,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearCharGemInstances() {
-      bitField1_ &= ~0x00020000;
+      bitField1_ &= ~0x00040000;
       charGemInstances.clear();
       return this;
     }
@@ -3167,7 +3240,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.CharGemInstance> getMutableCharGemInstances() {
-      bitField1_ |= 0x00020000;
+      bitField1_ |= 0x00040000;
       return charGemInstances;
     }
 
@@ -3177,7 +3250,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addCharGemInstances(final Public.CharGemInstance value) {
-      bitField1_ |= 0x00020000;
+      bitField1_ |= 0x00040000;
       charGemInstances.add(value);
       return this;
     }
@@ -3188,7 +3261,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllCharGemInstances(final Public.CharGemInstance... values) {
-      bitField1_ |= 0x00020000;
+      bitField1_ |= 0x00040000;
       charGemInstances.addAll(values);
       return this;
     }
@@ -3198,7 +3271,7 @@ public final class PlayerData {
      * @return whether the tutorialLevels field is set
      */
     public boolean hasTutorialLevels() {
-      return (bitField1_ & 0x00040000) != 0;
+      return (bitField1_ & 0x00080000) != 0;
     }
 
     /**
@@ -3206,7 +3279,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearTutorialLevels() {
-      bitField1_ &= ~0x00040000;
+      bitField1_ &= ~0x00080000;
       tutorialLevels.clear();
       return this;
     }
@@ -3235,7 +3308,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.TutorialLevel> getMutableTutorialLevels() {
-      bitField1_ |= 0x00040000;
+      bitField1_ |= 0x00080000;
       return tutorialLevels;
     }
 
@@ -3245,7 +3318,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addTutorialLevels(final Public.TutorialLevel value) {
-      bitField1_ |= 0x00040000;
+      bitField1_ |= 0x00080000;
       tutorialLevels.add(value);
       return this;
     }
@@ -3256,7 +3329,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllTutorialLevels(final Public.TutorialLevel... values) {
-      bitField1_ |= 0x00040000;
+      bitField1_ |= 0x00080000;
       tutorialLevels.addAll(values);
       return this;
     }
@@ -3266,7 +3339,7 @@ public final class PlayerData {
      * @return whether the assists field is set
      */
     public boolean hasAssists() {
-      return (bitField1_ & 0x00080000) != 0;
+      return (bitField1_ & 0x00100000) != 0;
     }
 
     /**
@@ -3274,7 +3347,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearAssists() {
-      bitField1_ &= ~0x00080000;
+      bitField1_ &= ~0x00100000;
       assists.clear();
       return this;
     }
@@ -3303,7 +3376,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<AssistInfo> getMutableAssists() {
-      bitField1_ |= 0x00080000;
+      bitField1_ |= 0x00100000;
       return assists;
     }
 
@@ -3313,7 +3386,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAssists(final AssistInfo value) {
-      bitField1_ |= 0x00080000;
+      bitField1_ |= 0x00100000;
       assists.add(value);
       return this;
     }
@@ -3324,7 +3397,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllAssists(final AssistInfo... values) {
-      bitField1_ |= 0x00080000;
+      bitField1_ |= 0x00100000;
       assists.addAll(values);
       return this;
     }
@@ -3334,7 +3407,7 @@ public final class PlayerData {
      * @return whether the activityHonors field is set
      */
     public boolean hasActivityHonors() {
-      return (bitField1_ & 0x00100000) != 0;
+      return (bitField1_ & 0x00200000) != 0;
     }
 
     /**
@@ -3342,7 +3415,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearActivityHonors() {
-      bitField1_ &= ~0x00100000;
+      bitField1_ &= ~0x00200000;
       activityHonors.clear();
       return this;
     }
@@ -3371,7 +3444,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.ActivityHonor> getMutableActivityHonors() {
-      bitField1_ |= 0x00100000;
+      bitField1_ |= 0x00200000;
       return activityHonors;
     }
 
@@ -3381,7 +3454,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addActivityHonors(final Public.ActivityHonor value) {
-      bitField1_ |= 0x00100000;
+      bitField1_ |= 0x00200000;
       activityHonors.add(value);
       return this;
     }
@@ -3392,7 +3465,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllActivityHonors(final Public.ActivityHonor... values) {
-      bitField1_ |= 0x00100000;
+      bitField1_ |= 0x00200000;
       activityHonors.addAll(values);
       return this;
     }
@@ -3402,7 +3475,7 @@ public final class PlayerData {
      * @return whether the personalityModels field is set
      */
     public boolean hasPersonalityModels() {
-      return (bitField1_ & 0x00200000) != 0;
+      return (bitField1_ & 0x00400000) != 0;
     }
 
     /**
@@ -3410,7 +3483,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearPersonalityModels() {
-      bitField1_ &= ~0x00200000;
+      bitField1_ &= ~0x00400000;
       personalityModels.clear();
       return this;
     }
@@ -3439,7 +3512,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.ActivityPersonalityModel> getMutablePersonalityModels() {
-      bitField1_ |= 0x00200000;
+      bitField1_ |= 0x00400000;
       return personalityModels;
     }
 
@@ -3449,7 +3522,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addPersonalityModels(final Public.ActivityPersonalityModel value) {
-      bitField1_ |= 0x00200000;
+      bitField1_ |= 0x00400000;
       personalityModels.add(value);
       return this;
     }
@@ -3460,7 +3533,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllPersonalityModels(final Public.ActivityPersonalityModel... values) {
-      bitField1_ |= 0x00200000;
+      bitField1_ |= 0x00400000;
       personalityModels.addAll(values);
       return this;
     }
@@ -3470,7 +3543,7 @@ public final class PlayerData {
      * @return whether the honors field is set
      */
     public boolean hasHonors() {
-      return (bitField1_ & 0x00400000) != 0;
+      return (bitField1_ & 0x00800000) != 0;
     }
 
     /**
@@ -3478,7 +3551,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo clearHonors() {
-      bitField1_ &= ~0x00400000;
+      bitField1_ &= ~0x00800000;
       honors.clear();
       return this;
     }
@@ -3507,7 +3580,7 @@ public final class PlayerData {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.HonorInfo> getMutableHonors() {
-      bitField1_ |= 0x00400000;
+      bitField1_ |= 0x00800000;
       return honors;
     }
 
@@ -3517,7 +3590,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addHonors(final Public.HonorInfo value) {
-      bitField1_ |= 0x00400000;
+      bitField1_ |= 0x00800000;
       honors.add(value);
       return this;
     }
@@ -3528,7 +3601,7 @@ public final class PlayerData {
      * @return this
      */
     public PlayerInfo addAllHonors(final Public.HonorInfo... values) {
-      bitField1_ |= 0x00400000;
+      bitField1_ |= 0x00800000;
       honors.addAll(values);
       return this;
     }
@@ -3575,6 +3648,7 @@ public final class PlayerData {
         bitField1_ = other.bitField1_;
         dailyActiveIds.copyFrom(other.dailyActiveIds);
         weeklyActiveIds.copyFrom(other.weeklyActiveIds);
+        musicList.copyFrom(other.musicList);
         honorList.copyFrom(other.honorList);
         res.copyFrom(other.res);
         items.copyFrom(other.items);
@@ -3708,6 +3782,9 @@ public final class PlayerData {
       if (other.hasWeeklyActiveIds()) {
         getMutableWeeklyActiveIds().addAll(other.weeklyActiveIds);
       }
+      if (other.hasMusicList()) {
+        getMutableMusicList().addAll(other.musicList);
+      }
       if (other.hasHonorList()) {
         getMutableHonorList().addAll(other.honorList);
       }
@@ -3816,6 +3893,7 @@ public final class PlayerData {
       datingCharIds.clear();
       dailyActiveIds.clear();
       weeklyActiveIds.clear();
+      musicList.clear();
       honorList.clear();
       res.clear();
       items.clear();
@@ -3870,6 +3948,7 @@ public final class PlayerData {
       datingCharIds.clear();
       dailyActiveIds.clear();
       weeklyActiveIds.clear();
+      musicList.clear();
       honorList.clear();
       res.clearQuick();
       items.clearQuick();
@@ -3939,6 +4018,7 @@ public final class PlayerData {
         && (!hasDatingCharIds() || datingCharIds.equals(other.datingCharIds))
         && (!hasDailyActiveIds() || dailyActiveIds.equals(other.dailyActiveIds))
         && (!hasWeeklyActiveIds() || weeklyActiveIds.equals(other.weeklyActiveIds))
+        && (!hasMusicList() || musicList.equals(other.musicList))
         && (!hasHonorList() || honorList.equals(other.honorList))
         && (!hasRes() || res.equals(other.res))
         && (!hasItems() || items.equals(other.items))
@@ -4111,126 +4191,132 @@ public final class PlayerData {
         }
       }
       if ((bitField1_ & 0x00000004) != 0) {
+        for (int i = 0; i < musicList.length(); i++) {
+          output.writeRawLittleEndian16((short) 728);
+          output.writeUInt32NoTag(musicList.array()[i]);
+        }
+      }
+      if ((bitField1_ & 0x00000008) != 0) {
         for (int i = 0; i < honorList.length(); i++) {
           output.writeRawLittleEndian16((short) 2008);
           output.writeUInt32NoTag(honorList.array()[i]);
         }
       }
-      if ((bitField1_ & 0x00000008) != 0) {
+      if ((bitField1_ & 0x00000010) != 0) {
         for (int i = 0; i < res.length(); i++) {
           output.writeRawByte((byte) 18);
           output.writeMessageNoTag(res.get(i));
         }
       }
-      if ((bitField1_ & 0x00000010) != 0) {
+      if ((bitField1_ & 0x00000020) != 0) {
         for (int i = 0; i < items.length(); i++) {
           output.writeRawByte((byte) 26);
           output.writeMessageNoTag(items.get(i));
         }
       }
-      if ((bitField1_ & 0x00000020) != 0) {
+      if ((bitField1_ & 0x00000040) != 0) {
         for (int i = 0; i < chars.length(); i++) {
           output.writeRawByte((byte) 34);
           output.writeMessageNoTag(chars.get(i));
         }
       }
-      if ((bitField1_ & 0x00000040) != 0) {
+      if ((bitField1_ & 0x00000080) != 0) {
         for (int i = 0; i < equipments.length(); i++) {
           output.writeRawByte((byte) 90);
           output.writeMessageNoTag(equipments.get(i));
         }
       }
-      if ((bitField1_ & 0x00000080) != 0) {
+      if ((bitField1_ & 0x00000100) != 0) {
         for (int i = 0; i < regionBossLevels.length(); i++) {
           output.writeRawByte((byte) 98);
           output.writeMessageNoTag(regionBossLevels.get(i));
         }
       }
-      if ((bitField1_ & 0x00000100) != 0) {
+      if ((bitField1_ & 0x00000200) != 0) {
         for (int i = 0; i < handbook.length(); i++) {
           output.writeRawLittleEndian16((short) 410);
           output.writeMessageNoTag(handbook.get(i));
         }
       }
-      if ((bitField1_ & 0x00000200) != 0) {
+      if ((bitField1_ & 0x00000400) != 0) {
         for (int i = 0; i < titles.length(); i++) {
           output.writeRawLittleEndian16((short) 426);
           output.writeMessageNoTag(titles.get(i));
         }
       }
-      if ((bitField1_ & 0x00000400) != 0) {
+      if ((bitField1_ & 0x00000800) != 0) {
         for (int i = 0; i < dailyInstances.length(); i++) {
           output.writeRawLittleEndian16((short) 434);
           output.writeMessageNoTag(dailyInstances.get(i));
         }
       }
-      if ((bitField1_ & 0x00000800) != 0) {
+      if ((bitField1_ & 0x00001000) != 0) {
         for (int i = 0; i < dictionaries.length(); i++) {
           output.writeRawLittleEndian16((short) 442);
           output.writeMessageNoTag(dictionaries.get(i));
         }
       }
-      if ((bitField1_ & 0x00001000) != 0) {
+      if ((bitField1_ & 0x00002000) != 0) {
         for (int i = 0; i < activities.length(); i++) {
           output.writeRawLittleEndian16((short) 450);
           output.writeMessageNoTag(activities.get(i));
         }
       }
-      if ((bitField1_ & 0x00002000) != 0) {
+      if ((bitField1_ & 0x00004000) != 0) {
         for (int i = 0; i < discs.length(); i++) {
           output.writeRawLittleEndian16((short) 482);
           output.writeMessageNoTag(discs.get(i));
         }
       }
-      if ((bitField1_ & 0x00004000) != 0) {
+      if ((bitField1_ & 0x00008000) != 0) {
         for (int i = 0; i < equipmentInstances.length(); i++) {
           output.writeRawLittleEndian16((short) 490);
           output.writeMessageNoTag(equipmentInstances.get(i));
         }
       }
-      if ((bitField1_ & 0x00008000) != 0) {
+      if ((bitField1_ & 0x00010000) != 0) {
         for (int i = 0; i < skillInstances.length(); i++) {
           output.writeRawLittleEndian16((short) 658);
           output.writeMessageNoTag(skillInstances.get(i));
         }
       }
-      if ((bitField1_ & 0x00010000) != 0) {
+      if ((bitField1_ & 0x00020000) != 0) {
         for (int i = 0; i < weekBossLevels.length(); i++) {
           output.writeRawLittleEndian16((short) 666);
           output.writeMessageNoTag(weekBossLevels.get(i));
         }
       }
-      if ((bitField1_ & 0x00020000) != 0) {
+      if ((bitField1_ & 0x00040000) != 0) {
         for (int i = 0; i < charGemInstances.length(); i++) {
           output.writeRawLittleEndian16((short) 674);
           output.writeMessageNoTag(charGemInstances.get(i));
         }
       }
-      if ((bitField1_ & 0x00040000) != 0) {
+      if ((bitField1_ & 0x00080000) != 0) {
         for (int i = 0; i < tutorialLevels.length(); i++) {
           output.writeRawLittleEndian16((short) 682);
           output.writeMessageNoTag(tutorialLevels.get(i));
         }
       }
-      if ((bitField1_ & 0x00080000) != 0) {
+      if ((bitField1_ & 0x00100000) != 0) {
         for (int i = 0; i < assists.length(); i++) {
           output.writeRawLittleEndian16((short) 698);
           output.writeMessageNoTag(assists.get(i));
         }
       }
-      if ((bitField1_ & 0x00100000) != 0) {
+      if ((bitField1_ & 0x00200000) != 0) {
         for (int i = 0; i < activityHonors.length(); i++) {
           output.writeRawLittleEndian16((short) 714);
           output.writeMessageNoTag(activityHonors.get(i));
         }
       }
-      if ((bitField1_ & 0x00200000) != 0) {
+      if ((bitField1_ & 0x00400000) != 0) {
         for (int i = 0; i < personalityModels.length(); i++) {
           output.writeRawLittleEndian16((short) 1986);
           output.writeMessageNoTag(personalityModels.get(i));
         }
       }
-      if ((bitField1_ & 0x00400000) != 0) {
+      if ((bitField1_ & 0x00800000) != 0) {
         for (int i = 0; i < honors.length(); i++) {
           output.writeRawLittleEndian16((short) 2018);
           output.writeMessageNoTag(honors.get(i));
@@ -4344,66 +4430,69 @@ public final class PlayerData {
         size += (2 * weeklyActiveIds.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(weeklyActiveIds);
       }
       if ((bitField1_ & 0x00000004) != 0) {
-        size += (2 * honorList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(honorList);
+        size += (2 * musicList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(musicList);
       }
       if ((bitField1_ & 0x00000008) != 0) {
-        size += (1 * res.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(res);
+        size += (2 * honorList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(honorList);
       }
       if ((bitField1_ & 0x00000010) != 0) {
-        size += (1 * items.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(items);
+        size += (1 * res.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(res);
       }
       if ((bitField1_ & 0x00000020) != 0) {
-        size += (1 * chars.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chars);
+        size += (1 * items.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(items);
       }
       if ((bitField1_ & 0x00000040) != 0) {
-        size += (1 * equipments.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipments);
+        size += (1 * chars.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chars);
       }
       if ((bitField1_ & 0x00000080) != 0) {
-        size += (1 * regionBossLevels.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(regionBossLevels);
+        size += (1 * equipments.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipments);
       }
       if ((bitField1_ & 0x00000100) != 0) {
-        size += (2 * handbook.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(handbook);
+        size += (1 * regionBossLevels.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(regionBossLevels);
       }
       if ((bitField1_ & 0x00000200) != 0) {
-        size += (2 * titles.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(titles);
+        size += (2 * handbook.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(handbook);
       }
       if ((bitField1_ & 0x00000400) != 0) {
-        size += (2 * dailyInstances.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(dailyInstances);
+        size += (2 * titles.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(titles);
       }
       if ((bitField1_ & 0x00000800) != 0) {
-        size += (2 * dictionaries.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(dictionaries);
+        size += (2 * dailyInstances.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(dailyInstances);
       }
       if ((bitField1_ & 0x00001000) != 0) {
-        size += (2 * activities.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(activities);
+        size += (2 * dictionaries.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(dictionaries);
       }
       if ((bitField1_ & 0x00002000) != 0) {
-        size += (2 * discs.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(discs);
+        size += (2 * activities.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(activities);
       }
       if ((bitField1_ & 0x00004000) != 0) {
-        size += (2 * equipmentInstances.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipmentInstances);
+        size += (2 * discs.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(discs);
       }
       if ((bitField1_ & 0x00008000) != 0) {
-        size += (2 * skillInstances.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(skillInstances);
+        size += (2 * equipmentInstances.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipmentInstances);
       }
       if ((bitField1_ & 0x00010000) != 0) {
-        size += (2 * weekBossLevels.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(weekBossLevels);
+        size += (2 * skillInstances.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(skillInstances);
       }
       if ((bitField1_ & 0x00020000) != 0) {
-        size += (2 * charGemInstances.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(charGemInstances);
+        size += (2 * weekBossLevels.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(weekBossLevels);
       }
       if ((bitField1_ & 0x00040000) != 0) {
-        size += (2 * tutorialLevels.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(tutorialLevels);
+        size += (2 * charGemInstances.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(charGemInstances);
       }
       if ((bitField1_ & 0x00080000) != 0) {
-        size += (2 * assists.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(assists);
+        size += (2 * tutorialLevels.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(tutorialLevels);
       }
       if ((bitField1_ & 0x00100000) != 0) {
-        size += (2 * activityHonors.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(activityHonors);
+        size += (2 * assists.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(assists);
       }
       if ((bitField1_ & 0x00200000) != 0) {
-        size += (2 * personalityModels.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(personalityModels);
+        size += (2 * activityHonors.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(activityHonors);
       }
       if ((bitField1_ & 0x00400000) != 0) {
+        size += (2 * personalityModels.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(personalityModels);
+      }
+      if ((bitField1_ & 0x00800000) != 0) {
         size += (2 * honors.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(honors);
       }
       return size;
@@ -4718,6 +4807,15 @@ public final class PlayerData {
             input.readPackedUInt32(weeklyActiveIds, tag);
             bitField1_ |= 0x00000002;
             tag = input.readTag();
+            if (tag != 346) {
+              break;
+            }
+          }
+          case 346: {
+            // musicList [packed=true]
+            input.readPackedUInt32(musicList, tag);
+            bitField1_ |= 0x00000004;
+            tag = input.readTag();
             if (tag != 986) {
               break;
             }
@@ -4725,7 +4823,7 @@ public final class PlayerData {
           case 986: {
             // honorList [packed=true]
             input.readPackedUInt32(honorList, tag);
-            bitField1_ |= 0x00000004;
+            bitField1_ |= 0x00000008;
             tag = input.readTag();
             if (tag != 18) {
               break;
@@ -4734,7 +4832,7 @@ public final class PlayerData {
           case 18: {
             // res
             tag = input.readRepeatedMessage(res, tag);
-            bitField1_ |= 0x00000008;
+            bitField1_ |= 0x00000010;
             if (tag != 26) {
               break;
             }
@@ -4742,7 +4840,7 @@ public final class PlayerData {
           case 26: {
             // items
             tag = input.readRepeatedMessage(items, tag);
-            bitField1_ |= 0x00000010;
+            bitField1_ |= 0x00000020;
             if (tag != 34) {
               break;
             }
@@ -4750,7 +4848,7 @@ public final class PlayerData {
           case 34: {
             // chars
             tag = input.readRepeatedMessage(chars, tag);
-            bitField1_ |= 0x00000020;
+            bitField1_ |= 0x00000040;
             if (tag != 90) {
               break;
             }
@@ -4758,7 +4856,7 @@ public final class PlayerData {
           case 90: {
             // equipments
             tag = input.readRepeatedMessage(equipments, tag);
-            bitField1_ |= 0x00000040;
+            bitField1_ |= 0x00000080;
             if (tag != 98) {
               break;
             }
@@ -4766,7 +4864,7 @@ public final class PlayerData {
           case 98: {
             // regionBossLevels
             tag = input.readRepeatedMessage(regionBossLevels, tag);
-            bitField1_ |= 0x00000080;
+            bitField1_ |= 0x00000100;
             if (tag != 154) {
               break;
             }
@@ -4774,7 +4872,7 @@ public final class PlayerData {
           case 154: {
             // handbook
             tag = input.readRepeatedMessage(handbook, tag);
-            bitField1_ |= 0x00000100;
+            bitField1_ |= 0x00000200;
             if (tag != 170) {
               break;
             }
@@ -4782,7 +4880,7 @@ public final class PlayerData {
           case 170: {
             // titles
             tag = input.readRepeatedMessage(titles, tag);
-            bitField1_ |= 0x00000200;
+            bitField1_ |= 0x00000400;
             if (tag != 178) {
               break;
             }
@@ -4790,7 +4888,7 @@ public final class PlayerData {
           case 178: {
             // dailyInstances
             tag = input.readRepeatedMessage(dailyInstances, tag);
-            bitField1_ |= 0x00000400;
+            bitField1_ |= 0x00000800;
             if (tag != 186) {
               break;
             }
@@ -4798,7 +4896,7 @@ public final class PlayerData {
           case 186: {
             // dictionaries
             tag = input.readRepeatedMessage(dictionaries, tag);
-            bitField1_ |= 0x00000800;
+            bitField1_ |= 0x00001000;
             if (tag != 194) {
               break;
             }
@@ -4806,7 +4904,7 @@ public final class PlayerData {
           case 194: {
             // activities
             tag = input.readRepeatedMessage(activities, tag);
-            bitField1_ |= 0x00001000;
+            bitField1_ |= 0x00002000;
             if (tag != 226) {
               break;
             }
@@ -4814,7 +4912,7 @@ public final class PlayerData {
           case 226: {
             // discs
             tag = input.readRepeatedMessage(discs, tag);
-            bitField1_ |= 0x00002000;
+            bitField1_ |= 0x00004000;
             if (tag != 234) {
               break;
             }
@@ -4822,7 +4920,7 @@ public final class PlayerData {
           case 234: {
             // equipmentInstances
             tag = input.readRepeatedMessage(equipmentInstances, tag);
-            bitField1_ |= 0x00004000;
+            bitField1_ |= 0x00008000;
             if (tag != 274) {
               break;
             }
@@ -4830,7 +4928,7 @@ public final class PlayerData {
           case 274: {
             // skillInstances
             tag = input.readRepeatedMessage(skillInstances, tag);
-            bitField1_ |= 0x00008000;
+            bitField1_ |= 0x00010000;
             if (tag != 282) {
               break;
             }
@@ -4838,7 +4936,7 @@ public final class PlayerData {
           case 282: {
             // weekBossLevels
             tag = input.readRepeatedMessage(weekBossLevels, tag);
-            bitField1_ |= 0x00010000;
+            bitField1_ |= 0x00020000;
             if (tag != 290) {
               break;
             }
@@ -4846,7 +4944,7 @@ public final class PlayerData {
           case 290: {
             // charGemInstances
             tag = input.readRepeatedMessage(charGemInstances, tag);
-            bitField1_ |= 0x00020000;
+            bitField1_ |= 0x00040000;
             if (tag != 298) {
               break;
             }
@@ -4854,7 +4952,7 @@ public final class PlayerData {
           case 298: {
             // tutorialLevels
             tag = input.readRepeatedMessage(tutorialLevels, tag);
-            bitField1_ |= 0x00040000;
+            bitField1_ |= 0x00080000;
             if (tag != 314) {
               break;
             }
@@ -4862,7 +4960,7 @@ public final class PlayerData {
           case 314: {
             // assists
             tag = input.readRepeatedMessage(assists, tag);
-            bitField1_ |= 0x00080000;
+            bitField1_ |= 0x00100000;
             if (tag != 330) {
               break;
             }
@@ -4870,7 +4968,7 @@ public final class PlayerData {
           case 330: {
             // activityHonors
             tag = input.readRepeatedMessage(activityHonors, tag);
-            bitField1_ |= 0x00100000;
+            bitField1_ |= 0x00200000;
             if (tag != 962) {
               break;
             }
@@ -4878,7 +4976,7 @@ public final class PlayerData {
           case 962: {
             // personalityModels
             tag = input.readRepeatedMessage(personalityModels, tag);
-            bitField1_ |= 0x00200000;
+            bitField1_ |= 0x00400000;
             if (tag != 994) {
               break;
             }
@@ -4886,7 +4984,7 @@ public final class PlayerData {
           case 994: {
             // honors
             tag = input.readRepeatedMessage(honors, tag);
-            bitField1_ |= 0x00400000;
+            bitField1_ |= 0x00800000;
             if (tag != 0) {
               break;
             }
@@ -4931,10 +5029,16 @@ public final class PlayerData {
             bitField1_ |= 0x00000002;
             break;
           }
+          case 344: {
+            // musicList [packed=false]
+            tag = input.readRepeatedUInt32(musicList, tag);
+            bitField1_ |= 0x00000004;
+            break;
+          }
           case 984: {
             // honorList [packed=false]
             tag = input.readRepeatedUInt32(honorList, tag);
-            bitField1_ |= 0x00000004;
+            bitField1_ |= 0x00000008;
             break;
           }
         }
@@ -5047,66 +5151,69 @@ public final class PlayerData {
         output.writeRepeatedUInt32(FieldNames.weeklyActiveIds, weeklyActiveIds);
       }
       if ((bitField1_ & 0x00000004) != 0) {
-        output.writeRepeatedUInt32(FieldNames.honorList, honorList);
+        output.writeRepeatedUInt32(FieldNames.musicList, musicList);
       }
       if ((bitField1_ & 0x00000008) != 0) {
-        output.writeRepeatedMessage(FieldNames.res, res);
+        output.writeRepeatedUInt32(FieldNames.honorList, honorList);
       }
       if ((bitField1_ & 0x00000010) != 0) {
-        output.writeRepeatedMessage(FieldNames.items, items);
+        output.writeRepeatedMessage(FieldNames.res, res);
       }
       if ((bitField1_ & 0x00000020) != 0) {
-        output.writeRepeatedMessage(FieldNames.chars, chars);
+        output.writeRepeatedMessage(FieldNames.items, items);
       }
       if ((bitField1_ & 0x00000040) != 0) {
-        output.writeRepeatedMessage(FieldNames.equipments, equipments);
+        output.writeRepeatedMessage(FieldNames.chars, chars);
       }
       if ((bitField1_ & 0x00000080) != 0) {
-        output.writeRepeatedMessage(FieldNames.regionBossLevels, regionBossLevels);
+        output.writeRepeatedMessage(FieldNames.equipments, equipments);
       }
       if ((bitField1_ & 0x00000100) != 0) {
-        output.writeRepeatedMessage(FieldNames.handbook, handbook);
+        output.writeRepeatedMessage(FieldNames.regionBossLevels, regionBossLevels);
       }
       if ((bitField1_ & 0x00000200) != 0) {
-        output.writeRepeatedMessage(FieldNames.titles, titles);
+        output.writeRepeatedMessage(FieldNames.handbook, handbook);
       }
       if ((bitField1_ & 0x00000400) != 0) {
-        output.writeRepeatedMessage(FieldNames.dailyInstances, dailyInstances);
+        output.writeRepeatedMessage(FieldNames.titles, titles);
       }
       if ((bitField1_ & 0x00000800) != 0) {
-        output.writeRepeatedMessage(FieldNames.dictionaries, dictionaries);
+        output.writeRepeatedMessage(FieldNames.dailyInstances, dailyInstances);
       }
       if ((bitField1_ & 0x00001000) != 0) {
-        output.writeRepeatedMessage(FieldNames.activities, activities);
+        output.writeRepeatedMessage(FieldNames.dictionaries, dictionaries);
       }
       if ((bitField1_ & 0x00002000) != 0) {
-        output.writeRepeatedMessage(FieldNames.discs, discs);
+        output.writeRepeatedMessage(FieldNames.activities, activities);
       }
       if ((bitField1_ & 0x00004000) != 0) {
-        output.writeRepeatedMessage(FieldNames.equipmentInstances, equipmentInstances);
+        output.writeRepeatedMessage(FieldNames.discs, discs);
       }
       if ((bitField1_ & 0x00008000) != 0) {
-        output.writeRepeatedMessage(FieldNames.skillInstances, skillInstances);
+        output.writeRepeatedMessage(FieldNames.equipmentInstances, equipmentInstances);
       }
       if ((bitField1_ & 0x00010000) != 0) {
-        output.writeRepeatedMessage(FieldNames.weekBossLevels, weekBossLevels);
+        output.writeRepeatedMessage(FieldNames.skillInstances, skillInstances);
       }
       if ((bitField1_ & 0x00020000) != 0) {
-        output.writeRepeatedMessage(FieldNames.charGemInstances, charGemInstances);
+        output.writeRepeatedMessage(FieldNames.weekBossLevels, weekBossLevels);
       }
       if ((bitField1_ & 0x00040000) != 0) {
-        output.writeRepeatedMessage(FieldNames.tutorialLevels, tutorialLevels);
+        output.writeRepeatedMessage(FieldNames.charGemInstances, charGemInstances);
       }
       if ((bitField1_ & 0x00080000) != 0) {
-        output.writeRepeatedMessage(FieldNames.assists, assists);
+        output.writeRepeatedMessage(FieldNames.tutorialLevels, tutorialLevels);
       }
       if ((bitField1_ & 0x00100000) != 0) {
-        output.writeRepeatedMessage(FieldNames.activityHonors, activityHonors);
+        output.writeRepeatedMessage(FieldNames.assists, assists);
       }
       if ((bitField1_ & 0x00200000) != 0) {
-        output.writeRepeatedMessage(FieldNames.personalityModels, personalityModels);
+        output.writeRepeatedMessage(FieldNames.activityHonors, activityHonors);
       }
       if ((bitField1_ & 0x00400000) != 0) {
+        output.writeRepeatedMessage(FieldNames.personalityModels, personalityModels);
+      }
+      if ((bitField1_ & 0x00800000) != 0) {
         output.writeRepeatedMessage(FieldNames.honors, honors);
       }
       output.endObject();
@@ -5493,11 +5600,22 @@ public final class PlayerData {
             }
             break;
           }
+          case -1901094845: {
+            if (input.isAtField(FieldNames.musicList)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(musicList);
+                bitField1_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case 1017359368: {
             if (input.isAtField(FieldNames.honorList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedUInt32(honorList);
-                bitField1_ |= 0x00000004;
+                bitField1_ |= 0x00000008;
               }
             } else {
               input.skipUnknownField();
@@ -5508,7 +5626,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.res)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(res);
-                bitField1_ |= 0x00000008;
+                bitField1_ |= 0x00000010;
               }
             } else {
               input.skipUnknownField();
@@ -5519,7 +5637,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.items)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(items);
-                bitField1_ |= 0x00000010;
+                bitField1_ |= 0x00000020;
               }
             } else {
               input.skipUnknownField();
@@ -5530,7 +5648,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.chars)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(chars);
-                bitField1_ |= 0x00000020;
+                bitField1_ |= 0x00000040;
               }
             } else {
               input.skipUnknownField();
@@ -5541,7 +5659,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.equipments)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(equipments);
-                bitField1_ |= 0x00000040;
+                bitField1_ |= 0x00000080;
               }
             } else {
               input.skipUnknownField();
@@ -5552,7 +5670,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.regionBossLevels)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(regionBossLevels);
-                bitField1_ |= 0x00000080;
+                bitField1_ |= 0x00000100;
               }
             } else {
               input.skipUnknownField();
@@ -5563,7 +5681,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.handbook)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(handbook);
-                bitField1_ |= 0x00000100;
+                bitField1_ |= 0x00000200;
               }
             } else {
               input.skipUnknownField();
@@ -5574,7 +5692,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.titles)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(titles);
-                bitField1_ |= 0x00000200;
+                bitField1_ |= 0x00000400;
               }
             } else {
               input.skipUnknownField();
@@ -5585,7 +5703,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.dailyInstances)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(dailyInstances);
-                bitField1_ |= 0x00000400;
+                bitField1_ |= 0x00000800;
               }
             } else {
               input.skipUnknownField();
@@ -5596,7 +5714,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.dictionaries)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(dictionaries);
-                bitField1_ |= 0x00000800;
+                bitField1_ |= 0x00001000;
               }
             } else {
               input.skipUnknownField();
@@ -5607,7 +5725,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.activities)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(activities);
-                bitField1_ |= 0x00001000;
+                bitField1_ |= 0x00002000;
               }
             } else {
               input.skipUnknownField();
@@ -5618,7 +5736,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.discs)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(discs);
-                bitField1_ |= 0x00002000;
+                bitField1_ |= 0x00004000;
               }
             } else {
               input.skipUnknownField();
@@ -5629,7 +5747,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.equipmentInstances)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(equipmentInstances);
-                bitField1_ |= 0x00004000;
+                bitField1_ |= 0x00008000;
               }
             } else {
               input.skipUnknownField();
@@ -5640,7 +5758,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.skillInstances)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(skillInstances);
-                bitField1_ |= 0x00008000;
+                bitField1_ |= 0x00010000;
               }
             } else {
               input.skipUnknownField();
@@ -5651,7 +5769,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.weekBossLevels)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(weekBossLevels);
-                bitField1_ |= 0x00010000;
+                bitField1_ |= 0x00020000;
               }
             } else {
               input.skipUnknownField();
@@ -5662,7 +5780,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.charGemInstances)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(charGemInstances);
-                bitField1_ |= 0x00020000;
+                bitField1_ |= 0x00040000;
               }
             } else {
               input.skipUnknownField();
@@ -5673,7 +5791,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.tutorialLevels)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(tutorialLevels);
-                bitField1_ |= 0x00040000;
+                bitField1_ |= 0x00080000;
               }
             } else {
               input.skipUnknownField();
@@ -5684,7 +5802,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.assists)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(assists);
-                bitField1_ |= 0x00080000;
+                bitField1_ |= 0x00100000;
               }
             } else {
               input.skipUnknownField();
@@ -5695,7 +5813,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.activityHonors)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(activityHonors);
-                bitField1_ |= 0x00100000;
+                bitField1_ |= 0x00200000;
               }
             } else {
               input.skipUnknownField();
@@ -5706,7 +5824,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.personalityModels)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(personalityModels);
-                bitField1_ |= 0x00200000;
+                bitField1_ |= 0x00400000;
               }
             } else {
               input.skipUnknownField();
@@ -5717,7 +5835,7 @@ public final class PlayerData {
             if (input.isAtField(FieldNames.honors)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(honors);
-                bitField1_ |= 0x00400000;
+                bitField1_ |= 0x00800000;
               }
             } else {
               input.skipUnknownField();
@@ -5843,6 +5961,8 @@ public final class PlayerData {
       static final FieldName dailyActiveIds = FieldName.forField("DailyActiveIds");
 
       static final FieldName weeklyActiveIds = FieldName.forField("WeeklyActiveIds");
+
+      static final FieldName musicList = FieldName.forField("MusicList");
 
       static final FieldName honorList = FieldName.forField("HonorList");
 

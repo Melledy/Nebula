@@ -161,6 +161,11 @@ public final class ActivityDetail {
     private final Public.ActivityMallLogin mallLogin = Public.ActivityMallLogin.newInstance();
 
     /**
+     * <code>optional .ActivityGingerBread GingerBread = 29;</code>
+     */
+    private final Public.ActivityGingerBread gingerBread = Public.ActivityGingerBread.newInstance();
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      */
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
@@ -1752,11 +1757,68 @@ public final class ActivityDetail {
     }
 
     /**
+     * <code>optional .ActivityGingerBread GingerBread = 29;</code>
+     * @return whether the gingerBread field is set
+     */
+    public boolean hasGingerBread() {
+      return (bitField0_ & 0x10000000) != 0;
+    }
+
+    /**
+     * <code>optional .ActivityGingerBread GingerBread = 29;</code>
+     * @return this
+     */
+    public ActivityMsg clearGingerBread() {
+      bitField0_ &= ~0x10000000;
+      gingerBread.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .ActivityGingerBread GingerBread = 29;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableGingerBread()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public Public.ActivityGingerBread getGingerBread() {
+      return gingerBread;
+    }
+
+    /**
+     * <code>optional .ActivityGingerBread GingerBread = 29;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public Public.ActivityGingerBread getMutableGingerBread() {
+      bitField0_ |= 0x10000000;
+      return gingerBread;
+    }
+
+    /**
+     * <code>optional .ActivityGingerBread GingerBread = 29;</code>
+     * @param value the gingerBread to set
+     * @return this
+     */
+    public ActivityMsg setGingerBread(final Public.ActivityGingerBread value) {
+      bitField0_ |= 0x10000000;
+      gingerBread.copyFrom(value);
+      return this;
+    }
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x10000000) != 0;
+      return (bitField0_ & 0x20000000) != 0;
     }
 
     /**
@@ -1764,7 +1826,7 @@ public final class ActivityDetail {
      * @return this
      */
     public ActivityMsg clearNextPackage() {
-      bitField0_ &= ~0x10000000;
+      bitField0_ &= ~0x20000000;
       nextPackage.clear();
       return this;
     }
@@ -1793,7 +1855,7 @@ public final class ActivityDetail {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x10000000;
+      bitField0_ |= 0x20000000;
       return nextPackage;
     }
 
@@ -1803,7 +1865,7 @@ public final class ActivityDetail {
      * @return this
      */
     public ActivityMsg addNextPackage(final byte value) {
-      bitField0_ |= 0x10000000;
+      bitField0_ |= 0x20000000;
       nextPackage.add(value);
       return this;
     }
@@ -1814,7 +1876,7 @@ public final class ActivityDetail {
      * @return this
      */
     public ActivityMsg addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x10000000;
+      bitField0_ |= 0x20000000;
       nextPackage.addAll(values);
       return this;
     }
@@ -1825,7 +1887,7 @@ public final class ActivityDetail {
      * @return this
      */
     public ActivityMsg setNextPackage(final byte... values) {
-      bitField0_ |= 0x10000000;
+      bitField0_ |= 0x20000000;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -1863,6 +1925,7 @@ public final class ActivityDetail {
         mathParkour.copyFrom(other.mathParkour);
         mailBind.copyFrom(other.mailBind);
         mallLogin.copyFrom(other.mallLogin);
+        gingerBread.copyFrom(other.gingerBread);
         nextPackage.copyFrom(other.nextPackage);
       }
       return this;
@@ -1958,6 +2021,9 @@ public final class ActivityDetail {
       if (other.hasMallLogin()) {
         getMutableMallLogin().mergeFrom(other.mallLogin);
       }
+      if (other.hasGingerBread()) {
+        getMutableGingerBread().mergeFrom(other.gingerBread);
+      }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
@@ -1999,6 +2065,7 @@ public final class ActivityDetail {
       mathParkour.clear();
       mailBind.clear();
       mallLogin.clear();
+      gingerBread.clear();
       nextPackage.clear();
       return this;
     }
@@ -2037,6 +2104,7 @@ public final class ActivityDetail {
       mathParkour.clearQuick();
       mailBind.clearQuick();
       mallLogin.clearQuick();
+      gingerBread.clearQuick();
       nextPackage.clear();
       return this;
     }
@@ -2079,6 +2147,7 @@ public final class ActivityDetail {
         && (!hasMathParkour() || mathParkour.equals(other.mathParkour))
         && (!hasMailBind() || mailBind.equals(other.mailBind))
         && (!hasMallLogin() || mallLogin.equals(other.mallLogin))
+        && (!hasGingerBread() || gingerBread.equals(other.gingerBread))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
     }
 
@@ -2197,6 +2266,10 @@ public final class ActivityDetail {
         output.writeMessageNoTag(mallLogin);
       }
       if ((bitField0_ & 0x10000000) != 0) {
+        output.writeRawLittleEndian16((short) 490);
+        output.writeMessageNoTag(gingerBread);
+      }
+      if ((bitField0_ & 0x20000000) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
@@ -2290,6 +2363,9 @@ public final class ActivityDetail {
         size += 2 + ProtoSink.computeMessageSizeNoTag(mallLogin);
       }
       if ((bitField0_ & 0x10000000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(gingerBread);
+      }
+      if ((bitField0_ & 0x20000000) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       return size;
@@ -2550,6 +2626,15 @@ public final class ActivityDetail {
             input.readMessage(mallLogin);
             bitField0_ |= 0x08000000;
             tag = input.readTag();
+            if (tag != 234) {
+              break;
+            }
+          }
+          case 234: {
+            // gingerBread
+            input.readMessage(gingerBread);
+            bitField0_ |= 0x10000000;
+            tag = input.readTag();
             if (tag != 16378) {
               break;
             }
@@ -2557,7 +2642,7 @@ public final class ActivityDetail {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x10000000;
+            bitField0_ |= 0x20000000;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -2665,6 +2750,9 @@ public final class ActivityDetail {
         output.writeMessage(FieldNames.mallLogin, mallLogin);
       }
       if ((bitField0_ & 0x10000000) != 0) {
+        output.writeMessage(FieldNames.gingerBread, gingerBread);
+      }
+      if ((bitField0_ & 0x20000000) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       output.endObject();
@@ -2985,11 +3073,22 @@ public final class ActivityDetail {
             }
             break;
           }
+          case -1547503184: {
+            if (input.isAtField(FieldNames.gingerBread)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(gingerBread);
+                bitField0_ |= 0x10000000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -2082324045: {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x10000000;
+                bitField0_ |= 0x20000000;
               }
             } else {
               input.skipUnknownField();
@@ -3103,6 +3202,8 @@ public final class ActivityDetail {
       static final FieldName mailBind = FieldName.forField("MailBind");
 
       static final FieldName mallLogin = FieldName.forField("MallLogin");
+
+      static final FieldName gingerBread = FieldName.forField("GingerBread");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
     }

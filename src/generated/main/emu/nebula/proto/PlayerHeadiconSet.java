@@ -25,6 +25,11 @@ public final class PlayerHeadiconSet {
     private int headIcon;
 
     /**
+     * <code>optional uint32 AvatarFrame = 2;</code>
+     */
+    private int avatarFrame;
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      */
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
@@ -77,11 +82,48 @@ public final class PlayerHeadiconSet {
     }
 
     /**
+     * <code>optional uint32 AvatarFrame = 2;</code>
+     * @return whether the avatarFrame field is set
+     */
+    public boolean hasAvatarFrame() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 AvatarFrame = 2;</code>
+     * @return this
+     */
+    public PlayerHeadIconSetReq clearAvatarFrame() {
+      bitField0_ &= ~0x00000002;
+      avatarFrame = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 AvatarFrame = 2;</code>
+     * @return the avatarFrame
+     */
+    public int getAvatarFrame() {
+      return avatarFrame;
+    }
+
+    /**
+     * <code>optional uint32 AvatarFrame = 2;</code>
+     * @param value the avatarFrame to set
+     * @return this
+     */
+    public PlayerHeadIconSetReq setAvatarFrame(final int value) {
+      bitField0_ |= 0x00000002;
+      avatarFrame = value;
+      return this;
+    }
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000002) != 0;
+      return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
@@ -89,7 +131,7 @@ public final class PlayerHeadiconSet {
      * @return this
      */
     public PlayerHeadIconSetReq clearNextPackage() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000004;
       nextPackage.clear();
       return this;
     }
@@ -118,7 +160,7 @@ public final class PlayerHeadiconSet {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       return nextPackage;
     }
 
@@ -128,7 +170,7 @@ public final class PlayerHeadiconSet {
      * @return this
      */
     public PlayerHeadIconSetReq addNextPackage(final byte value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       nextPackage.add(value);
       return this;
     }
@@ -139,7 +181,7 @@ public final class PlayerHeadiconSet {
      * @return this
      */
     public PlayerHeadIconSetReq addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       nextPackage.addAll(values);
       return this;
     }
@@ -150,7 +192,7 @@ public final class PlayerHeadiconSet {
      * @return this
      */
     public PlayerHeadIconSetReq setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -161,6 +203,7 @@ public final class PlayerHeadiconSet {
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         headIcon = other.headIcon;
+        avatarFrame = other.avatarFrame;
         nextPackage.copyFrom(other.nextPackage);
       }
       return this;
@@ -174,6 +217,9 @@ public final class PlayerHeadiconSet {
       cachedSize = -1;
       if (other.hasHeadIcon()) {
         setHeadIcon(other.headIcon);
+      }
+      if (other.hasAvatarFrame()) {
+        setAvatarFrame(other.avatarFrame);
       }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
@@ -189,6 +235,7 @@ public final class PlayerHeadiconSet {
       cachedSize = -1;
       bitField0_ = 0;
       headIcon = 0;
+      avatarFrame = 0;
       nextPackage.clear();
       return this;
     }
@@ -215,6 +262,7 @@ public final class PlayerHeadiconSet {
       PlayerHeadIconSetReq other = (PlayerHeadIconSetReq) o;
       return bitField0_ == other.bitField0_
         && (!hasHeadIcon() || headIcon == other.headIcon)
+        && (!hasAvatarFrame() || avatarFrame == other.avatarFrame)
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
     }
 
@@ -225,6 +273,10 @@ public final class PlayerHeadiconSet {
         output.writeUInt32NoTag(headIcon);
       }
       if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(avatarFrame);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
@@ -237,6 +289,9 @@ public final class PlayerHeadiconSet {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(headIcon);
       }
       if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(avatarFrame);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       return size;
@@ -254,6 +309,15 @@ public final class PlayerHeadiconSet {
             headIcon = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // avatarFrame
+            avatarFrame = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
             if (tag != 16378) {
               break;
             }
@@ -261,7 +325,7 @@ public final class PlayerHeadiconSet {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -288,6 +352,9 @@ public final class PlayerHeadiconSet {
         output.writeUInt32(FieldNames.headIcon, headIcon);
       }
       if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.avatarFrame, avatarFrame);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       output.endObject();
@@ -311,11 +378,22 @@ public final class PlayerHeadiconSet {
             }
             break;
           }
+          case 2042007412: {
+            if (input.isAtField(FieldNames.avatarFrame)) {
+              if (!input.trySkipNullValue()) {
+                avatarFrame = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -2082324045: {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -376,6 +454,8 @@ public final class PlayerHeadiconSet {
      */
     static class FieldNames {
       static final FieldName headIcon = FieldName.forField("HeadIcon");
+
+      static final FieldName avatarFrame = FieldName.forField("AvatarFrame");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
     }

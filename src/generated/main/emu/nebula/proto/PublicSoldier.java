@@ -12,6 +12,7 @@ import us.hebi.quickbuf.ProtoMessage;
 import us.hebi.quickbuf.ProtoSink;
 import us.hebi.quickbuf.ProtoSource;
 import us.hebi.quickbuf.ProtoUtil;
+import us.hebi.quickbuf.RepeatedBoolean;
 import us.hebi.quickbuf.RepeatedByte;
 import us.hebi.quickbuf.RepeatedInt;
 import us.hebi.quickbuf.RepeatedMessage;
@@ -45,7 +46,17 @@ public final class PublicSoldier {
     /**
      * <code>AbilityBuff = 4;</code>
      */
-    AbilityBuff("AbilityBuff", 4);
+    AbilityBuff("AbilityBuff", 4),
+
+    /**
+     * <code>ItemBuff = 5;</code>
+     */
+    ItemBuff("ItemBuff", 5),
+
+    /**
+     * <code>EquipBuff = 6;</code>
+     */
+    EquipBuff("EquipBuff", 6);
 
     /**
      * <code>UnknownBuff = 0;</code>
@@ -71,6 +82,16 @@ public final class PublicSoldier {
      * <code>AbilityBuff = 4;</code>
      */
     public static final int AbilityBuff_VALUE = 4;
+
+    /**
+     * <code>ItemBuff = 5;</code>
+     */
+    public static final int ItemBuff_VALUE = 5;
+
+    /**
+     * <code>EquipBuff = 6;</code>
+     */
+    public static final int EquipBuff_VALUE = 6;
 
     private final String name;
 
@@ -125,7 +146,7 @@ public final class PublicSoldier {
     enum SoldierBuffTypeConverter implements ProtoEnum.EnumConverter<SoldierBuffType> {
       INSTANCE;
 
-      private static final SoldierBuffType[] lookup = new SoldierBuffType[5];
+      private static final SoldierBuffType[] lookup = new SoldierBuffType[7];
 
       static {
         lookup[0] = UnknownBuff;
@@ -133,6 +154,8 @@ public final class PublicSoldier {
         lookup[2] = PartnerBuff;
         lookup[3] = TechNodeBuff;
         lookup[4] = AbilityBuff;
+        lookup[5] = ItemBuff;
+        lookup[6] = EquipBuff;
       }
 
       @Override
@@ -145,25 +168,39 @@ public final class PublicSoldier {
 
       @Override
       public final SoldierBuffType forName(final CharSequence value) {
-        if (value.length() == 8) {
-          if (ProtoUtil.isEqual("CardBuff", value)) {
-            return CardBuff;
+        switch (value.length()) {
+          case 8: {
+            if (ProtoUtil.isEqual("CardBuff", value)) {
+              return CardBuff;
+            }
+            if (ProtoUtil.isEqual("ItemBuff", value)) {
+              return ItemBuff;
+            }
+            break;
           }
-        }
-        if (value.length() == 11) {
-          if (ProtoUtil.isEqual("UnknownBuff", value)) {
-            return UnknownBuff;
+          case 9: {
+            if (ProtoUtil.isEqual("EquipBuff", value)) {
+              return EquipBuff;
+            }
+            break;
           }
-          if (ProtoUtil.isEqual("PartnerBuff", value)) {
-            return PartnerBuff;
+          case 11: {
+            if (ProtoUtil.isEqual("UnknownBuff", value)) {
+              return UnknownBuff;
+            }
+            if (ProtoUtil.isEqual("PartnerBuff", value)) {
+              return PartnerBuff;
+            }
+            if (ProtoUtil.isEqual("AbilityBuff", value)) {
+              return AbilityBuff;
+            }
+            break;
           }
-          if (ProtoUtil.isEqual("AbilityBuff", value)) {
-            return AbilityBuff;
-          }
-        }
-        if (value.length() == 12) {
-          if (ProtoUtil.isEqual("TechNodeBuff", value)) {
-            return TechNodeBuff;
+          case 12: {
+            if (ProtoUtil.isEqual("TechNodeBuff", value)) {
+              return TechNodeBuff;
+            }
+            break;
           }
         }
         return null;
@@ -447,7 +484,27 @@ public final class PublicSoldier {
     /**
      * <code>LoseAllCoin = 7;</code>
      */
-    LoseAllCoin("LoseAllCoin", 7);
+    LoseAllCoin("LoseAllCoin", 7),
+
+    /**
+     * <code>EventEquipmentReward = 8;</code>
+     */
+    EventEquipmentReward("EventEquipmentReward", 8),
+
+    /**
+     * <code>EventItemReward = 9;</code>
+     */
+    EventItemReward("EventItemReward", 9),
+
+    /**
+     * <code>EventExpReward = 10;</code>
+     */
+    EventExpReward("EventExpReward", 10),
+
+    /**
+     * <code>EventFreeRefreshCountReward = 11;</code>
+     */
+    EventFreeRefreshCountReward("EventFreeRefreshCountReward", 11);
 
     /**
      * <code>Next = 0;</code>
@@ -488,6 +545,26 @@ public final class PublicSoldier {
      * <code>LoseAllCoin = 7;</code>
      */
     public static final int LoseAllCoin_VALUE = 7;
+
+    /**
+     * <code>EventEquipmentReward = 8;</code>
+     */
+    public static final int EventEquipmentReward_VALUE = 8;
+
+    /**
+     * <code>EventItemReward = 9;</code>
+     */
+    public static final int EventItemReward_VALUE = 9;
+
+    /**
+     * <code>EventExpReward = 10;</code>
+     */
+    public static final int EventExpReward_VALUE = 10;
+
+    /**
+     * <code>EventFreeRefreshCountReward = 11;</code>
+     */
+    public static final int EventFreeRefreshCountReward_VALUE = 11;
 
     private final String name;
 
@@ -543,7 +620,7 @@ public final class PublicSoldier {
     enum SoldierEventEffectRewardTypeConverter implements ProtoEnum.EnumConverter<SoldierEventEffectRewardType> {
       INSTANCE;
 
-      private static final SoldierEventEffectRewardType[] lookup = new SoldierEventEffectRewardType[8];
+      private static final SoldierEventEffectRewardType[] lookup = new SoldierEventEffectRewardType[12];
 
       static {
         lookup[0] = Next;
@@ -554,6 +631,10 @@ public final class PublicSoldier {
         lookup[5] = Card;
         lookup[6] = CardEffect;
         lookup[7] = LoseAllCoin;
+        lookup[8] = EventEquipmentReward;
+        lookup[9] = EventItemReward;
+        lookup[10] = EventExpReward;
+        lookup[11] = EventFreeRefreshCountReward;
       }
 
       @Override
@@ -606,6 +687,30 @@ public final class PublicSoldier {
           case 11: {
             if (ProtoUtil.isEqual("LoseAllCoin", value)) {
               return LoseAllCoin;
+            }
+            break;
+          }
+          case 14: {
+            if (ProtoUtil.isEqual("EventExpReward", value)) {
+              return EventExpReward;
+            }
+            break;
+          }
+          case 15: {
+            if (ProtoUtil.isEqual("EventItemReward", value)) {
+              return EventItemReward;
+            }
+            break;
+          }
+          case 20: {
+            if (ProtoUtil.isEqual("EventEquipmentReward", value)) {
+              return EventEquipmentReward;
+            }
+            break;
+          }
+          case 27: {
+            if (ProtoUtil.isEqual("EventFreeRefreshCountReward", value)) {
+              return EventFreeRefreshCountReward;
             }
             break;
           }
@@ -3642,6 +3747,11 @@ public final class PublicSoldier {
      */
     private final RepeatedMessage<SoldierBuff> buffs = RepeatedMessage.newEmptyInstance(SoldierBuff.getFactory());
 
+    /**
+     * <code>repeated .SoldierItem Items = 4;</code>
+     */
+    private final RepeatedMessage<SoldierItem> items = RepeatedMessage.newEmptyInstance(SoldierItem.getFactory());
+
     private SoldierBag() {
     }
 
@@ -3924,6 +4034,74 @@ public final class PublicSoldier {
       return this;
     }
 
+    /**
+     * <code>repeated .SoldierItem Items = 4;</code>
+     * @return whether the items field is set
+     */
+    public boolean hasItems() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierItem Items = 4;</code>
+     * @return this
+     */
+    public SoldierBag clearItems() {
+      bitField0_ &= ~0x00000010;
+      items.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierItem Items = 4;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableItems()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierItem> getItems() {
+      return items;
+    }
+
+    /**
+     * <code>repeated .SoldierItem Items = 4;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierItem> getMutableItems() {
+      bitField0_ |= 0x00000010;
+      return items;
+    }
+
+    /**
+     * <code>repeated .SoldierItem Items = 4;</code>
+     * @param value the items to add
+     * @return this
+     */
+    public SoldierBag addItems(final SoldierItem value) {
+      bitField0_ |= 0x00000010;
+      items.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierItem Items = 4;</code>
+     * @param values the items to add
+     * @return this
+     */
+    public SoldierBag addAllItems(final SoldierItem... values) {
+      bitField0_ |= 0x00000010;
+      items.addAll(values);
+      return this;
+    }
+
     @Override
     public SoldierBag copyFrom(final SoldierBag other) {
       cachedSize = other.cachedSize;
@@ -3933,6 +4111,7 @@ public final class PublicSoldier {
         nextPackage.copyFrom(other.nextPackage);
         res.copyFrom(other.res);
         buffs.copyFrom(other.buffs);
+        items.copyFrom(other.items);
       }
       return this;
     }
@@ -3955,6 +4134,9 @@ public final class PublicSoldier {
       if (other.hasBuffs()) {
         getMutableBuffs().addAll(other.buffs);
       }
+      if (other.hasItems()) {
+        getMutableItems().addAll(other.items);
+      }
       return this;
     }
 
@@ -3969,6 +4151,7 @@ public final class PublicSoldier {
       nextPackage.clear();
       res.clear();
       buffs.clear();
+      items.clear();
       return this;
     }
 
@@ -3983,6 +4166,7 @@ public final class PublicSoldier {
       nextPackage.clear();
       res.clearQuick();
       buffs.clearQuick();
+      items.clearQuick();
       return this;
     }
 
@@ -3999,7 +4183,8 @@ public final class PublicSoldier {
         && (!hasDeploy() || deploy.equals(other.deploy))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
         && (!hasRes() || res.equals(other.res))
-        && (!hasBuffs() || buffs.equals(other.buffs));
+        && (!hasBuffs() || buffs.equals(other.buffs))
+        && (!hasItems() || items.equals(other.items));
     }
 
     @Override
@@ -4024,6 +4209,12 @@ public final class PublicSoldier {
           output.writeMessageNoTag(buffs.get(i));
         }
       }
+      if ((bitField0_ & 0x00000010) != 0) {
+        for (int i = 0; i < items.length(); i++) {
+          output.writeRawByte((byte) 34);
+          output.writeMessageNoTag(items.get(i));
+        }
+      }
     }
 
     @Override
@@ -4040,6 +4231,9 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += (1 * buffs.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(buffs);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += (1 * items.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(items);
       }
       return size;
     }
@@ -4081,6 +4275,14 @@ public final class PublicSoldier {
             // buffs
             tag = input.readRepeatedMessage(buffs, tag);
             bitField0_ |= 0x00000008;
+            if (tag != 34) {
+              break;
+            }
+          }
+          case 34: {
+            // items
+            tag = input.readRepeatedMessage(items, tag);
+            bitField0_ |= 0x00000010;
             if (tag != 0) {
               break;
             }
@@ -4113,6 +4315,9 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeRepeatedMessage(FieldNames.buffs, buffs);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRepeatedMessage(FieldNames.items, items);
       }
       output.endObject();
     }
@@ -4162,6 +4367,17 @@ public final class PublicSoldier {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(buffs);
                 bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 70973344: {
+            if (input.isAtField(FieldNames.items)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(items);
+                bitField0_ |= 0x00000010;
               }
             } else {
               input.skipUnknownField();
@@ -4227,6 +4443,8 @@ public final class PublicSoldier {
       static final FieldName res = FieldName.forField("Res");
 
       static final FieldName buffs = FieldName.forField("Buffs");
+
+      static final FieldName items = FieldName.forField("Items");
     }
   }
 
@@ -4250,6 +4468,11 @@ public final class PublicSoldier {
      * <code>repeated .SoldierChess Chess = 2;</code>
      */
     private final RepeatedMessage<SoldierChess> chess = RepeatedMessage.newEmptyInstance(SoldierChess.getFactory());
+
+    /**
+     * <code>repeated .SoldierEquip Equips = 3;</code>
+     */
+    private final RepeatedMessage<SoldierEquip> equips = RepeatedMessage.newEmptyInstance(SoldierEquip.getFactory());
 
     private SoldierDeploy() {
     }
@@ -4445,6 +4668,74 @@ public final class PublicSoldier {
       return this;
     }
 
+    /**
+     * <code>repeated .SoldierEquip Equips = 3;</code>
+     * @return whether the equips field is set
+     */
+    public boolean hasEquips() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip Equips = 3;</code>
+     * @return this
+     */
+    public SoldierDeploy clearEquips() {
+      bitField0_ &= ~0x00000008;
+      equips.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip Equips = 3;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquips()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierEquip> getEquips() {
+      return equips;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip Equips = 3;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierEquip> getMutableEquips() {
+      bitField0_ |= 0x00000008;
+      return equips;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip Equips = 3;</code>
+     * @param value the equips to add
+     * @return this
+     */
+    public SoldierDeploy addEquips(final SoldierEquip value) {
+      bitField0_ |= 0x00000008;
+      equips.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip Equips = 3;</code>
+     * @param values the equips to add
+     * @return this
+     */
+    public SoldierDeploy addAllEquips(final SoldierEquip... values) {
+      bitField0_ |= 0x00000008;
+      equips.addAll(values);
+      return this;
+    }
+
     @Override
     public SoldierDeploy copyFrom(final SoldierDeploy other) {
       cachedSize = other.cachedSize;
@@ -4453,6 +4744,7 @@ public final class PublicSoldier {
         version = other.version;
         nextPackage.copyFrom(other.nextPackage);
         chess.copyFrom(other.chess);
+        equips.copyFrom(other.equips);
       }
       return this;
     }
@@ -4472,6 +4764,9 @@ public final class PublicSoldier {
       if (other.hasChess()) {
         getMutableChess().addAll(other.chess);
       }
+      if (other.hasEquips()) {
+        getMutableEquips().addAll(other.equips);
+      }
       return this;
     }
 
@@ -4485,6 +4780,7 @@ public final class PublicSoldier {
       version = 0;
       nextPackage.clear();
       chess.clear();
+      equips.clear();
       return this;
     }
 
@@ -4497,6 +4793,7 @@ public final class PublicSoldier {
       bitField0_ = 0;
       nextPackage.clear();
       chess.clearQuick();
+      equips.clearQuick();
       return this;
     }
 
@@ -4512,7 +4809,8 @@ public final class PublicSoldier {
       return bitField0_ == other.bitField0_
         && (!hasVersion() || version == other.version)
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
-        && (!hasChess() || chess.equals(other.chess));
+        && (!hasChess() || chess.equals(other.chess))
+        && (!hasEquips() || equips.equals(other.equips));
     }
 
     @Override
@@ -4531,6 +4829,12 @@ public final class PublicSoldier {
           output.writeMessageNoTag(chess.get(i));
         }
       }
+      if ((bitField0_ & 0x00000008) != 0) {
+        for (int i = 0; i < equips.length(); i++) {
+          output.writeRawByte((byte) 26);
+          output.writeMessageNoTag(equips.get(i));
+        }
+      }
     }
 
     @Override
@@ -4544,6 +4848,9 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00000004) != 0) {
         size += (1 * chess.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chess);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += (1 * equips.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equips);
       }
       return size;
     }
@@ -4577,6 +4884,14 @@ public final class PublicSoldier {
             // chess
             tag = input.readRepeatedMessage(chess, tag);
             bitField0_ |= 0x00000004;
+            if (tag != 26) {
+              break;
+            }
+          }
+          case 26: {
+            // equips
+            tag = input.readRepeatedMessage(equips, tag);
+            bitField0_ |= 0x00000008;
             if (tag != 0) {
               break;
             }
@@ -4606,6 +4921,9 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeRepeatedMessage(FieldNames.chess, chess);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRepeatedMessage(FieldNames.equips, equips);
       }
       output.endObject();
     }
@@ -4644,6 +4962,17 @@ public final class PublicSoldier {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(chess);
                 bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2083359331: {
+            if (input.isAtField(FieldNames.equips)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(equips);
+                bitField0_ |= 0x00000008;
               }
             } else {
               input.skipUnknownField();
@@ -4707,6 +5036,8 @@ public final class PublicSoldier {
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
       static final FieldName chess = FieldName.forField("Chess");
+
+      static final FieldName equips = FieldName.forField("Equips");
     }
   }
 
@@ -5158,6 +5489,453 @@ public final class PublicSoldier {
   }
 
   /**
+   * Protobuf type {@code SoldierItem}
+   */
+  public static final class SoldierItem extends ProtoMessage<SoldierItem> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     */
+    private int qty;
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     */
+    private int tid;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierItem() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierItem}
+     */
+    public static SoldierItem newInstance() {
+      return new SoldierItem();
+    }
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     * @return whether the qty field is set
+     */
+    public boolean hasQty() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     * @return this
+     */
+    public SoldierItem clearQty() {
+      bitField0_ &= ~0x00000001;
+      qty = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     * @return the qty
+     */
+    public int getQty() {
+      return qty;
+    }
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     * @param value the qty to set
+     * @return this
+     */
+    public SoldierItem setQty(final int value) {
+      bitField0_ |= 0x00000001;
+      qty = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return whether the tid field is set
+     */
+    public boolean hasTid() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return this
+     */
+    public SoldierItem clearTid() {
+      bitField0_ &= ~0x00000002;
+      tid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return the tid
+     */
+    public int getTid() {
+      return tid;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @param value the tid to set
+     * @return this
+     */
+    public SoldierItem setTid(final int value) {
+      bitField0_ |= 0x00000002;
+      tid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierItem clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierItem addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierItem addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierItem setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierItem copyFrom(final SoldierItem other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        qty = other.qty;
+        tid = other.tid;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierItem mergeFrom(final SoldierItem other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasQty()) {
+        setQty(other.qty);
+      }
+      if (other.hasTid()) {
+        setTid(other.tid);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierItem clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      qty = 0;
+      tid = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierItem clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierItem)) {
+        return false;
+      }
+      SoldierItem other = (SoldierItem) o;
+      return bitField0_ == other.bitField0_
+        && (!hasQty() || qty == other.qty)
+        && (!hasTid() || tid == other.tid)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeInt32NoTag(qty);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeInt32SizeNoTag(qty);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierItem mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16: {
+            // qty
+            qty = input.readInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 8) {
+              break;
+            }
+          }
+          case 8: {
+            // tid
+            tid = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeInt32(FieldNames.qty, qty);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.tid, tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierItem mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 81558: {
+            if (input.isAtField(FieldNames.qty)) {
+              if (!input.trySkipNullValue()) {
+                qty = input.readInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 84079: {
+            if (input.isAtField(FieldNames.tid)) {
+              if (!input.trySkipNullValue()) {
+                tid = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierItem clone() {
+      return new SoldierItem().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierItem parseFrom(final byte[] data) throws InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierItem(), data).checkInitialized();
+    }
+
+    public static SoldierItem parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierItem(), input).checkInitialized();
+    }
+
+    public static SoldierItem parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierItem(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierItem messages
+     */
+    public static MessageFactory<SoldierItem> getFactory() {
+      return SoldierItemFactory.INSTANCE;
+    }
+
+    private enum SoldierItemFactory implements MessageFactory<SoldierItem> {
+      INSTANCE;
+
+      @Override
+      public SoldierItem create() {
+        return SoldierItem.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName qty = FieldName.forField("Qty");
+
+      static final FieldName tid = FieldName.forField("Tid");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
    * Protobuf type {@code SoldierCase}
    */
   public static final class SoldierCase extends ProtoMessage<SoldierCase> implements Cloneable {
@@ -5224,9 +6002,14 @@ public final class PublicSoldier {
     private final DeploySyncCaseData deployOptCase = DeploySyncCaseData.newInstance();
 
     /**
-     * <code>optional .ClientEventCaseData ClientEventCase = 15;</code>
+     * <code>optional .ClientSyncCaseData ClientSyncCase = 15;</code>
      */
-    private final ClientEventCaseData clientEventCase = ClientEventCaseData.newInstance();
+    private final ClientSyncCaseData clientSyncCase = ClientSyncCaseData.newInstance();
+
+    /**
+     * <code>optional .EquipSyncCaseData EquipSyncCase = 16;</code>
+     */
+    private final EquipSyncCaseData equipSyncCase = EquipSyncCaseData.newInstance();
 
     /**
      * <code>optional bytes NextPackage = 2047;</code>
@@ -5910,39 +6693,39 @@ public final class PublicSoldier {
     }
 
     /**
-     * <code>optional .ClientEventCaseData ClientEventCase = 15;</code>
-     * @return whether the clientEventCase field is set
+     * <code>optional .ClientSyncCaseData ClientSyncCase = 15;</code>
+     * @return whether the clientSyncCase field is set
      */
-    public boolean hasClientEventCase() {
+    public boolean hasClientSyncCase() {
       return (bitField0_ & 0x00001000) != 0;
     }
 
     /**
-     * <code>optional .ClientEventCaseData ClientEventCase = 15;</code>
+     * <code>optional .ClientSyncCaseData ClientSyncCase = 15;</code>
      * @return this
      */
-    public SoldierCase clearClientEventCase() {
+    public SoldierCase clearClientSyncCase() {
       bitField0_ &= ~0x00001000;
-      clientEventCase.clear();
+      clientSyncCase.clear();
       return this;
     }
 
     /**
-     * <code>optional .ClientEventCaseData ClientEventCase = 15;</code>
+     * <code>optional .ClientSyncCaseData ClientSyncCase = 15;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
      *
-     * Use {@link #getMutableClientEventCase()} if you want to modify it.
+     * Use {@link #getMutableClientSyncCase()} if you want to modify it.
      *
      * @return internal storage object for reading
      */
-    public ClientEventCaseData getClientEventCase() {
-      return clientEventCase;
+    public ClientSyncCaseData getClientSyncCase() {
+      return clientSyncCase;
     }
 
     /**
-     * <code>optional .ClientEventCaseData ClientEventCase = 15;</code>
+     * <code>optional .ClientSyncCaseData ClientSyncCase = 15;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -5950,19 +6733,76 @@ public final class PublicSoldier {
      *
      * @return internal storage object for modifications
      */
-    public ClientEventCaseData getMutableClientEventCase() {
+    public ClientSyncCaseData getMutableClientSyncCase() {
       bitField0_ |= 0x00001000;
-      return clientEventCase;
+      return clientSyncCase;
     }
 
     /**
-     * <code>optional .ClientEventCaseData ClientEventCase = 15;</code>
-     * @param value the clientEventCase to set
+     * <code>optional .ClientSyncCaseData ClientSyncCase = 15;</code>
+     * @param value the clientSyncCase to set
      * @return this
      */
-    public SoldierCase setClientEventCase(final ClientEventCaseData value) {
+    public SoldierCase setClientSyncCase(final ClientSyncCaseData value) {
       bitField0_ |= 0x00001000;
-      clientEventCase.copyFrom(value);
+      clientSyncCase.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .EquipSyncCaseData EquipSyncCase = 16;</code>
+     * @return whether the equipSyncCase field is set
+     */
+    public boolean hasEquipSyncCase() {
+      return (bitField0_ & 0x00002000) != 0;
+    }
+
+    /**
+     * <code>optional .EquipSyncCaseData EquipSyncCase = 16;</code>
+     * @return this
+     */
+    public SoldierCase clearEquipSyncCase() {
+      bitField0_ &= ~0x00002000;
+      equipSyncCase.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .EquipSyncCaseData EquipSyncCase = 16;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipSyncCase()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public EquipSyncCaseData getEquipSyncCase() {
+      return equipSyncCase;
+    }
+
+    /**
+     * <code>optional .EquipSyncCaseData EquipSyncCase = 16;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public EquipSyncCaseData getMutableEquipSyncCase() {
+      bitField0_ |= 0x00002000;
+      return equipSyncCase;
+    }
+
+    /**
+     * <code>optional .EquipSyncCaseData EquipSyncCase = 16;</code>
+     * @param value the equipSyncCase to set
+     * @return this
+     */
+    public SoldierCase setEquipSyncCase(final EquipSyncCaseData value) {
+      bitField0_ |= 0x00002000;
+      equipSyncCase.copyFrom(value);
       return this;
     }
 
@@ -5971,7 +6811,7 @@ public final class PublicSoldier {
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00002000) != 0;
+      return (bitField0_ & 0x00004000) != 0;
     }
 
     /**
@@ -5979,7 +6819,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierCase clearNextPackage() {
-      bitField0_ &= ~0x00002000;
+      bitField0_ &= ~0x00004000;
       nextPackage.clear();
       return this;
     }
@@ -6008,7 +6848,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       return nextPackage;
     }
 
@@ -6018,7 +6858,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierCase addNextPackage(final byte value) {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       nextPackage.add(value);
       return this;
     }
@@ -6029,7 +6869,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierCase addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       nextPackage.addAll(values);
       return this;
     }
@@ -6040,7 +6880,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierCase setNextPackage(final byte... values) {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -6062,7 +6902,8 @@ public final class PublicSoldier {
         storyEventOfPersonalityCase.copyFrom(other.storyEventOfPersonalityCase);
         storyEventOfCostlyCase.copyFrom(other.storyEventOfCostlyCase);
         deployOptCase.copyFrom(other.deployOptCase);
-        clientEventCase.copyFrom(other.clientEventCase);
+        clientSyncCase.copyFrom(other.clientSyncCase);
+        equipSyncCase.copyFrom(other.equipSyncCase);
         nextPackage.copyFrom(other.nextPackage);
       }
       return this;
@@ -6110,8 +6951,11 @@ public final class PublicSoldier {
       if (other.hasDeployOptCase()) {
         getMutableDeployOptCase().mergeFrom(other.deployOptCase);
       }
-      if (other.hasClientEventCase()) {
-        getMutableClientEventCase().mergeFrom(other.clientEventCase);
+      if (other.hasClientSyncCase()) {
+        getMutableClientSyncCase().mergeFrom(other.clientSyncCase);
+      }
+      if (other.hasEquipSyncCase()) {
+        getMutableEquipSyncCase().mergeFrom(other.equipSyncCase);
       }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
@@ -6138,7 +6982,8 @@ public final class PublicSoldier {
       storyEventOfPersonalityCase.clear();
       storyEventOfCostlyCase.clear();
       deployOptCase.clear();
-      clientEventCase.clear();
+      clientSyncCase.clear();
+      equipSyncCase.clear();
       nextPackage.clear();
       return this;
     }
@@ -6161,7 +7006,8 @@ public final class PublicSoldier {
       storyEventOfPersonalityCase.clearQuick();
       storyEventOfCostlyCase.clearQuick();
       deployOptCase.clearQuick();
-      clientEventCase.clearQuick();
+      clientSyncCase.clearQuick();
+      equipSyncCase.clearQuick();
       nextPackage.clear();
       return this;
     }
@@ -6188,7 +7034,8 @@ public final class PublicSoldier {
         && (!hasStoryEventOfPersonalityCase() || storyEventOfPersonalityCase.equals(other.storyEventOfPersonalityCase))
         && (!hasStoryEventOfCostlyCase() || storyEventOfCostlyCase.equals(other.storyEventOfCostlyCase))
         && (!hasDeployOptCase() || deployOptCase.equals(other.deployOptCase))
-        && (!hasClientEventCase() || clientEventCase.equals(other.clientEventCase))
+        && (!hasClientSyncCase() || clientSyncCase.equals(other.clientSyncCase))
+        && (!hasEquipSyncCase() || equipSyncCase.equals(other.equipSyncCase))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
     }
 
@@ -6244,9 +7091,13 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00001000) != 0) {
         output.writeRawByte((byte) 122);
-        output.writeMessageNoTag(clientEventCase);
+        output.writeMessageNoTag(clientSyncCase);
       }
       if ((bitField0_ & 0x00002000) != 0) {
+        output.writeRawLittleEndian16((short) 386);
+        output.writeMessageNoTag(equipSyncCase);
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
@@ -6292,9 +7143,12 @@ public final class PublicSoldier {
         size += 1 + ProtoSink.computeMessageSizeNoTag(deployOptCase);
       }
       if ((bitField0_ & 0x00001000) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(clientEventCase);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(clientSyncCase);
       }
       if ((bitField0_ & 0x00002000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(equipSyncCase);
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       return size;
@@ -6416,9 +7270,18 @@ public final class PublicSoldier {
             }
           }
           case 122: {
-            // clientEventCase
-            input.readMessage(clientEventCase);
+            // clientSyncCase
+            input.readMessage(clientSyncCase);
             bitField0_ |= 0x00001000;
+            tag = input.readTag();
+            if (tag != 130) {
+              break;
+            }
+          }
+          case 130: {
+            // equipSyncCase
+            input.readMessage(equipSyncCase);
+            bitField0_ |= 0x00002000;
             tag = input.readTag();
             if (tag != 16378) {
               break;
@@ -6427,7 +7290,7 @@ public final class PublicSoldier {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00002000;
+            bitField0_ |= 0x00004000;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -6487,9 +7350,12 @@ public final class PublicSoldier {
         output.writeMessage(FieldNames.deployOptCase, deployOptCase);
       }
       if ((bitField0_ & 0x00001000) != 0) {
-        output.writeMessage(FieldNames.clientEventCase, clientEventCase);
+        output.writeMessage(FieldNames.clientSyncCase, clientSyncCase);
       }
       if ((bitField0_ & 0x00002000) != 0) {
+        output.writeMessage(FieldNames.equipSyncCase, equipSyncCase);
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       output.endObject();
@@ -6634,11 +7500,22 @@ public final class PublicSoldier {
             }
             break;
           }
-          case -811107009: {
-            if (input.isAtField(FieldNames.clientEventCase)) {
+          case 957771126: {
+            if (input.isAtField(FieldNames.clientSyncCase)) {
               if (!input.trySkipNullValue()) {
-                input.readMessage(clientEventCase);
+                input.readMessage(clientSyncCase);
                 bitField0_ |= 0x00001000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 996937883: {
+            if (input.isAtField(FieldNames.equipSyncCase)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(equipSyncCase);
+                bitField0_ |= 0x00002000;
               }
             } else {
               input.skipUnknownField();
@@ -6649,7 +7526,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00002000;
+                bitField0_ |= 0x00004000;
               }
             } else {
               input.skipUnknownField();
@@ -6732,7 +7609,9 @@ public final class PublicSoldier {
 
       static final FieldName deployOptCase = FieldName.forField("DeployOptCase");
 
-      static final FieldName clientEventCase = FieldName.forField("ClientEventCase");
+      static final FieldName clientSyncCase = FieldName.forField("ClientSyncCase");
+
+      static final FieldName equipSyncCase = FieldName.forField("EquipSyncCase");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
     }
@@ -7758,19 +8637,34 @@ public final class PublicSoldier {
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
 
     /**
-     * <code>repeated .SoldierChess Consume = 1;</code>
+     * <code>repeated .SoldierChess ChessConsume = 1;</code>
      */
-    private final RepeatedMessage<SoldierChess> consume = RepeatedMessage.newEmptyInstance(SoldierChess.getFactory());
+    private final RepeatedMessage<SoldierChess> chessConsume = RepeatedMessage.newEmptyInstance(SoldierChess.getFactory());
 
     /**
-     * <code>repeated .SoldierChess Obtain = 2;</code>
+     * <code>repeated .SoldierChess ChessObtain = 2;</code>
      */
-    private final RepeatedMessage<SoldierChess> obtain = RepeatedMessage.newEmptyInstance(SoldierChess.getFactory());
+    private final RepeatedMessage<SoldierChess> chessObtain = RepeatedMessage.newEmptyInstance(SoldierChess.getFactory());
 
     /**
-     * <code>repeated .SoldierChess Update = 3;</code>
+     * <code>repeated .SoldierChess ChessUpdate = 3;</code>
      */
-    private final RepeatedMessage<SoldierChess> update = RepeatedMessage.newEmptyInstance(SoldierChess.getFactory());
+    private final RepeatedMessage<SoldierChess> chessUpdate = RepeatedMessage.newEmptyInstance(SoldierChess.getFactory());
+
+    /**
+     * <code>repeated .SoldierEquip EquipObtain = 4;</code>
+     */
+    private final RepeatedMessage<SoldierEquip> equipObtain = RepeatedMessage.newEmptyInstance(SoldierEquip.getFactory());
+
+    /**
+     * <code>repeated .SoldierEquip EquipConsume = 5;</code>
+     */
+    private final RepeatedMessage<SoldierEquip> equipConsume = RepeatedMessage.newEmptyInstance(SoldierEquip.getFactory());
+
+    /**
+     * <code>repeated .SoldierEquip EquipUpdate = 6;</code>
+     */
+    private final RepeatedMessage<SoldierEquip> equipUpdate = RepeatedMessage.newEmptyInstance(SoldierEquip.getFactory());
 
     private SoldierTransform() {
     }
@@ -7862,39 +8756,39 @@ public final class PublicSoldier {
     }
 
     /**
-     * <code>repeated .SoldierChess Consume = 1;</code>
-     * @return whether the consume field is set
+     * <code>repeated .SoldierChess ChessConsume = 1;</code>
+     * @return whether the chessConsume field is set
      */
-    public boolean hasConsume() {
+    public boolean hasChessConsume() {
       return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
-     * <code>repeated .SoldierChess Consume = 1;</code>
+     * <code>repeated .SoldierChess ChessConsume = 1;</code>
      * @return this
      */
-    public SoldierTransform clearConsume() {
+    public SoldierTransform clearChessConsume() {
       bitField0_ &= ~0x00000002;
-      consume.clear();
+      chessConsume.clear();
       return this;
     }
 
     /**
-     * <code>repeated .SoldierChess Consume = 1;</code>
+     * <code>repeated .SoldierChess ChessConsume = 1;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
      *
-     * Use {@link #getMutableConsume()} if you want to modify it.
+     * Use {@link #getMutableChessConsume()} if you want to modify it.
      *
      * @return internal storage object for reading
      */
-    public RepeatedMessage<SoldierChess> getConsume() {
-      return consume;
+    public RepeatedMessage<SoldierChess> getChessConsume() {
+      return chessConsume;
     }
 
     /**
-     * <code>repeated .SoldierChess Consume = 1;</code>
+     * <code>repeated .SoldierChess ChessConsume = 1;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -7902,67 +8796,67 @@ public final class PublicSoldier {
      *
      * @return internal storage object for modifications
      */
-    public RepeatedMessage<SoldierChess> getMutableConsume() {
+    public RepeatedMessage<SoldierChess> getMutableChessConsume() {
       bitField0_ |= 0x00000002;
-      return consume;
+      return chessConsume;
     }
 
     /**
-     * <code>repeated .SoldierChess Consume = 1;</code>
-     * @param value the consume to add
+     * <code>repeated .SoldierChess ChessConsume = 1;</code>
+     * @param value the chessConsume to add
      * @return this
      */
-    public SoldierTransform addConsume(final SoldierChess value) {
+    public SoldierTransform addChessConsume(final SoldierChess value) {
       bitField0_ |= 0x00000002;
-      consume.add(value);
+      chessConsume.add(value);
       return this;
     }
 
     /**
-     * <code>repeated .SoldierChess Consume = 1;</code>
-     * @param values the consume to add
+     * <code>repeated .SoldierChess ChessConsume = 1;</code>
+     * @param values the chessConsume to add
      * @return this
      */
-    public SoldierTransform addAllConsume(final SoldierChess... values) {
+    public SoldierTransform addAllChessConsume(final SoldierChess... values) {
       bitField0_ |= 0x00000002;
-      consume.addAll(values);
+      chessConsume.addAll(values);
       return this;
     }
 
     /**
-     * <code>repeated .SoldierChess Obtain = 2;</code>
-     * @return whether the obtain field is set
+     * <code>repeated .SoldierChess ChessObtain = 2;</code>
+     * @return whether the chessObtain field is set
      */
-    public boolean hasObtain() {
+    public boolean hasChessObtain() {
       return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>repeated .SoldierChess Obtain = 2;</code>
+     * <code>repeated .SoldierChess ChessObtain = 2;</code>
      * @return this
      */
-    public SoldierTransform clearObtain() {
+    public SoldierTransform clearChessObtain() {
       bitField0_ &= ~0x00000004;
-      obtain.clear();
+      chessObtain.clear();
       return this;
     }
 
     /**
-     * <code>repeated .SoldierChess Obtain = 2;</code>
+     * <code>repeated .SoldierChess ChessObtain = 2;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
      *
-     * Use {@link #getMutableObtain()} if you want to modify it.
+     * Use {@link #getMutableChessObtain()} if you want to modify it.
      *
      * @return internal storage object for reading
      */
-    public RepeatedMessage<SoldierChess> getObtain() {
-      return obtain;
+    public RepeatedMessage<SoldierChess> getChessObtain() {
+      return chessObtain;
     }
 
     /**
-     * <code>repeated .SoldierChess Obtain = 2;</code>
+     * <code>repeated .SoldierChess ChessObtain = 2;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -7970,67 +8864,67 @@ public final class PublicSoldier {
      *
      * @return internal storage object for modifications
      */
-    public RepeatedMessage<SoldierChess> getMutableObtain() {
+    public RepeatedMessage<SoldierChess> getMutableChessObtain() {
       bitField0_ |= 0x00000004;
-      return obtain;
+      return chessObtain;
     }
 
     /**
-     * <code>repeated .SoldierChess Obtain = 2;</code>
-     * @param value the obtain to add
+     * <code>repeated .SoldierChess ChessObtain = 2;</code>
+     * @param value the chessObtain to add
      * @return this
      */
-    public SoldierTransform addObtain(final SoldierChess value) {
+    public SoldierTransform addChessObtain(final SoldierChess value) {
       bitField0_ |= 0x00000004;
-      obtain.add(value);
+      chessObtain.add(value);
       return this;
     }
 
     /**
-     * <code>repeated .SoldierChess Obtain = 2;</code>
-     * @param values the obtain to add
+     * <code>repeated .SoldierChess ChessObtain = 2;</code>
+     * @param values the chessObtain to add
      * @return this
      */
-    public SoldierTransform addAllObtain(final SoldierChess... values) {
+    public SoldierTransform addAllChessObtain(final SoldierChess... values) {
       bitField0_ |= 0x00000004;
-      obtain.addAll(values);
+      chessObtain.addAll(values);
       return this;
     }
 
     /**
-     * <code>repeated .SoldierChess Update = 3;</code>
-     * @return whether the update field is set
+     * <code>repeated .SoldierChess ChessUpdate = 3;</code>
+     * @return whether the chessUpdate field is set
      */
-    public boolean hasUpdate() {
+    public boolean hasChessUpdate() {
       return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
-     * <code>repeated .SoldierChess Update = 3;</code>
+     * <code>repeated .SoldierChess ChessUpdate = 3;</code>
      * @return this
      */
-    public SoldierTransform clearUpdate() {
+    public SoldierTransform clearChessUpdate() {
       bitField0_ &= ~0x00000008;
-      update.clear();
+      chessUpdate.clear();
       return this;
     }
 
     /**
-     * <code>repeated .SoldierChess Update = 3;</code>
+     * <code>repeated .SoldierChess ChessUpdate = 3;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
      *
-     * Use {@link #getMutableUpdate()} if you want to modify it.
+     * Use {@link #getMutableChessUpdate()} if you want to modify it.
      *
      * @return internal storage object for reading
      */
-    public RepeatedMessage<SoldierChess> getUpdate() {
-      return update;
+    public RepeatedMessage<SoldierChess> getChessUpdate() {
+      return chessUpdate;
     }
 
     /**
-     * <code>repeated .SoldierChess Update = 3;</code>
+     * <code>repeated .SoldierChess ChessUpdate = 3;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -8038,30 +8932,234 @@ public final class PublicSoldier {
      *
      * @return internal storage object for modifications
      */
-    public RepeatedMessage<SoldierChess> getMutableUpdate() {
+    public RepeatedMessage<SoldierChess> getMutableChessUpdate() {
       bitField0_ |= 0x00000008;
-      return update;
+      return chessUpdate;
     }
 
     /**
-     * <code>repeated .SoldierChess Update = 3;</code>
-     * @param value the update to add
+     * <code>repeated .SoldierChess ChessUpdate = 3;</code>
+     * @param value the chessUpdate to add
      * @return this
      */
-    public SoldierTransform addUpdate(final SoldierChess value) {
+    public SoldierTransform addChessUpdate(final SoldierChess value) {
       bitField0_ |= 0x00000008;
-      update.add(value);
+      chessUpdate.add(value);
       return this;
     }
 
     /**
-     * <code>repeated .SoldierChess Update = 3;</code>
-     * @param values the update to add
+     * <code>repeated .SoldierChess ChessUpdate = 3;</code>
+     * @param values the chessUpdate to add
      * @return this
      */
-    public SoldierTransform addAllUpdate(final SoldierChess... values) {
+    public SoldierTransform addAllChessUpdate(final SoldierChess... values) {
       bitField0_ |= 0x00000008;
-      update.addAll(values);
+      chessUpdate.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipObtain = 4;</code>
+     * @return whether the equipObtain field is set
+     */
+    public boolean hasEquipObtain() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipObtain = 4;</code>
+     * @return this
+     */
+    public SoldierTransform clearEquipObtain() {
+      bitField0_ &= ~0x00000010;
+      equipObtain.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipObtain = 4;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipObtain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierEquip> getEquipObtain() {
+      return equipObtain;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipObtain = 4;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierEquip> getMutableEquipObtain() {
+      bitField0_ |= 0x00000010;
+      return equipObtain;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipObtain = 4;</code>
+     * @param value the equipObtain to add
+     * @return this
+     */
+    public SoldierTransform addEquipObtain(final SoldierEquip value) {
+      bitField0_ |= 0x00000010;
+      equipObtain.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipObtain = 4;</code>
+     * @param values the equipObtain to add
+     * @return this
+     */
+    public SoldierTransform addAllEquipObtain(final SoldierEquip... values) {
+      bitField0_ |= 0x00000010;
+      equipObtain.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipConsume = 5;</code>
+     * @return whether the equipConsume field is set
+     */
+    public boolean hasEquipConsume() {
+      return (bitField0_ & 0x00000020) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipConsume = 5;</code>
+     * @return this
+     */
+    public SoldierTransform clearEquipConsume() {
+      bitField0_ &= ~0x00000020;
+      equipConsume.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipConsume = 5;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipConsume()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierEquip> getEquipConsume() {
+      return equipConsume;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipConsume = 5;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierEquip> getMutableEquipConsume() {
+      bitField0_ |= 0x00000020;
+      return equipConsume;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipConsume = 5;</code>
+     * @param value the equipConsume to add
+     * @return this
+     */
+    public SoldierTransform addEquipConsume(final SoldierEquip value) {
+      bitField0_ |= 0x00000020;
+      equipConsume.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipConsume = 5;</code>
+     * @param values the equipConsume to add
+     * @return this
+     */
+    public SoldierTransform addAllEquipConsume(final SoldierEquip... values) {
+      bitField0_ |= 0x00000020;
+      equipConsume.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipUpdate = 6;</code>
+     * @return whether the equipUpdate field is set
+     */
+    public boolean hasEquipUpdate() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipUpdate = 6;</code>
+     * @return this
+     */
+    public SoldierTransform clearEquipUpdate() {
+      bitField0_ &= ~0x00000040;
+      equipUpdate.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipUpdate = 6;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipUpdate()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierEquip> getEquipUpdate() {
+      return equipUpdate;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipUpdate = 6;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierEquip> getMutableEquipUpdate() {
+      bitField0_ |= 0x00000040;
+      return equipUpdate;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipUpdate = 6;</code>
+     * @param value the equipUpdate to add
+     * @return this
+     */
+    public SoldierTransform addEquipUpdate(final SoldierEquip value) {
+      bitField0_ |= 0x00000040;
+      equipUpdate.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipUpdate = 6;</code>
+     * @param values the equipUpdate to add
+     * @return this
+     */
+    public SoldierTransform addAllEquipUpdate(final SoldierEquip... values) {
+      bitField0_ |= 0x00000040;
+      equipUpdate.addAll(values);
       return this;
     }
 
@@ -8071,9 +9169,12 @@ public final class PublicSoldier {
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         nextPackage.copyFrom(other.nextPackage);
-        consume.copyFrom(other.consume);
-        obtain.copyFrom(other.obtain);
-        update.copyFrom(other.update);
+        chessConsume.copyFrom(other.chessConsume);
+        chessObtain.copyFrom(other.chessObtain);
+        chessUpdate.copyFrom(other.chessUpdate);
+        equipObtain.copyFrom(other.equipObtain);
+        equipConsume.copyFrom(other.equipConsume);
+        equipUpdate.copyFrom(other.equipUpdate);
       }
       return this;
     }
@@ -8087,14 +9188,23 @@ public final class PublicSoldier {
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
-      if (other.hasConsume()) {
-        getMutableConsume().addAll(other.consume);
+      if (other.hasChessConsume()) {
+        getMutableChessConsume().addAll(other.chessConsume);
       }
-      if (other.hasObtain()) {
-        getMutableObtain().addAll(other.obtain);
+      if (other.hasChessObtain()) {
+        getMutableChessObtain().addAll(other.chessObtain);
       }
-      if (other.hasUpdate()) {
-        getMutableUpdate().addAll(other.update);
+      if (other.hasChessUpdate()) {
+        getMutableChessUpdate().addAll(other.chessUpdate);
+      }
+      if (other.hasEquipObtain()) {
+        getMutableEquipObtain().addAll(other.equipObtain);
+      }
+      if (other.hasEquipConsume()) {
+        getMutableEquipConsume().addAll(other.equipConsume);
+      }
+      if (other.hasEquipUpdate()) {
+        getMutableEquipUpdate().addAll(other.equipUpdate);
       }
       return this;
     }
@@ -8107,9 +9217,12 @@ public final class PublicSoldier {
       cachedSize = -1;
       bitField0_ = 0;
       nextPackage.clear();
-      consume.clear();
-      obtain.clear();
-      update.clear();
+      chessConsume.clear();
+      chessObtain.clear();
+      chessUpdate.clear();
+      equipObtain.clear();
+      equipConsume.clear();
+      equipUpdate.clear();
       return this;
     }
 
@@ -8121,9 +9234,12 @@ public final class PublicSoldier {
       cachedSize = -1;
       bitField0_ = 0;
       nextPackage.clear();
-      consume.clearQuick();
-      obtain.clearQuick();
-      update.clearQuick();
+      chessConsume.clearQuick();
+      chessObtain.clearQuick();
+      chessUpdate.clearQuick();
+      equipObtain.clearQuick();
+      equipConsume.clearQuick();
+      equipUpdate.clearQuick();
       return this;
     }
 
@@ -8138,9 +9254,12 @@ public final class PublicSoldier {
       SoldierTransform other = (SoldierTransform) o;
       return bitField0_ == other.bitField0_
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
-        && (!hasConsume() || consume.equals(other.consume))
-        && (!hasObtain() || obtain.equals(other.obtain))
-        && (!hasUpdate() || update.equals(other.update));
+        && (!hasChessConsume() || chessConsume.equals(other.chessConsume))
+        && (!hasChessObtain() || chessObtain.equals(other.chessObtain))
+        && (!hasChessUpdate() || chessUpdate.equals(other.chessUpdate))
+        && (!hasEquipObtain() || equipObtain.equals(other.equipObtain))
+        && (!hasEquipConsume() || equipConsume.equals(other.equipConsume))
+        && (!hasEquipUpdate() || equipUpdate.equals(other.equipUpdate));
     }
 
     @Override
@@ -8150,21 +9269,39 @@ public final class PublicSoldier {
         output.writeBytesNoTag(nextPackage);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        for (int i = 0; i < consume.length(); i++) {
+        for (int i = 0; i < chessConsume.length(); i++) {
           output.writeRawByte((byte) 10);
-          output.writeMessageNoTag(consume.get(i));
+          output.writeMessageNoTag(chessConsume.get(i));
         }
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        for (int i = 0; i < obtain.length(); i++) {
+        for (int i = 0; i < chessObtain.length(); i++) {
           output.writeRawByte((byte) 18);
-          output.writeMessageNoTag(obtain.get(i));
+          output.writeMessageNoTag(chessObtain.get(i));
         }
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        for (int i = 0; i < update.length(); i++) {
+        for (int i = 0; i < chessUpdate.length(); i++) {
           output.writeRawByte((byte) 26);
-          output.writeMessageNoTag(update.get(i));
+          output.writeMessageNoTag(chessUpdate.get(i));
+        }
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        for (int i = 0; i < equipObtain.length(); i++) {
+          output.writeRawByte((byte) 34);
+          output.writeMessageNoTag(equipObtain.get(i));
+        }
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        for (int i = 0; i < equipConsume.length(); i++) {
+          output.writeRawByte((byte) 42);
+          output.writeMessageNoTag(equipConsume.get(i));
+        }
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        for (int i = 0; i < equipUpdate.length(); i++) {
+          output.writeRawByte((byte) 50);
+          output.writeMessageNoTag(equipUpdate.get(i));
         }
       }
     }
@@ -8176,13 +9313,22 @@ public final class PublicSoldier {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += (1 * consume.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(consume);
+        size += (1 * chessConsume.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chessConsume);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += (1 * obtain.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(obtain);
+        size += (1 * chessObtain.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chessObtain);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += (1 * update.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(update);
+        size += (1 * chessUpdate.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chessUpdate);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += (1 * equipObtain.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipObtain);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        size += (1 * equipConsume.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipConsume);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        size += (1 * equipUpdate.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipUpdate);
       }
       return size;
     }
@@ -8204,25 +9350,49 @@ public final class PublicSoldier {
             }
           }
           case 10: {
-            // consume
-            tag = input.readRepeatedMessage(consume, tag);
+            // chessConsume
+            tag = input.readRepeatedMessage(chessConsume, tag);
             bitField0_ |= 0x00000002;
             if (tag != 18) {
               break;
             }
           }
           case 18: {
-            // obtain
-            tag = input.readRepeatedMessage(obtain, tag);
+            // chessObtain
+            tag = input.readRepeatedMessage(chessObtain, tag);
             bitField0_ |= 0x00000004;
             if (tag != 26) {
               break;
             }
           }
           case 26: {
-            // update
-            tag = input.readRepeatedMessage(update, tag);
+            // chessUpdate
+            tag = input.readRepeatedMessage(chessUpdate, tag);
             bitField0_ |= 0x00000008;
+            if (tag != 34) {
+              break;
+            }
+          }
+          case 34: {
+            // equipObtain
+            tag = input.readRepeatedMessage(equipObtain, tag);
+            bitField0_ |= 0x00000010;
+            if (tag != 42) {
+              break;
+            }
+          }
+          case 42: {
+            // equipConsume
+            tag = input.readRepeatedMessage(equipConsume, tag);
+            bitField0_ |= 0x00000020;
+            if (tag != 50) {
+              break;
+            }
+          }
+          case 50: {
+            // equipUpdate
+            tag = input.readRepeatedMessage(equipUpdate, tag);
+            bitField0_ |= 0x00000040;
             if (tag != 0) {
               break;
             }
@@ -8248,13 +9418,22 @@ public final class PublicSoldier {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRepeatedMessage(FieldNames.consume, consume);
+        output.writeRepeatedMessage(FieldNames.chessConsume, chessConsume);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeRepeatedMessage(FieldNames.obtain, obtain);
+        output.writeRepeatedMessage(FieldNames.chessObtain, chessObtain);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeRepeatedMessage(FieldNames.update, update);
+        output.writeRepeatedMessage(FieldNames.chessUpdate, chessUpdate);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRepeatedMessage(FieldNames.equipObtain, equipObtain);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeRepeatedMessage(FieldNames.equipConsume, equipConsume);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        output.writeRepeatedMessage(FieldNames.equipUpdate, equipUpdate);
       }
       output.endObject();
     }
@@ -8277,10 +9456,10 @@ public final class PublicSoldier {
             }
             break;
           }
-          case -1678797860: {
-            if (input.isAtField(FieldNames.consume)) {
+          case -1036705540: {
+            if (input.isAtField(FieldNames.chessConsume)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedMessage(consume);
+                input.readRepeatedMessage(chessConsume);
                 bitField0_ |= 0x00000002;
               }
             } else {
@@ -8288,10 +9467,10 @@ public final class PublicSoldier {
             }
             break;
           }
-          case -1939206971: {
-            if (input.isAtField(FieldNames.obtain)) {
+          case -1364304987: {
+            if (input.isAtField(FieldNames.chessObtain)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedMessage(obtain);
+                input.readRepeatedMessage(chessObtain);
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -8299,11 +9478,44 @@ public final class PublicSoldier {
             }
             break;
           }
-          case -1754979095: {
-            if (input.isAtField(FieldNames.update)) {
+          case -1180077111: {
+            if (input.isAtField(FieldNames.chessUpdate)) {
               if (!input.trySkipNullValue()) {
-                input.readRepeatedMessage(update);
+                input.readRepeatedMessage(chessUpdate);
                 bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 97859797: {
+            if (input.isAtField(FieldNames.equipObtain)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(equipObtain);
+                bitField0_ |= 0x00000010;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1340729804: {
+            if (input.isAtField(FieldNames.equipConsume)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(equipConsume);
+                bitField0_ |= 0x00000020;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 282087673: {
+            if (input.isAtField(FieldNames.equipUpdate)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(equipUpdate);
+                bitField0_ |= 0x00000040;
               }
             } else {
               input.skipUnknownField();
@@ -8365,11 +9577,17 @@ public final class PublicSoldier {
     static class FieldNames {
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
-      static final FieldName consume = FieldName.forField("Consume");
+      static final FieldName chessConsume = FieldName.forField("ChessConsume");
 
-      static final FieldName obtain = FieldName.forField("Obtain");
+      static final FieldName chessObtain = FieldName.forField("ChessObtain");
 
-      static final FieldName update = FieldName.forField("Update");
+      static final FieldName chessUpdate = FieldName.forField("ChessUpdate");
+
+      static final FieldName equipObtain = FieldName.forField("EquipObtain");
+
+      static final FieldName equipConsume = FieldName.forField("EquipConsume");
+
+      static final FieldName equipUpdate = FieldName.forField("EquipUpdate");
     }
   }
 
@@ -8931,6 +10149,1775 @@ public final class PublicSoldier {
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
       static final FieldName transforms = FieldName.forField("Transforms");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEquipAttr}
+   */
+  public static final class SoldierEquipAttr extends ProtoMessage<SoldierEquipAttr> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Key = 1;</code>
+     */
+    private int key;
+
+    /**
+     * <code>optional uint32 Value = 2;</code>
+     */
+    private int value_;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEquipAttr() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEquipAttr}
+     */
+    public static SoldierEquipAttr newInstance() {
+      return new SoldierEquipAttr();
+    }
+
+    /**
+     * <code>optional uint32 Key = 1;</code>
+     * @return whether the key field is set
+     */
+    public boolean hasKey() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Key = 1;</code>
+     * @return this
+     */
+    public SoldierEquipAttr clearKey() {
+      bitField0_ &= ~0x00000001;
+      key = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Key = 1;</code>
+     * @return the key
+     */
+    public int getKey() {
+      return key;
+    }
+
+    /**
+     * <code>optional uint32 Key = 1;</code>
+     * @param value the key to set
+     * @return this
+     */
+    public SoldierEquipAttr setKey(final int value) {
+      bitField0_ |= 0x00000001;
+      key = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Value = 2;</code>
+     * @return whether the value_ field is set
+     */
+    public boolean hasValue() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Value = 2;</code>
+     * @return this
+     */
+    public SoldierEquipAttr clearValue() {
+      bitField0_ &= ~0x00000002;
+      value_ = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Value = 2;</code>
+     * @return the value_
+     */
+    public int getValue() {
+      return value_;
+    }
+
+    /**
+     * <code>optional uint32 Value = 2;</code>
+     * @param value the value_ to set
+     * @return this
+     */
+    public SoldierEquipAttr setValue(final int value) {
+      bitField0_ |= 0x00000002;
+      value_ = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEquipAttr clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEquipAttr addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEquipAttr addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEquipAttr setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEquipAttr copyFrom(final SoldierEquipAttr other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        key = other.key;
+        value_ = other.value_;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEquipAttr mergeFrom(final SoldierEquipAttr other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasKey()) {
+        setKey(other.key);
+      }
+      if (other.hasValue()) {
+        setValue(other.value_);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEquipAttr clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      key = 0;
+      value_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEquipAttr clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEquipAttr)) {
+        return false;
+      }
+      SoldierEquipAttr other = (SoldierEquipAttr) o;
+      return bitField0_ == other.bitField0_
+        && (!hasKey() || key == other.key)
+        && (!hasValue() || value_ == other.value_)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(key);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(value_);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(key);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(value_);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEquipAttr mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // key
+            key = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // value_
+            value_ = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.key, key);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.value_, value_);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEquipAttr mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 75327: {
+            if (input.isAtField(FieldNames.key)) {
+              if (!input.trySkipNullValue()) {
+                key = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 82420049: {
+            if (input.isAtField(FieldNames.value_)) {
+              if (!input.trySkipNullValue()) {
+                value_ = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEquipAttr clone() {
+      return new SoldierEquipAttr().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEquipAttr parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEquipAttr(), data).checkInitialized();
+    }
+
+    public static SoldierEquipAttr parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEquipAttr(), input).checkInitialized();
+    }
+
+    public static SoldierEquipAttr parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEquipAttr(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEquipAttr messages
+     */
+    public static MessageFactory<SoldierEquipAttr> getFactory() {
+      return SoldierEquipAttrFactory.INSTANCE;
+    }
+
+    private enum SoldierEquipAttrFactory implements MessageFactory<SoldierEquipAttr> {
+      INSTANCE;
+
+      @Override
+      public SoldierEquipAttr create() {
+        return SoldierEquipAttr.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName key = FieldName.forField("Key");
+
+      static final FieldName value_ = FieldName.forField("Value");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEquip}
+   */
+  public static final class SoldierEquip extends ProtoMessage<SoldierEquip> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 UID = 1;</code>
+     */
+    private int uID;
+
+    /**
+     * <code>optional uint32 Tid = 2;</code>
+     */
+    private int tid;
+
+    /**
+     * <code>optional uint32 ChessUID = 4;</code>
+     */
+    private int chessUID;
+
+    /**
+     * <code>optional uint32 Slot = 5;</code>
+     */
+    private int slot;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .SoldierEquipAttr Attrs = 3;</code>
+     */
+    private final RepeatedMessage<SoldierEquipAttr> attrs = RepeatedMessage.newEmptyInstance(SoldierEquipAttr.getFactory());
+
+    private SoldierEquip() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEquip}
+     */
+    public static SoldierEquip newInstance() {
+      return new SoldierEquip();
+    }
+
+    /**
+     * <code>optional uint32 UID = 1;</code>
+     * @return whether the uID field is set
+     */
+    public boolean hasUID() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 UID = 1;</code>
+     * @return this
+     */
+    public SoldierEquip clearUID() {
+      bitField0_ &= ~0x00000001;
+      uID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 UID = 1;</code>
+     * @return the uID
+     */
+    public int getUID() {
+      return uID;
+    }
+
+    /**
+     * <code>optional uint32 UID = 1;</code>
+     * @param value the uID to set
+     * @return this
+     */
+    public SoldierEquip setUID(final int value) {
+      bitField0_ |= 0x00000001;
+      uID = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 2;</code>
+     * @return whether the tid field is set
+     */
+    public boolean hasTid() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 2;</code>
+     * @return this
+     */
+    public SoldierEquip clearTid() {
+      bitField0_ &= ~0x00000002;
+      tid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 2;</code>
+     * @return the tid
+     */
+    public int getTid() {
+      return tid;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 2;</code>
+     * @param value the tid to set
+     * @return this
+     */
+    public SoldierEquip setTid(final int value) {
+      bitField0_ |= 0x00000002;
+      tid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 4;</code>
+     * @return whether the chessUID field is set
+     */
+    public boolean hasChessUID() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 4;</code>
+     * @return this
+     */
+    public SoldierEquip clearChessUID() {
+      bitField0_ &= ~0x00000004;
+      chessUID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 4;</code>
+     * @return the chessUID
+     */
+    public int getChessUID() {
+      return chessUID;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 4;</code>
+     * @param value the chessUID to set
+     * @return this
+     */
+    public SoldierEquip setChessUID(final int value) {
+      bitField0_ |= 0x00000004;
+      chessUID = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 5;</code>
+     * @return whether the slot field is set
+     */
+    public boolean hasSlot() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 5;</code>
+     * @return this
+     */
+    public SoldierEquip clearSlot() {
+      bitField0_ &= ~0x00000008;
+      slot = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 5;</code>
+     * @return the slot
+     */
+    public int getSlot() {
+      return slot;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 5;</code>
+     * @param value the slot to set
+     * @return this
+     */
+    public SoldierEquip setSlot(final int value) {
+      bitField0_ |= 0x00000008;
+      slot = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEquip clearNextPackage() {
+      bitField0_ &= ~0x00000010;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000010;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEquip addNextPackage(final byte value) {
+      bitField0_ |= 0x00000010;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEquip addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000010;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEquip setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000010;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttr Attrs = 3;</code>
+     * @return whether the attrs field is set
+     */
+    public boolean hasAttrs() {
+      return (bitField0_ & 0x00000020) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttr Attrs = 3;</code>
+     * @return this
+     */
+    public SoldierEquip clearAttrs() {
+      bitField0_ &= ~0x00000020;
+      attrs.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttr Attrs = 3;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableAttrs()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierEquipAttr> getAttrs() {
+      return attrs;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttr Attrs = 3;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierEquipAttr> getMutableAttrs() {
+      bitField0_ |= 0x00000020;
+      return attrs;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttr Attrs = 3;</code>
+     * @param value the attrs to add
+     * @return this
+     */
+    public SoldierEquip addAttrs(final SoldierEquipAttr value) {
+      bitField0_ |= 0x00000020;
+      attrs.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttr Attrs = 3;</code>
+     * @param values the attrs to add
+     * @return this
+     */
+    public SoldierEquip addAllAttrs(final SoldierEquipAttr... values) {
+      bitField0_ |= 0x00000020;
+      attrs.addAll(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEquip copyFrom(final SoldierEquip other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        uID = other.uID;
+        tid = other.tid;
+        chessUID = other.chessUID;
+        slot = other.slot;
+        nextPackage.copyFrom(other.nextPackage);
+        attrs.copyFrom(other.attrs);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEquip mergeFrom(final SoldierEquip other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasUID()) {
+        setUID(other.uID);
+      }
+      if (other.hasTid()) {
+        setTid(other.tid);
+      }
+      if (other.hasChessUID()) {
+        setChessUID(other.chessUID);
+      }
+      if (other.hasSlot()) {
+        setSlot(other.slot);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasAttrs()) {
+        getMutableAttrs().addAll(other.attrs);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEquip clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      uID = 0;
+      tid = 0;
+      chessUID = 0;
+      slot = 0;
+      nextPackage.clear();
+      attrs.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEquip clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      attrs.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEquip)) {
+        return false;
+      }
+      SoldierEquip other = (SoldierEquip) o;
+      return bitField0_ == other.bitField0_
+        && (!hasUID() || uID == other.uID)
+        && (!hasTid() || tid == other.tid)
+        && (!hasChessUID() || chessUID == other.chessUID)
+        && (!hasSlot() || slot == other.slot)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasAttrs() || attrs.equals(other.attrs));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(uID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 32);
+        output.writeUInt32NoTag(chessUID);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawByte((byte) 40);
+        output.writeUInt32NoTag(slot);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        for (int i = 0; i < attrs.length(); i++) {
+          output.writeRawByte((byte) 26);
+          output.writeMessageNoTag(attrs.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(uID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(chessUID);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(slot);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        size += (1 * attrs.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(attrs);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEquip mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // uID
+            uID = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // tid
+            tid = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 32) {
+              break;
+            }
+          }
+          case 32: {
+            // chessUID
+            chessUID = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 40) {
+              break;
+            }
+          }
+          case 40: {
+            // slot
+            slot = input.readUInt32();
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000010;
+            tag = input.readTag();
+            if (tag != 26) {
+              break;
+            }
+          }
+          case 26: {
+            // attrs
+            tag = input.readRepeatedMessage(attrs, tag);
+            bitField0_ |= 0x00000020;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.uID, uID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.tid, tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.chessUID, chessUID);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeUInt32(FieldNames.slot, slot);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeRepeatedMessage(FieldNames.attrs, attrs);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEquip mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 84016: {
+            if (input.isAtField(FieldNames.uID)) {
+              if (!input.trySkipNullValue()) {
+                uID = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 84079: {
+            if (input.isAtField(FieldNames.tid)) {
+              if (!input.trySkipNullValue()) {
+                tid = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1616536912: {
+            if (input.isAtField(FieldNames.chessUID)) {
+              if (!input.trySkipNullValue()) {
+                chessUID = input.readUInt32();
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2579998: {
+            if (input.isAtField(FieldNames.slot)) {
+              if (!input.trySkipNullValue()) {
+                slot = input.readUInt32();
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000010;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 63599746: {
+            if (input.isAtField(FieldNames.attrs)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(attrs);
+                bitField0_ |= 0x00000020;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEquip clone() {
+      return new SoldierEquip().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEquip parseFrom(final byte[] data) throws InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEquip(), data).checkInitialized();
+    }
+
+    public static SoldierEquip parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEquip(), input).checkInitialized();
+    }
+
+    public static SoldierEquip parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEquip(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEquip messages
+     */
+    public static MessageFactory<SoldierEquip> getFactory() {
+      return SoldierEquipFactory.INSTANCE;
+    }
+
+    private enum SoldierEquipFactory implements MessageFactory<SoldierEquip> {
+      INSTANCE;
+
+      @Override
+      public SoldierEquip create() {
+        return SoldierEquip.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName uID = FieldName.forField("UID");
+
+      static final FieldName tid = FieldName.forField("Tid");
+
+      static final FieldName chessUID = FieldName.forField("ChessUID");
+
+      static final FieldName slot = FieldName.forField("Slot");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName attrs = FieldName.forField("Attrs");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEquipAttrUpdate}
+   */
+  public static final class SoldierEquipAttrUpdate extends ProtoMessage<SoldierEquipAttrUpdate> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     */
+    private int equipUID;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated uint32 RemoveKeys = 3;</code>
+     */
+    private final RepeatedInt removeKeys = RepeatedInt.newEmptyInstance();
+
+    /**
+     * <code>repeated .SoldierEquipAttr SetAttrs = 2;</code>
+     */
+    private final RepeatedMessage<SoldierEquipAttr> setAttrs = RepeatedMessage.newEmptyInstance(SoldierEquipAttr.getFactory());
+
+    private SoldierEquipAttrUpdate() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEquipAttrUpdate}
+     */
+    public static SoldierEquipAttrUpdate newInstance() {
+      return new SoldierEquipAttrUpdate();
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return whether the equipUID field is set
+     */
+    public boolean hasEquipUID() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return this
+     */
+    public SoldierEquipAttrUpdate clearEquipUID() {
+      bitField0_ &= ~0x00000001;
+      equipUID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return the equipUID
+     */
+    public int getEquipUID() {
+      return equipUID;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @param value the equipUID to set
+     * @return this
+     */
+    public SoldierEquipAttrUpdate setEquipUID(final int value) {
+      bitField0_ |= 0x00000001;
+      equipUID = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEquipAttrUpdate clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEquipAttrUpdate addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEquipAttrUpdate addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEquipAttrUpdate setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 RemoveKeys = 3;</code>
+     * @return whether the removeKeys field is set
+     */
+    public boolean hasRemoveKeys() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 RemoveKeys = 3;</code>
+     * @return this
+     */
+    public SoldierEquipAttrUpdate clearRemoveKeys() {
+      bitField0_ &= ~0x00000004;
+      removeKeys.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 RemoveKeys = 3;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableRemoveKeys()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getRemoveKeys() {
+      return removeKeys;
+    }
+
+    /**
+     * <code>repeated uint32 RemoveKeys = 3;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableRemoveKeys() {
+      bitField0_ |= 0x00000004;
+      return removeKeys;
+    }
+
+    /**
+     * <code>repeated uint32 RemoveKeys = 3;</code>
+     * @param value the removeKeys to add
+     * @return this
+     */
+    public SoldierEquipAttrUpdate addRemoveKeys(final int value) {
+      bitField0_ |= 0x00000004;
+      removeKeys.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 RemoveKeys = 3;</code>
+     * @param values the removeKeys to add
+     * @return this
+     */
+    public SoldierEquipAttrUpdate addAllRemoveKeys(final int... values) {
+      bitField0_ |= 0x00000004;
+      removeKeys.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttr SetAttrs = 2;</code>
+     * @return whether the setAttrs field is set
+     */
+    public boolean hasSetAttrs() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttr SetAttrs = 2;</code>
+     * @return this
+     */
+    public SoldierEquipAttrUpdate clearSetAttrs() {
+      bitField0_ &= ~0x00000008;
+      setAttrs.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttr SetAttrs = 2;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableSetAttrs()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierEquipAttr> getSetAttrs() {
+      return setAttrs;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttr SetAttrs = 2;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierEquipAttr> getMutableSetAttrs() {
+      bitField0_ |= 0x00000008;
+      return setAttrs;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttr SetAttrs = 2;</code>
+     * @param value the setAttrs to add
+     * @return this
+     */
+    public SoldierEquipAttrUpdate addSetAttrs(final SoldierEquipAttr value) {
+      bitField0_ |= 0x00000008;
+      setAttrs.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttr SetAttrs = 2;</code>
+     * @param values the setAttrs to add
+     * @return this
+     */
+    public SoldierEquipAttrUpdate addAllSetAttrs(final SoldierEquipAttr... values) {
+      bitField0_ |= 0x00000008;
+      setAttrs.addAll(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEquipAttrUpdate copyFrom(final SoldierEquipAttrUpdate other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        equipUID = other.equipUID;
+        nextPackage.copyFrom(other.nextPackage);
+        removeKeys.copyFrom(other.removeKeys);
+        setAttrs.copyFrom(other.setAttrs);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEquipAttrUpdate mergeFrom(final SoldierEquipAttrUpdate other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasEquipUID()) {
+        setEquipUID(other.equipUID);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasRemoveKeys()) {
+        getMutableRemoveKeys().addAll(other.removeKeys);
+      }
+      if (other.hasSetAttrs()) {
+        getMutableSetAttrs().addAll(other.setAttrs);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEquipAttrUpdate clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      equipUID = 0;
+      nextPackage.clear();
+      removeKeys.clear();
+      setAttrs.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEquipAttrUpdate clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      removeKeys.clear();
+      setAttrs.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEquipAttrUpdate)) {
+        return false;
+      }
+      SoldierEquipAttrUpdate other = (SoldierEquipAttrUpdate) o;
+      return bitField0_ == other.bitField0_
+        && (!hasEquipUID() || equipUID == other.equipUID)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasRemoveKeys() || removeKeys.equals(other.removeKeys))
+        && (!hasSetAttrs() || setAttrs.equals(other.setAttrs));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        for (int i = 0; i < removeKeys.length(); i++) {
+          output.writeRawByte((byte) 24);
+          output.writeUInt32NoTag(removeKeys.array()[i]);
+        }
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        for (int i = 0; i < setAttrs.length(); i++) {
+          output.writeRawByte((byte) 18);
+          output.writeMessageNoTag(setAttrs.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += (1 * removeKeys.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(removeKeys);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += (1 * setAttrs.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(setAttrs);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEquipAttrUpdate mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // equipUID
+            equipUID = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 26) {
+              break;
+            }
+          }
+          case 26: {
+            // removeKeys [packed=true]
+            input.readPackedUInt32(removeKeys, tag);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // setAttrs
+            tag = input.readRepeatedMessage(setAttrs, tag);
+            bitField0_ |= 0x00000008;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+          case 24: {
+            // removeKeys [packed=false]
+            tag = input.readRepeatedUInt32(removeKeys, tag);
+            bitField0_ |= 0x00000004;
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.equipUID, equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRepeatedUInt32(FieldNames.removeKeys, removeKeys);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRepeatedMessage(FieldNames.setAttrs, setAttrs);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEquipAttrUpdate mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 653530656: {
+            if (input.isAtField(FieldNames.equipUID)) {
+              if (!input.trySkipNullValue()) {
+                equipUID = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1203202888: {
+            if (input.isAtField(FieldNames.removeKeys)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(removeKeys);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1452509568: {
+            if (input.isAtField(FieldNames.setAttrs)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(setAttrs);
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEquipAttrUpdate clone() {
+      return new SoldierEquipAttrUpdate().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEquipAttrUpdate parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEquipAttrUpdate(), data).checkInitialized();
+    }
+
+    public static SoldierEquipAttrUpdate parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEquipAttrUpdate(), input).checkInitialized();
+    }
+
+    public static SoldierEquipAttrUpdate parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEquipAttrUpdate(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEquipAttrUpdate messages
+     */
+    public static MessageFactory<SoldierEquipAttrUpdate> getFactory() {
+      return SoldierEquipAttrUpdateFactory.INSTANCE;
+    }
+
+    private enum SoldierEquipAttrUpdateFactory implements MessageFactory<SoldierEquipAttrUpdate> {
+      INSTANCE;
+
+      @Override
+      public SoldierEquipAttrUpdate create() {
+        return SoldierEquipAttrUpdate.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName equipUID = FieldName.forField("EquipUID");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName removeKeys = FieldName.forField("RemoveKeys");
+
+      static final FieldName setAttrs = FieldName.forField("SetAttrs");
     }
   }
 
@@ -13337,6 +16324,11 @@ public final class PublicSoldier {
      */
     private final RepeatedInt ids = RepeatedInt.newEmptyInstance();
 
+    /**
+     * <code>repeated bool OptionsReRoll = 3;</code>
+     */
+    private final RepeatedBoolean optionsReRoll = RepeatedBoolean.newEmptyInstance();
+
     private SelectCardData() {
     }
 
@@ -13531,6 +16523,74 @@ public final class PublicSoldier {
       return this;
     }
 
+    /**
+     * <code>repeated bool OptionsReRoll = 3;</code>
+     * @return whether the optionsReRoll field is set
+     */
+    public boolean hasOptionsReRoll() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>repeated bool OptionsReRoll = 3;</code>
+     * @return this
+     */
+    public SelectCardData clearOptionsReRoll() {
+      bitField0_ &= ~0x00000008;
+      optionsReRoll.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated bool OptionsReRoll = 3;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableOptionsReRoll()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedBoolean getOptionsReRoll() {
+      return optionsReRoll;
+    }
+
+    /**
+     * <code>repeated bool OptionsReRoll = 3;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedBoolean getMutableOptionsReRoll() {
+      bitField0_ |= 0x00000008;
+      return optionsReRoll;
+    }
+
+    /**
+     * <code>repeated bool OptionsReRoll = 3;</code>
+     * @param value the optionsReRoll to add
+     * @return this
+     */
+    public SelectCardData addOptionsReRoll(final boolean value) {
+      bitField0_ |= 0x00000008;
+      optionsReRoll.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated bool OptionsReRoll = 3;</code>
+     * @param values the optionsReRoll to add
+     * @return this
+     */
+    public SelectCardData addAllOptionsReRoll(final boolean... values) {
+      bitField0_ |= 0x00000008;
+      optionsReRoll.addAll(values);
+      return this;
+    }
+
     @Override
     public SelectCardData copyFrom(final SelectCardData other) {
       cachedSize = other.cachedSize;
@@ -13539,6 +16599,7 @@ public final class PublicSoldier {
         reRoll = other.reRoll;
         nextPackage.copyFrom(other.nextPackage);
         ids.copyFrom(other.ids);
+        optionsReRoll.copyFrom(other.optionsReRoll);
       }
       return this;
     }
@@ -13558,6 +16619,9 @@ public final class PublicSoldier {
       if (other.hasIds()) {
         getMutableIds().addAll(other.ids);
       }
+      if (other.hasOptionsReRoll()) {
+        getMutableOptionsReRoll().addAll(other.optionsReRoll);
+      }
       return this;
     }
 
@@ -13571,6 +16635,7 @@ public final class PublicSoldier {
       reRoll = 0;
       nextPackage.clear();
       ids.clear();
+      optionsReRoll.clear();
       return this;
     }
 
@@ -13583,6 +16648,7 @@ public final class PublicSoldier {
       bitField0_ = 0;
       nextPackage.clear();
       ids.clear();
+      optionsReRoll.clear();
       return this;
     }
 
@@ -13598,7 +16664,8 @@ public final class PublicSoldier {
       return bitField0_ == other.bitField0_
         && (!hasReRoll() || reRoll == other.reRoll)
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
-        && (!hasIds() || ids.equals(other.ids));
+        && (!hasIds() || ids.equals(other.ids))
+        && (!hasOptionsReRoll() || optionsReRoll.equals(other.optionsReRoll));
     }
 
     @Override
@@ -13617,6 +16684,12 @@ public final class PublicSoldier {
           output.writeUInt32NoTag(ids.array()[i]);
         }
       }
+      if ((bitField0_ & 0x00000008) != 0) {
+        for (int i = 0; i < optionsReRoll.length(); i++) {
+          output.writeRawByte((byte) 24);
+          output.writeBoolNoTag(optionsReRoll.array()[i]);
+        }
+      }
     }
 
     @Override
@@ -13630,6 +16703,9 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00000004) != 0) {
         size += (1 * ids.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(ids);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += (1 + 1) * optionsReRoll.length();
       }
       return size;
     }
@@ -13664,6 +16740,15 @@ public final class PublicSoldier {
             input.readPackedUInt32(ids, tag);
             bitField0_ |= 0x00000004;
             tag = input.readTag();
+            if (tag != 26) {
+              break;
+            }
+          }
+          case 26: {
+            // optionsReRoll [packed=true]
+            input.readPackedBool(optionsReRoll);
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
             if (tag != 0) {
               break;
             }
@@ -13684,6 +16769,12 @@ public final class PublicSoldier {
             bitField0_ |= 0x00000004;
             break;
           }
+          case 24: {
+            // optionsReRoll [packed=false]
+            tag = input.readRepeatedBool(optionsReRoll, tag);
+            bitField0_ |= 0x00000008;
+            break;
+          }
         }
       }
     }
@@ -13699,6 +16790,9 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeRepeatedUInt32(FieldNames.ids, ids);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRepeatedBool(FieldNames.optionsReRoll, optionsReRoll);
       }
       output.endObject();
     }
@@ -13737,6 +16831,17 @@ public final class PublicSoldier {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedUInt32(ids);
                 bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -479894162: {
+            if (input.isAtField(FieldNames.optionsReRoll)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedBool(optionsReRoll);
+                bitField0_ |= 0x00000008;
               }
             } else {
               input.skipUnknownField();
@@ -13801,6 +16906,8 @@ public final class PublicSoldier {
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
       static final FieldName ids = FieldName.forField("Ids");
+
+      static final FieldName optionsReRoll = FieldName.forField("OptionsReRoll");
     }
   }
 
@@ -15693,9 +18800,9 @@ public final class PublicSoldier {
   }
 
   /**
-   * Protobuf type {@code ClientEventCaseData}
+   * Protobuf type {@code ClientSyncCaseData}
    */
-  public static final class ClientEventCaseData extends ProtoMessage<ClientEventCaseData> implements Cloneable {
+  public static final class ClientSyncCaseData extends ProtoMessage<ClientSyncCaseData> implements Cloneable {
     private static final long serialVersionUID = 0L;
 
     /**
@@ -15703,14 +18810,14 @@ public final class PublicSoldier {
      */
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
 
-    private ClientEventCaseData() {
+    private ClientSyncCaseData() {
     }
 
     /**
-     * @return a new empty instance of {@code ClientEventCaseData}
+     * @return a new empty instance of {@code ClientSyncCaseData}
      */
-    public static ClientEventCaseData newInstance() {
-      return new ClientEventCaseData();
+    public static ClientSyncCaseData newInstance() {
+      return new ClientSyncCaseData();
     }
 
     /**
@@ -15725,7 +18832,7 @@ public final class PublicSoldier {
      * <code>optional bytes NextPackage = 2047;</code>
      * @return this
      */
-    public ClientEventCaseData clearNextPackage() {
+    public ClientSyncCaseData clearNextPackage() {
       bitField0_ &= ~0x00000001;
       nextPackage.clear();
       return this;
@@ -15764,7 +18871,7 @@ public final class PublicSoldier {
      * @param value the nextPackage to add
      * @return this
      */
-    public ClientEventCaseData addNextPackage(final byte value) {
+    public ClientSyncCaseData addNextPackage(final byte value) {
       bitField0_ |= 0x00000001;
       nextPackage.add(value);
       return this;
@@ -15775,7 +18882,7 @@ public final class PublicSoldier {
      * @param values the nextPackage to add
      * @return this
      */
-    public ClientEventCaseData addAllNextPackage(final byte... values) {
+    public ClientSyncCaseData addAllNextPackage(final byte... values) {
       bitField0_ |= 0x00000001;
       nextPackage.addAll(values);
       return this;
@@ -15786,14 +18893,14 @@ public final class PublicSoldier {
      * @param values the nextPackage to set
      * @return this
      */
-    public ClientEventCaseData setNextPackage(final byte... values) {
+    public ClientSyncCaseData setNextPackage(final byte... values) {
       bitField0_ |= 0x00000001;
       nextPackage.copyFrom(values);
       return this;
     }
 
     @Override
-    public ClientEventCaseData copyFrom(final ClientEventCaseData other) {
+    public ClientSyncCaseData copyFrom(final ClientSyncCaseData other) {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
@@ -15803,7 +18910,7 @@ public final class PublicSoldier {
     }
 
     @Override
-    public ClientEventCaseData mergeFrom(final ClientEventCaseData other) {
+    public ClientSyncCaseData mergeFrom(final ClientSyncCaseData other) {
       if (other.isEmpty()) {
         return this;
       }
@@ -15815,7 +18922,7 @@ public final class PublicSoldier {
     }
 
     @Override
-    public ClientEventCaseData clear() {
+    public ClientSyncCaseData clear() {
       if (isEmpty()) {
         return this;
       }
@@ -15826,7 +18933,7 @@ public final class PublicSoldier {
     }
 
     @Override
-    public ClientEventCaseData clearQuick() {
+    public ClientSyncCaseData clearQuick() {
       if (isEmpty()) {
         return this;
       }
@@ -15841,10 +18948,10 @@ public final class PublicSoldier {
       if (o == this) {
         return true;
       }
-      if (!(o instanceof ClientEventCaseData)) {
+      if (!(o instanceof ClientSyncCaseData)) {
         return false;
       }
-      ClientEventCaseData other = (ClientEventCaseData) o;
+      ClientSyncCaseData other = (ClientSyncCaseData) o;
       return bitField0_ == other.bitField0_
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
     }
@@ -15868,7 +18975,7 @@ public final class PublicSoldier {
 
     @Override
     @SuppressWarnings("fallthrough")
-    public ClientEventCaseData mergeFrom(final ProtoSource input) throws IOException {
+    public ClientSyncCaseData mergeFrom(final ProtoSource input) throws IOException {
       // Enabled Fall-Through Optimization (QuickBuffers)
       int tag = input.readTag();
       while (true) {
@@ -15906,7 +19013,7 @@ public final class PublicSoldier {
     }
 
     @Override
-    public ClientEventCaseData mergeFrom(final JsonSource input) throws IOException {
+    public ClientSyncCaseData mergeFrom(final JsonSource input) throws IOException {
       if (!input.beginObject()) {
         return this;
       }
@@ -15934,8 +19041,8 @@ public final class PublicSoldier {
     }
 
     @Override
-    public ClientEventCaseData clone() {
-      return new ClientEventCaseData().copyFrom(this);
+    public ClientSyncCaseData clone() {
+      return new ClientSyncCaseData().copyFrom(this);
     }
 
     @Override
@@ -15943,32 +19050,32 @@ public final class PublicSoldier {
       return ((bitField0_) == 0);
     }
 
-    public static ClientEventCaseData parseFrom(final byte[] data) throws
+    public static ClientSyncCaseData parseFrom(final byte[] data) throws
         InvalidProtocolBufferException {
-      return ProtoMessage.mergeFrom(new ClientEventCaseData(), data).checkInitialized();
+      return ProtoMessage.mergeFrom(new ClientSyncCaseData(), data).checkInitialized();
     }
 
-    public static ClientEventCaseData parseFrom(final ProtoSource input) throws IOException {
-      return ProtoMessage.mergeFrom(new ClientEventCaseData(), input).checkInitialized();
+    public static ClientSyncCaseData parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new ClientSyncCaseData(), input).checkInitialized();
     }
 
-    public static ClientEventCaseData parseFrom(final JsonSource input) throws IOException {
-      return ProtoMessage.mergeFrom(new ClientEventCaseData(), input).checkInitialized();
+    public static ClientSyncCaseData parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new ClientSyncCaseData(), input).checkInitialized();
     }
 
     /**
-     * @return factory for creating ClientEventCaseData messages
+     * @return factory for creating ClientSyncCaseData messages
      */
-    public static MessageFactory<ClientEventCaseData> getFactory() {
-      return ClientEventCaseDataFactory.INSTANCE;
+    public static MessageFactory<ClientSyncCaseData> getFactory() {
+      return ClientSyncCaseDataFactory.INSTANCE;
     }
 
-    private enum ClientEventCaseDataFactory implements MessageFactory<ClientEventCaseData> {
+    private enum ClientSyncCaseDataFactory implements MessageFactory<ClientSyncCaseData> {
       INSTANCE;
 
       @Override
-      public ClientEventCaseData create() {
-        return ClientEventCaseData.newInstance();
+      public ClientSyncCaseData create() {
+        return ClientSyncCaseData.newInstance();
       }
     }
 
@@ -15977,6 +19084,494 @@ public final class PublicSoldier {
      */
     static class FieldNames {
       static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierItemSelect}
+   */
+  public static final class SoldierItemSelect extends ProtoMessage<SoldierItemSelect> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     */
+    private int tid;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated uint32 List = 2;</code>
+     */
+    private final RepeatedInt list = RepeatedInt.newEmptyInstance();
+
+    private SoldierItemSelect() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierItemSelect}
+     */
+    public static SoldierItemSelect newInstance() {
+      return new SoldierItemSelect();
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return whether the tid field is set
+     */
+    public boolean hasTid() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return this
+     */
+    public SoldierItemSelect clearTid() {
+      bitField0_ &= ~0x00000001;
+      tid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return the tid
+     */
+    public int getTid() {
+      return tid;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @param value the tid to set
+     * @return this
+     */
+    public SoldierItemSelect setTid(final int value) {
+      bitField0_ |= 0x00000001;
+      tid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierItemSelect clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierItemSelect addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierItemSelect addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierItemSelect setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 List = 2;</code>
+     * @return whether the list field is set
+     */
+    public boolean hasList() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 List = 2;</code>
+     * @return this
+     */
+    public SoldierItemSelect clearList() {
+      bitField0_ &= ~0x00000004;
+      list.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 List = 2;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getList() {
+      return list;
+    }
+
+    /**
+     * <code>repeated uint32 List = 2;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableList() {
+      bitField0_ |= 0x00000004;
+      return list;
+    }
+
+    /**
+     * <code>repeated uint32 List = 2;</code>
+     * @param value the list to add
+     * @return this
+     */
+    public SoldierItemSelect addList(final int value) {
+      bitField0_ |= 0x00000004;
+      list.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 List = 2;</code>
+     * @param values the list to add
+     * @return this
+     */
+    public SoldierItemSelect addAllList(final int... values) {
+      bitField0_ |= 0x00000004;
+      list.addAll(values);
+      return this;
+    }
+
+    @Override
+    public SoldierItemSelect copyFrom(final SoldierItemSelect other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        tid = other.tid;
+        nextPackage.copyFrom(other.nextPackage);
+        list.copyFrom(other.list);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierItemSelect mergeFrom(final SoldierItemSelect other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasTid()) {
+        setTid(other.tid);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasList()) {
+        getMutableList().addAll(other.list);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierItemSelect clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      tid = 0;
+      nextPackage.clear();
+      list.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierItemSelect clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      list.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierItemSelect)) {
+        return false;
+      }
+      SoldierItemSelect other = (SoldierItemSelect) o;
+      return bitField0_ == other.bitField0_
+        && (!hasTid() || tid == other.tid)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasList() || list.equals(other.list));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(tid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        for (int i = 0; i < list.length(); i++) {
+          output.writeRawByte((byte) 16);
+          output.writeUInt32NoTag(list.array()[i]);
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += (1 * list.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(list);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierItemSelect mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // tid
+            tid = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // list [packed=true]
+            input.readPackedUInt32(list, tag);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+          case 16: {
+            // list [packed=false]
+            tag = input.readRepeatedUInt32(list, tag);
+            bitField0_ |= 0x00000004;
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.tid, tid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRepeatedUInt32(FieldNames.list, list);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierItemSelect mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 84079: {
+            if (input.isAtField(FieldNames.tid)) {
+              if (!input.trySkipNullValue()) {
+                tid = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2368702: {
+            if (input.isAtField(FieldNames.list)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(list);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierItemSelect clone() {
+      return new SoldierItemSelect().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierItemSelect parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierItemSelect(), data).checkInitialized();
+    }
+
+    public static SoldierItemSelect parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierItemSelect(), input).checkInitialized();
+    }
+
+    public static SoldierItemSelect parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierItemSelect(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierItemSelect messages
+     */
+    public static MessageFactory<SoldierItemSelect> getFactory() {
+      return SoldierItemSelectFactory.INSTANCE;
+    }
+
+    private enum SoldierItemSelectFactory implements MessageFactory<SoldierItemSelect> {
+      INSTANCE;
+
+      @Override
+      public SoldierItemSelect create() {
+        return SoldierItemSelect.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName tid = FieldName.forField("Tid");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName list = FieldName.forField("List");
     }
   }
 
@@ -16265,6 +19860,407 @@ public final class PublicSoldier {
      */
     static class FieldNames {
       static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code EquipSyncCaseData}
+   */
+  public static final class EquipSyncCaseData extends ProtoMessage<EquipSyncCaseData> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .SoldierItemSelect ItemSelects = 1;</code>
+     */
+    private final RepeatedMessage<SoldierItemSelect> itemSelects = RepeatedMessage.newEmptyInstance(SoldierItemSelect.getFactory());
+
+    private EquipSyncCaseData() {
+    }
+
+    /**
+     * @return a new empty instance of {@code EquipSyncCaseData}
+     */
+    public static EquipSyncCaseData newInstance() {
+      return new EquipSyncCaseData();
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public EquipSyncCaseData clearNextPackage() {
+      bitField0_ &= ~0x00000001;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000001;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public EquipSyncCaseData addNextPackage(final byte value) {
+      bitField0_ |= 0x00000001;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public EquipSyncCaseData addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public EquipSyncCaseData setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierItemSelect ItemSelects = 1;</code>
+     * @return whether the itemSelects field is set
+     */
+    public boolean hasItemSelects() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierItemSelect ItemSelects = 1;</code>
+     * @return this
+     */
+    public EquipSyncCaseData clearItemSelects() {
+      bitField0_ &= ~0x00000002;
+      itemSelects.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierItemSelect ItemSelects = 1;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableItemSelects()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierItemSelect> getItemSelects() {
+      return itemSelects;
+    }
+
+    /**
+     * <code>repeated .SoldierItemSelect ItemSelects = 1;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierItemSelect> getMutableItemSelects() {
+      bitField0_ |= 0x00000002;
+      return itemSelects;
+    }
+
+    /**
+     * <code>repeated .SoldierItemSelect ItemSelects = 1;</code>
+     * @param value the itemSelects to add
+     * @return this
+     */
+    public EquipSyncCaseData addItemSelects(final SoldierItemSelect value) {
+      bitField0_ |= 0x00000002;
+      itemSelects.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierItemSelect ItemSelects = 1;</code>
+     * @param values the itemSelects to add
+     * @return this
+     */
+    public EquipSyncCaseData addAllItemSelects(final SoldierItemSelect... values) {
+      bitField0_ |= 0x00000002;
+      itemSelects.addAll(values);
+      return this;
+    }
+
+    @Override
+    public EquipSyncCaseData copyFrom(final EquipSyncCaseData other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        nextPackage.copyFrom(other.nextPackage);
+        itemSelects.copyFrom(other.itemSelects);
+      }
+      return this;
+    }
+
+    @Override
+    public EquipSyncCaseData mergeFrom(final EquipSyncCaseData other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasItemSelects()) {
+        getMutableItemSelects().addAll(other.itemSelects);
+      }
+      return this;
+    }
+
+    @Override
+    public EquipSyncCaseData clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      itemSelects.clear();
+      return this;
+    }
+
+    @Override
+    public EquipSyncCaseData clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      itemSelects.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof EquipSyncCaseData)) {
+        return false;
+      }
+      EquipSyncCaseData other = (EquipSyncCaseData) o;
+      return bitField0_ == other.bitField0_
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasItemSelects() || itemSelects.equals(other.itemSelects));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        for (int i = 0; i < itemSelects.length(); i++) {
+          output.writeRawByte((byte) 10);
+          output.writeMessageNoTag(itemSelects.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += (1 * itemSelects.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(itemSelects);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public EquipSyncCaseData mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 10) {
+              break;
+            }
+          }
+          case 10: {
+            // itemSelects
+            tag = input.readRepeatedMessage(itemSelects, tag);
+            bitField0_ |= 0x00000002;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRepeatedMessage(FieldNames.itemSelects, itemSelects);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public EquipSyncCaseData mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1182915516: {
+            if (input.isAtField(FieldNames.itemSelects)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(itemSelects);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public EquipSyncCaseData clone() {
+      return new EquipSyncCaseData().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static EquipSyncCaseData parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new EquipSyncCaseData(), data).checkInitialized();
+    }
+
+    public static EquipSyncCaseData parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new EquipSyncCaseData(), input).checkInitialized();
+    }
+
+    public static EquipSyncCaseData parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new EquipSyncCaseData(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating EquipSyncCaseData messages
+     */
+    public static MessageFactory<EquipSyncCaseData> getFactory() {
+      return EquipSyncCaseDataFactory.INSTANCE;
+    }
+
+    private enum EquipSyncCaseDataFactory implements MessageFactory<EquipSyncCaseData> {
+      INSTANCE;
+
+      @Override
+      public EquipSyncCaseData create() {
+        return EquipSyncCaseData.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName itemSelects = FieldName.forField("ItemSelects");
     }
   }
 
@@ -18898,6 +22894,11 @@ public final class PublicSoldier {
      */
     private final Utf8String clientData = Utf8String.newEmptyInstance();
 
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     */
+    private final RepeatedMessage<SoldierEquipAttrUpdate> equipAttrReport = RepeatedMessage.newEmptyInstance(SoldierEquipAttrUpdate.getFactory());
+
     private InteractSoldierBattleReq() {
     }
 
@@ -19314,6 +23315,74 @@ public final class PublicSoldier {
       return this;
     }
 
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     * @return whether the equipAttrReport field is set
+     */
+    public boolean hasEquipAttrReport() {
+      return (bitField0_ & 0x00000100) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     * @return this
+     */
+    public InteractSoldierBattleReq clearEquipAttrReport() {
+      bitField0_ &= ~0x00000100;
+      equipAttrReport.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipAttrReport()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierEquipAttrUpdate> getEquipAttrReport() {
+      return equipAttrReport;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierEquipAttrUpdate> getMutableEquipAttrReport() {
+      bitField0_ |= 0x00000100;
+      return equipAttrReport;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     * @param value the equipAttrReport to add
+     * @return this
+     */
+    public InteractSoldierBattleReq addEquipAttrReport(final SoldierEquipAttrUpdate value) {
+      bitField0_ |= 0x00000100;
+      equipAttrReport.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     * @param values the equipAttrReport to add
+     * @return this
+     */
+    public InteractSoldierBattleReq addAllEquipAttrReport(final SoldierEquipAttrUpdate... values) {
+      bitField0_ |= 0x00000100;
+      equipAttrReport.addAll(values);
+      return this;
+    }
+
     @Override
     public InteractSoldierBattleReq copyFrom(final InteractSoldierBattleReq other) {
       cachedSize = other.cachedSize;
@@ -19327,6 +23396,7 @@ public final class PublicSoldier {
         victory.copyFrom(other.victory);
         nextPackage.copyFrom(other.nextPackage);
         clientData.copyFrom(other.clientData);
+        equipAttrReport.copyFrom(other.equipAttrReport);
       }
       return this;
     }
@@ -19361,6 +23431,9 @@ public final class PublicSoldier {
       if (other.hasClientData()) {
         getMutableClientDataBytes().copyFrom(other.clientData);
       }
+      if (other.hasEquipAttrReport()) {
+        getMutableEquipAttrReport().addAll(other.equipAttrReport);
+      }
       return this;
     }
 
@@ -19379,6 +23452,7 @@ public final class PublicSoldier {
       victory.clear();
       nextPackage.clear();
       clientData.clear();
+      equipAttrReport.clear();
       return this;
     }
 
@@ -19393,6 +23467,7 @@ public final class PublicSoldier {
       victory.clearQuick();
       nextPackage.clear();
       clientData.clear();
+      equipAttrReport.clearQuick();
       return this;
     }
 
@@ -19413,7 +23488,8 @@ public final class PublicSoldier {
         && (!hasEvents() || events.equals(other.events))
         && (!hasVictory() || victory.equals(other.victory))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
-        && (!hasClientData() || clientData.equals(other.clientData));
+        && (!hasClientData() || clientData.equals(other.clientData))
+        && (!hasEquipAttrReport() || equipAttrReport.equals(other.equipAttrReport));
     }
 
     @Override
@@ -19450,6 +23526,12 @@ public final class PublicSoldier {
         output.writeRawByte((byte) 18);
         output.writeStringNoTag(clientData);
       }
+      if ((bitField0_ & 0x00000100) != 0) {
+        for (int i = 0; i < equipAttrReport.length(); i++) {
+          output.writeRawByte((byte) 50);
+          output.writeMessageNoTag(equipAttrReport.get(i));
+        }
+      }
     }
 
     @Override
@@ -19478,6 +23560,9 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00000080) != 0) {
         size += 1 + ProtoSink.computeStringSizeNoTag(clientData);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        size += (1 * equipAttrReport.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipAttrReport);
       }
       return size;
     }
@@ -19557,6 +23642,14 @@ public final class PublicSoldier {
             input.readString(clientData);
             bitField0_ |= 0x00000080;
             tag = input.readTag();
+            if (tag != 50) {
+              break;
+            }
+          }
+          case 50: {
+            // equipAttrReport
+            tag = input.readRepeatedMessage(equipAttrReport, tag);
+            bitField0_ |= 0x00000100;
             if (tag != 0) {
               break;
             }
@@ -19601,6 +23694,9 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00000080) != 0) {
         output.writeString(FieldNames.clientData, clientData);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        output.writeRepeatedMessage(FieldNames.equipAttrReport, equipAttrReport);
       }
       output.endObject();
     }
@@ -19694,6 +23790,17 @@ public final class PublicSoldier {
               if (!input.trySkipNullValue()) {
                 input.readString(clientData);
                 bitField0_ |= 0x00000080;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1598119243: {
+            if (input.isAtField(FieldNames.equipAttrReport)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(equipAttrReport);
+                bitField0_ |= 0x00000100;
               }
             } else {
               input.skipUnknownField();
@@ -20012,6 +24119,8 @@ public final class PublicSoldier {
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
       static final FieldName clientData = FieldName.forField("ClientData");
+
+      static final FieldName equipAttrReport = FieldName.forField("EquipAttrReport");
     }
   }
 
@@ -21043,6 +25152,11 @@ public final class PublicSoldier {
      */
     private final Utf8String clientData = Utf8String.newEmptyInstance();
 
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     */
+    private final RepeatedMessage<SoldierEquipAttrUpdate> equipAttrReport = RepeatedMessage.newEmptyInstance(SoldierEquipAttrUpdate.getFactory());
+
     private InteractEventSettlementOfDisputeBattleReq() {
     }
 
@@ -21459,6 +25573,76 @@ public final class PublicSoldier {
       return this;
     }
 
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     * @return whether the equipAttrReport field is set
+     */
+    public boolean hasEquipAttrReport() {
+      return (bitField0_ & 0x00000100) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     * @return this
+     */
+    public InteractEventSettlementOfDisputeBattleReq clearEquipAttrReport() {
+      bitField0_ &= ~0x00000100;
+      equipAttrReport.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipAttrReport()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierEquipAttrUpdate> getEquipAttrReport() {
+      return equipAttrReport;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierEquipAttrUpdate> getMutableEquipAttrReport() {
+      bitField0_ |= 0x00000100;
+      return equipAttrReport;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     * @param value the equipAttrReport to add
+     * @return this
+     */
+    public InteractEventSettlementOfDisputeBattleReq addEquipAttrReport(
+        final SoldierEquipAttrUpdate value) {
+      bitField0_ |= 0x00000100;
+      equipAttrReport.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquipAttrUpdate EquipAttrReport = 6;</code>
+     * @param values the equipAttrReport to add
+     * @return this
+     */
+    public InteractEventSettlementOfDisputeBattleReq addAllEquipAttrReport(
+        final SoldierEquipAttrUpdate... values) {
+      bitField0_ |= 0x00000100;
+      equipAttrReport.addAll(values);
+      return this;
+    }
+
     @Override
     public InteractEventSettlementOfDisputeBattleReq copyFrom(
         final InteractEventSettlementOfDisputeBattleReq other) {
@@ -21473,6 +25657,7 @@ public final class PublicSoldier {
         victory.copyFrom(other.victory);
         nextPackage.copyFrom(other.nextPackage);
         clientData.copyFrom(other.clientData);
+        equipAttrReport.copyFrom(other.equipAttrReport);
       }
       return this;
     }
@@ -21508,6 +25693,9 @@ public final class PublicSoldier {
       if (other.hasClientData()) {
         getMutableClientDataBytes().copyFrom(other.clientData);
       }
+      if (other.hasEquipAttrReport()) {
+        getMutableEquipAttrReport().addAll(other.equipAttrReport);
+      }
       return this;
     }
 
@@ -21526,6 +25714,7 @@ public final class PublicSoldier {
       victory.clear();
       nextPackage.clear();
       clientData.clear();
+      equipAttrReport.clear();
       return this;
     }
 
@@ -21540,6 +25729,7 @@ public final class PublicSoldier {
       victory.clearQuick();
       nextPackage.clear();
       clientData.clear();
+      equipAttrReport.clearQuick();
       return this;
     }
 
@@ -21560,7 +25750,8 @@ public final class PublicSoldier {
         && (!hasEvents() || events.equals(other.events))
         && (!hasVictory() || victory.equals(other.victory))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
-        && (!hasClientData() || clientData.equals(other.clientData));
+        && (!hasClientData() || clientData.equals(other.clientData))
+        && (!hasEquipAttrReport() || equipAttrReport.equals(other.equipAttrReport));
     }
 
     @Override
@@ -21597,6 +25788,12 @@ public final class PublicSoldier {
         output.writeRawByte((byte) 18);
         output.writeStringNoTag(clientData);
       }
+      if ((bitField0_ & 0x00000100) != 0) {
+        for (int i = 0; i < equipAttrReport.length(); i++) {
+          output.writeRawByte((byte) 50);
+          output.writeMessageNoTag(equipAttrReport.get(i));
+        }
+      }
     }
 
     @Override
@@ -21625,6 +25822,9 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00000080) != 0) {
         size += 1 + ProtoSink.computeStringSizeNoTag(clientData);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        size += (1 * equipAttrReport.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipAttrReport);
       }
       return size;
     }
@@ -21705,6 +25905,14 @@ public final class PublicSoldier {
             input.readString(clientData);
             bitField0_ |= 0x00000080;
             tag = input.readTag();
+            if (tag != 50) {
+              break;
+            }
+          }
+          case 50: {
+            // equipAttrReport
+            tag = input.readRepeatedMessage(equipAttrReport, tag);
+            bitField0_ |= 0x00000100;
             if (tag != 0) {
               break;
             }
@@ -21749,6 +25957,9 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00000080) != 0) {
         output.writeString(FieldNames.clientData, clientData);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        output.writeRepeatedMessage(FieldNames.equipAttrReport, equipAttrReport);
       }
       output.endObject();
     }
@@ -21843,6 +26054,17 @@ public final class PublicSoldier {
               if (!input.trySkipNullValue()) {
                 input.readString(clientData);
                 bitField0_ |= 0x00000080;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1598119243: {
+            if (input.isAtField(FieldNames.equipAttrReport)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(equipAttrReport);
+                bitField0_ |= 0x00000100;
               }
             } else {
               input.skipUnknownField();
@@ -22163,6 +26385,8 @@ public final class PublicSoldier {
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
       static final FieldName clientData = FieldName.forField("ClientData");
+
+      static final FieldName equipAttrReport = FieldName.forField("EquipAttrReport");
     }
   }
 
@@ -22825,6 +27049,11 @@ public final class PublicSoldier {
     private int index;
 
     /**
+     * <code>optional uint32 OptionIndex = 3;</code>
+     */
+    private int optionIndex;
+
+    /**
      * <code>optional bool ReRoll = 2;</code>
      */
     private boolean reRoll;
@@ -22882,11 +27111,48 @@ public final class PublicSoldier {
     }
 
     /**
+     * <code>optional uint32 OptionIndex = 3;</code>
+     * @return whether the optionIndex field is set
+     */
+    public boolean hasOptionIndex() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 OptionIndex = 3;</code>
+     * @return this
+     */
+    public InteractSoldierSelectReq clearOptionIndex() {
+      bitField0_ &= ~0x00000002;
+      optionIndex = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 OptionIndex = 3;</code>
+     * @return the optionIndex
+     */
+    public int getOptionIndex() {
+      return optionIndex;
+    }
+
+    /**
+     * <code>optional uint32 OptionIndex = 3;</code>
+     * @param value the optionIndex to set
+     * @return this
+     */
+    public InteractSoldierSelectReq setOptionIndex(final int value) {
+      bitField0_ |= 0x00000002;
+      optionIndex = value;
+      return this;
+    }
+
+    /**
      * <code>optional bool ReRoll = 2;</code>
      * @return whether the reRoll field is set
      */
     public boolean hasReRoll() {
-      return (bitField0_ & 0x00000002) != 0;
+      return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
@@ -22894,7 +27160,7 @@ public final class PublicSoldier {
      * @return this
      */
     public InteractSoldierSelectReq clearReRoll() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000004;
       reRoll = false;
       return this;
     }
@@ -22913,7 +27179,7 @@ public final class PublicSoldier {
      * @return this
      */
     public InteractSoldierSelectReq setReRoll(final boolean value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       reRoll = value;
       return this;
     }
@@ -22923,7 +27189,7 @@ public final class PublicSoldier {
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
@@ -22931,7 +27197,7 @@ public final class PublicSoldier {
      * @return this
      */
     public InteractSoldierSelectReq clearNextPackage() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000008;
       nextPackage.clear();
       return this;
     }
@@ -22960,7 +27226,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       return nextPackage;
     }
 
@@ -22970,7 +27236,7 @@ public final class PublicSoldier {
      * @return this
      */
     public InteractSoldierSelectReq addNextPackage(final byte value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       nextPackage.add(value);
       return this;
     }
@@ -22981,7 +27247,7 @@ public final class PublicSoldier {
      * @return this
      */
     public InteractSoldierSelectReq addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       nextPackage.addAll(values);
       return this;
     }
@@ -22992,7 +27258,7 @@ public final class PublicSoldier {
      * @return this
      */
     public InteractSoldierSelectReq setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -23003,6 +27269,7 @@ public final class PublicSoldier {
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         index = other.index;
+        optionIndex = other.optionIndex;
         reRoll = other.reRoll;
         nextPackage.copyFrom(other.nextPackage);
       }
@@ -23017,6 +27284,9 @@ public final class PublicSoldier {
       cachedSize = -1;
       if (other.hasIndex()) {
         setIndex(other.index);
+      }
+      if (other.hasOptionIndex()) {
+        setOptionIndex(other.optionIndex);
       }
       if (other.hasReRoll()) {
         setReRoll(other.reRoll);
@@ -23035,6 +27305,7 @@ public final class PublicSoldier {
       cachedSize = -1;
       bitField0_ = 0;
       index = 0;
+      optionIndex = 0;
       reRoll = false;
       nextPackage.clear();
       return this;
@@ -23062,6 +27333,7 @@ public final class PublicSoldier {
       InteractSoldierSelectReq other = (InteractSoldierSelectReq) o;
       return bitField0_ == other.bitField0_
         && (!hasIndex() || index == other.index)
+        && (!hasOptionIndex() || optionIndex == other.optionIndex)
         && (!hasReRoll() || reRoll == other.reRoll)
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
     }
@@ -23073,10 +27345,14 @@ public final class PublicSoldier {
         output.writeUInt32NoTag(index);
       }
       if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 24);
+        output.writeUInt32NoTag(optionIndex);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
         output.writeRawByte((byte) 16);
         output.writeBoolNoTag(reRoll);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
@@ -23089,9 +27365,12 @@ public final class PublicSoldier {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(index);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 2;
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(optionIndex);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        size += 2;
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       return size;
@@ -23109,6 +27388,15 @@ public final class PublicSoldier {
             index = input.readUInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
+            if (tag != 24) {
+              break;
+            }
+          }
+          case 24: {
+            // optionIndex
+            optionIndex = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
             if (tag != 16) {
               break;
             }
@@ -23116,7 +27404,7 @@ public final class PublicSoldier {
           case 16: {
             // reRoll
             reRoll = input.readBool();
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 16378) {
               break;
@@ -23125,7 +27413,7 @@ public final class PublicSoldier {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000008;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -23152,9 +27440,12 @@ public final class PublicSoldier {
         output.writeUInt32(FieldNames.index, index);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeBool(FieldNames.reRoll, reRoll);
+        output.writeUInt32(FieldNames.optionIndex, optionIndex);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBool(FieldNames.reRoll, reRoll);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       output.endObject();
@@ -23178,11 +27469,22 @@ public final class PublicSoldier {
             }
             break;
           }
+          case 1288919357: {
+            if (input.isAtField(FieldNames.optionIndex)) {
+              if (!input.trySkipNullValue()) {
+                optionIndex = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -1851548304: {
             if (input.isAtField(FieldNames.reRoll)) {
               if (!input.trySkipNullValue()) {
                 reRoll = input.readBool();
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -23193,7 +27495,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000008;
               }
             } else {
               input.skipUnknownField();
@@ -23254,6 +27556,8 @@ public final class PublicSoldier {
      */
     static class FieldNames {
       static final FieldName index = FieldName.forField("Index");
+
+      static final FieldName optionIndex = FieldName.forField("OptionIndex");
 
       static final FieldName reRoll = FieldName.forField("ReRoll");
 
@@ -24895,9 +29199,9 @@ public final class PublicSoldier {
   }
 
   /**
-   * Protobuf type {@code InteractClientEventReq}
+   * Protobuf type {@code InteractClientSyncReq}
    */
-  public static final class InteractClientEventReq extends ProtoMessage<InteractClientEventReq> implements Cloneable {
+  public static final class InteractClientSyncReq extends ProtoMessage<InteractClientSyncReq> implements Cloneable {
     private static final long serialVersionUID = 0L;
 
     /**
@@ -24920,14 +29224,14 @@ public final class PublicSoldier {
      */
     private final Utf8String clientData = Utf8String.newEmptyInstance();
 
-    private InteractClientEventReq() {
+    private InteractClientSyncReq() {
     }
 
     /**
-     * @return a new empty instance of {@code InteractClientEventReq}
+     * @return a new empty instance of {@code InteractClientSyncReq}
      */
-    public static InteractClientEventReq newInstance() {
-      return new InteractClientEventReq();
+    public static InteractClientSyncReq newInstance() {
+      return new InteractClientSyncReq();
     }
 
     /**
@@ -24942,7 +29246,7 @@ public final class PublicSoldier {
      * <code>optional uint32 DataLen = 1;</code>
      * @return this
      */
-    public InteractClientEventReq clearDataLen() {
+    public InteractClientSyncReq clearDataLen() {
       bitField0_ &= ~0x00000001;
       dataLen = 0;
       return this;
@@ -24961,7 +29265,7 @@ public final class PublicSoldier {
      * @param value the dataLen to set
      * @return this
      */
-    public InteractClientEventReq setDataLen(final int value) {
+    public InteractClientSyncReq setDataLen(final int value) {
       bitField0_ |= 0x00000001;
       dataLen = value;
       return this;
@@ -24979,7 +29283,7 @@ public final class PublicSoldier {
      * <code>optional uint32 DataVersion = 3;</code>
      * @return this
      */
-    public InteractClientEventReq clearDataVersion() {
+    public InteractClientSyncReq clearDataVersion() {
       bitField0_ &= ~0x00000002;
       dataVersion = 0;
       return this;
@@ -24998,7 +29302,7 @@ public final class PublicSoldier {
      * @param value the dataVersion to set
      * @return this
      */
-    public InteractClientEventReq setDataVersion(final int value) {
+    public InteractClientSyncReq setDataVersion(final int value) {
       bitField0_ |= 0x00000002;
       dataVersion = value;
       return this;
@@ -25016,7 +29320,7 @@ public final class PublicSoldier {
      * <code>optional bytes NextPackage = 2047;</code>
      * @return this
      */
-    public InteractClientEventReq clearNextPackage() {
+    public InteractClientSyncReq clearNextPackage() {
       bitField0_ &= ~0x00000004;
       nextPackage.clear();
       return this;
@@ -25055,7 +29359,7 @@ public final class PublicSoldier {
      * @param value the nextPackage to add
      * @return this
      */
-    public InteractClientEventReq addNextPackage(final byte value) {
+    public InteractClientSyncReq addNextPackage(final byte value) {
       bitField0_ |= 0x00000004;
       nextPackage.add(value);
       return this;
@@ -25066,7 +29370,7 @@ public final class PublicSoldier {
      * @param values the nextPackage to add
      * @return this
      */
-    public InteractClientEventReq addAllNextPackage(final byte... values) {
+    public InteractClientSyncReq addAllNextPackage(final byte... values) {
       bitField0_ |= 0x00000004;
       nextPackage.addAll(values);
       return this;
@@ -25077,7 +29381,7 @@ public final class PublicSoldier {
      * @param values the nextPackage to set
      * @return this
      */
-    public InteractClientEventReq setNextPackage(final byte... values) {
+    public InteractClientSyncReq setNextPackage(final byte... values) {
       bitField0_ |= 0x00000004;
       nextPackage.copyFrom(values);
       return this;
@@ -25095,7 +29399,7 @@ public final class PublicSoldier {
      * <code>optional string ClientData = 2;</code>
      * @return this
      */
-    public InteractClientEventReq clearClientData() {
+    public InteractClientSyncReq clearClientData() {
       bitField0_ &= ~0x00000008;
       clientData.clear();
       return this;
@@ -25131,7 +29435,7 @@ public final class PublicSoldier {
      * @param value the clientData to set
      * @return this
      */
-    public InteractClientEventReq setClientData(final CharSequence value) {
+    public InteractClientSyncReq setClientData(final CharSequence value) {
       bitField0_ |= 0x00000008;
       clientData.copyFrom(value);
       return this;
@@ -25142,14 +29446,14 @@ public final class PublicSoldier {
      * @param value the clientData to set
      * @return this
      */
-    public InteractClientEventReq setClientData(final Utf8String value) {
+    public InteractClientSyncReq setClientData(final Utf8String value) {
       bitField0_ |= 0x00000008;
       clientData.copyFrom(value);
       return this;
     }
 
     @Override
-    public InteractClientEventReq copyFrom(final InteractClientEventReq other) {
+    public InteractClientSyncReq copyFrom(final InteractClientSyncReq other) {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
@@ -25162,7 +29466,7 @@ public final class PublicSoldier {
     }
 
     @Override
-    public InteractClientEventReq mergeFrom(final InteractClientEventReq other) {
+    public InteractClientSyncReq mergeFrom(final InteractClientSyncReq other) {
       if (other.isEmpty()) {
         return this;
       }
@@ -25183,7 +29487,7 @@ public final class PublicSoldier {
     }
 
     @Override
-    public InteractClientEventReq clear() {
+    public InteractClientSyncReq clear() {
       if (isEmpty()) {
         return this;
       }
@@ -25197,7 +29501,7 @@ public final class PublicSoldier {
     }
 
     @Override
-    public InteractClientEventReq clearQuick() {
+    public InteractClientSyncReq clearQuick() {
       if (isEmpty()) {
         return this;
       }
@@ -25213,10 +29517,10 @@ public final class PublicSoldier {
       if (o == this) {
         return true;
       }
-      if (!(o instanceof InteractClientEventReq)) {
+      if (!(o instanceof InteractClientSyncReq)) {
         return false;
       }
-      InteractClientEventReq other = (InteractClientEventReq) o;
+      InteractClientSyncReq other = (InteractClientSyncReq) o;
       return bitField0_ == other.bitField0_
         && (!hasDataLen() || dataLen == other.dataLen)
         && (!hasDataVersion() || dataVersion == other.dataVersion)
@@ -25264,7 +29568,7 @@ public final class PublicSoldier {
 
     @Override
     @SuppressWarnings("fallthrough")
-    public InteractClientEventReq mergeFrom(final ProtoSource input) throws IOException {
+    public InteractClientSyncReq mergeFrom(final ProtoSource input) throws IOException {
       // Enabled Fall-Through Optimization (QuickBuffers)
       int tag = input.readTag();
       while (true) {
@@ -25338,7 +29642,7 @@ public final class PublicSoldier {
     }
 
     @Override
-    public InteractClientEventReq mergeFrom(final JsonSource input) throws IOException {
+    public InteractClientSyncReq mergeFrom(final JsonSource input) throws IOException {
       if (!input.beginObject()) {
         return this;
       }
@@ -25399,8 +29703,8 @@ public final class PublicSoldier {
     }
 
     @Override
-    public InteractClientEventReq clone() {
-      return new InteractClientEventReq().copyFrom(this);
+    public InteractClientSyncReq clone() {
+      return new InteractClientSyncReq().copyFrom(this);
     }
 
     @Override
@@ -25408,32 +29712,32 @@ public final class PublicSoldier {
       return ((bitField0_) == 0);
     }
 
-    public static InteractClientEventReq parseFrom(final byte[] data) throws
+    public static InteractClientSyncReq parseFrom(final byte[] data) throws
         InvalidProtocolBufferException {
-      return ProtoMessage.mergeFrom(new InteractClientEventReq(), data).checkInitialized();
+      return ProtoMessage.mergeFrom(new InteractClientSyncReq(), data).checkInitialized();
     }
 
-    public static InteractClientEventReq parseFrom(final ProtoSource input) throws IOException {
-      return ProtoMessage.mergeFrom(new InteractClientEventReq(), input).checkInitialized();
+    public static InteractClientSyncReq parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InteractClientSyncReq(), input).checkInitialized();
     }
 
-    public static InteractClientEventReq parseFrom(final JsonSource input) throws IOException {
-      return ProtoMessage.mergeFrom(new InteractClientEventReq(), input).checkInitialized();
+    public static InteractClientSyncReq parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InteractClientSyncReq(), input).checkInitialized();
     }
 
     /**
-     * @return factory for creating InteractClientEventReq messages
+     * @return factory for creating InteractClientSyncReq messages
      */
-    public static MessageFactory<InteractClientEventReq> getFactory() {
-      return InteractClientEventReqFactory.INSTANCE;
+    public static MessageFactory<InteractClientSyncReq> getFactory() {
+      return InteractClientSyncReqFactory.INSTANCE;
     }
 
-    private enum InteractClientEventReqFactory implements MessageFactory<InteractClientEventReq> {
+    private enum InteractClientSyncReqFactory implements MessageFactory<InteractClientSyncReq> {
       INSTANCE;
 
       @Override
-      public InteractClientEventReq create() {
-        return InteractClientEventReq.newInstance();
+      public InteractClientSyncReq create() {
+        return InteractClientSyncReq.newInstance();
       }
     }
 
@@ -25531,6 +29835,16 @@ public final class PublicSoldier {
      * <code>optional bytes NextPackage = 2047;</code>
      */
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated uint32 EquipmentHandbookIds = 16;</code>
+     */
+    private final RepeatedInt equipmentHandbookIds = RepeatedInt.newEmptyInstance();
+
+    /**
+     * <code>repeated uint32 SpecialItemHandbookIds = 17;</code>
+     */
+    private final RepeatedInt specialItemHandbookIds = RepeatedInt.newEmptyInstance();
 
     private SoldierSettleDataResp() {
     }
@@ -26159,6 +30473,142 @@ public final class PublicSoldier {
       return this;
     }
 
+    /**
+     * <code>repeated uint32 EquipmentHandbookIds = 16;</code>
+     * @return whether the equipmentHandbookIds field is set
+     */
+    public boolean hasEquipmentHandbookIds() {
+      return (bitField0_ & 0x00008000) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 EquipmentHandbookIds = 16;</code>
+     * @return this
+     */
+    public SoldierSettleDataResp clearEquipmentHandbookIds() {
+      bitField0_ &= ~0x00008000;
+      equipmentHandbookIds.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 EquipmentHandbookIds = 16;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipmentHandbookIds()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getEquipmentHandbookIds() {
+      return equipmentHandbookIds;
+    }
+
+    /**
+     * <code>repeated uint32 EquipmentHandbookIds = 16;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableEquipmentHandbookIds() {
+      bitField0_ |= 0x00008000;
+      return equipmentHandbookIds;
+    }
+
+    /**
+     * <code>repeated uint32 EquipmentHandbookIds = 16;</code>
+     * @param value the equipmentHandbookIds to add
+     * @return this
+     */
+    public SoldierSettleDataResp addEquipmentHandbookIds(final int value) {
+      bitField0_ |= 0x00008000;
+      equipmentHandbookIds.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 EquipmentHandbookIds = 16;</code>
+     * @param values the equipmentHandbookIds to add
+     * @return this
+     */
+    public SoldierSettleDataResp addAllEquipmentHandbookIds(final int... values) {
+      bitField0_ |= 0x00008000;
+      equipmentHandbookIds.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 SpecialItemHandbookIds = 17;</code>
+     * @return whether the specialItemHandbookIds field is set
+     */
+    public boolean hasSpecialItemHandbookIds() {
+      return (bitField0_ & 0x00010000) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 SpecialItemHandbookIds = 17;</code>
+     * @return this
+     */
+    public SoldierSettleDataResp clearSpecialItemHandbookIds() {
+      bitField0_ &= ~0x00010000;
+      specialItemHandbookIds.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 SpecialItemHandbookIds = 17;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableSpecialItemHandbookIds()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getSpecialItemHandbookIds() {
+      return specialItemHandbookIds;
+    }
+
+    /**
+     * <code>repeated uint32 SpecialItemHandbookIds = 17;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableSpecialItemHandbookIds() {
+      bitField0_ |= 0x00010000;
+      return specialItemHandbookIds;
+    }
+
+    /**
+     * <code>repeated uint32 SpecialItemHandbookIds = 17;</code>
+     * @param value the specialItemHandbookIds to add
+     * @return this
+     */
+    public SoldierSettleDataResp addSpecialItemHandbookIds(final int value) {
+      bitField0_ |= 0x00010000;
+      specialItemHandbookIds.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 SpecialItemHandbookIds = 17;</code>
+     * @param values the specialItemHandbookIds to add
+     * @return this
+     */
+    public SoldierSettleDataResp addAllSpecialItemHandbookIds(final int... values) {
+      bitField0_ |= 0x00010000;
+      specialItemHandbookIds.addAll(values);
+      return this;
+    }
+
     @Override
     public SoldierSettleDataResp copyFrom(final SoldierSettleDataResp other) {
       cachedSize = other.cachedSize;
@@ -26179,6 +30629,8 @@ public final class PublicSoldier {
         totalCoinQty = other.totalCoinQty;
         change.copyFrom(other.change);
         nextPackage.copyFrom(other.nextPackage);
+        equipmentHandbookIds.copyFrom(other.equipmentHandbookIds);
+        specialItemHandbookIds.copyFrom(other.specialItemHandbookIds);
       }
       return this;
     }
@@ -26234,6 +30686,12 @@ public final class PublicSoldier {
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
+      if (other.hasEquipmentHandbookIds()) {
+        getMutableEquipmentHandbookIds().addAll(other.equipmentHandbookIds);
+      }
+      if (other.hasSpecialItemHandbookIds()) {
+        getMutableSpecialItemHandbookIds().addAll(other.specialItemHandbookIds);
+      }
       return this;
     }
 
@@ -26259,6 +30717,8 @@ public final class PublicSoldier {
       totalCoinQty = 0;
       change.clear();
       nextPackage.clear();
+      equipmentHandbookIds.clear();
+      specialItemHandbookIds.clear();
       return this;
     }
 
@@ -26271,6 +30731,8 @@ public final class PublicSoldier {
       bitField0_ = 0;
       change.clearQuick();
       nextPackage.clear();
+      equipmentHandbookIds.clear();
+      specialItemHandbookIds.clear();
       return this;
     }
 
@@ -26298,7 +30760,9 @@ public final class PublicSoldier {
         && (!hasEndingId() || endingId == other.endingId)
         && (!hasTotalCoinQty() || totalCoinQty == other.totalCoinQty)
         && (!hasChange() || change.equals(other.change))
-        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasEquipmentHandbookIds() || equipmentHandbookIds.equals(other.equipmentHandbookIds))
+        && (!hasSpecialItemHandbookIds() || specialItemHandbookIds.equals(other.specialItemHandbookIds));
     }
 
     @Override
@@ -26363,6 +30827,18 @@ public final class PublicSoldier {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
+      if ((bitField0_ & 0x00008000) != 0) {
+        for (int i = 0; i < equipmentHandbookIds.length(); i++) {
+          output.writeRawLittleEndian16((short) 384);
+          output.writeUInt32NoTag(equipmentHandbookIds.array()[i]);
+        }
+      }
+      if ((bitField0_ & 0x00010000) != 0) {
+        for (int i = 0; i < specialItemHandbookIds.length(); i++) {
+          output.writeRawLittleEndian16((short) 392);
+          output.writeUInt32NoTag(specialItemHandbookIds.array()[i]);
+        }
+      }
     }
 
     @Override
@@ -26412,6 +30888,12 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00004000) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00008000) != 0) {
+        size += (2 * equipmentHandbookIds.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(equipmentHandbookIds);
+      }
+      if ((bitField0_ & 0x00010000) != 0) {
+        size += (2 * specialItemHandbookIds.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(specialItemHandbookIds);
       }
       return size;
     }
@@ -26554,6 +31036,24 @@ public final class PublicSoldier {
             input.readBytes(nextPackage);
             bitField0_ |= 0x00004000;
             tag = input.readTag();
+            if (tag != 130) {
+              break;
+            }
+          }
+          case 130: {
+            // equipmentHandbookIds [packed=true]
+            input.readPackedUInt32(equipmentHandbookIds, tag);
+            bitField0_ |= 0x00008000;
+            tag = input.readTag();
+            if (tag != 138) {
+              break;
+            }
+          }
+          case 138: {
+            // specialItemHandbookIds [packed=true]
+            input.readPackedUInt32(specialItemHandbookIds, tag);
+            bitField0_ |= 0x00010000;
+            tag = input.readTag();
             if (tag != 0) {
               break;
             }
@@ -26566,6 +31066,18 @@ public final class PublicSoldier {
               return this;
             }
             tag = input.readTag();
+            break;
+          }
+          case 128: {
+            // equipmentHandbookIds [packed=false]
+            tag = input.readRepeatedUInt32(equipmentHandbookIds, tag);
+            bitField0_ |= 0x00008000;
+            break;
+          }
+          case 136: {
+            // specialItemHandbookIds [packed=false]
+            tag = input.readRepeatedUInt32(specialItemHandbookIds, tag);
+            bitField0_ |= 0x00010000;
             break;
           }
         }
@@ -26619,6 +31131,12 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00004000) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00008000) != 0) {
+        output.writeRepeatedUInt32(FieldNames.equipmentHandbookIds, equipmentHandbookIds);
+      }
+      if ((bitField0_ & 0x00010000) != 0) {
+        output.writeRepeatedUInt32(FieldNames.specialItemHandbookIds, specialItemHandbookIds);
       }
       output.endObject();
     }
@@ -26795,6 +31313,28 @@ public final class PublicSoldier {
             }
             break;
           }
+          case -401353358: {
+            if (input.isAtField(FieldNames.equipmentHandbookIds)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(equipmentHandbookIds);
+                bitField0_ |= 0x00008000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2072269012: {
+            if (input.isAtField(FieldNames.specialItemHandbookIds)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(specialItemHandbookIds);
+                bitField0_ |= 0x00010000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           default: {
             input.skipUnknownField();
             break;
@@ -26877,6 +31417,10 @@ public final class PublicSoldier {
       static final FieldName change = FieldName.forField("Change");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName equipmentHandbookIds = FieldName.forField("EquipmentHandbookIds");
+
+      static final FieldName specialItemHandbookIds = FieldName.forField("SpecialItemHandbookIds");
     }
   }
 
@@ -26897,9 +31441,9 @@ public final class PublicSoldier {
     private final SyncChessAction sync = SyncChessAction.newInstance();
 
     /**
-     * <code>optional .MoveChessAction Move = 3;</code>
+     * <code>optional .MoveChessAction ChessMove = 3;</code>
      */
-    private final MoveChessAction move = MoveChessAction.newInstance();
+    private final MoveChessAction chessMove = MoveChessAction.newInstance();
 
     /**
      * <code>optional bytes NextPackage = 2047;</code>
@@ -27011,39 +31555,39 @@ public final class PublicSoldier {
     }
 
     /**
-     * <code>optional .MoveChessAction Move = 3;</code>
-     * @return whether the move field is set
+     * <code>optional .MoveChessAction ChessMove = 3;</code>
+     * @return whether the chessMove field is set
      */
-    public boolean hasMove() {
+    public boolean hasChessMove() {
       return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
-     * <code>optional .MoveChessAction Move = 3;</code>
+     * <code>optional .MoveChessAction ChessMove = 3;</code>
      * @return this
      */
-    public InteractDeploySyncReq clearMove() {
+    public InteractDeploySyncReq clearChessMove() {
       bitField0_ &= ~0x00000004;
-      move.clear();
+      chessMove.clear();
       return this;
     }
 
     /**
-     * <code>optional .MoveChessAction Move = 3;</code>
+     * <code>optional .MoveChessAction ChessMove = 3;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
      *
-     * Use {@link #getMutableMove()} if you want to modify it.
+     * Use {@link #getMutableChessMove()} if you want to modify it.
      *
      * @return internal storage object for reading
      */
-    public MoveChessAction getMove() {
-      return move;
+    public MoveChessAction getChessMove() {
+      return chessMove;
     }
 
     /**
-     * <code>optional .MoveChessAction Move = 3;</code>
+     * <code>optional .MoveChessAction ChessMove = 3;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -27051,19 +31595,19 @@ public final class PublicSoldier {
      *
      * @return internal storage object for modifications
      */
-    public MoveChessAction getMutableMove() {
+    public MoveChessAction getMutableChessMove() {
       bitField0_ |= 0x00000004;
-      return move;
+      return chessMove;
     }
 
     /**
-     * <code>optional .MoveChessAction Move = 3;</code>
-     * @param value the move to set
+     * <code>optional .MoveChessAction ChessMove = 3;</code>
+     * @param value the chessMove to set
      * @return this
      */
-    public InteractDeploySyncReq setMove(final MoveChessAction value) {
+    public InteractDeploySyncReq setChessMove(final MoveChessAction value) {
       bitField0_ |= 0x00000004;
-      move.copyFrom(value);
+      chessMove.copyFrom(value);
       return this;
     }
 
@@ -27153,7 +31697,7 @@ public final class PublicSoldier {
         bitField0_ = other.bitField0_;
         deployVersion = other.deployVersion;
         sync.copyFrom(other.sync);
-        move.copyFrom(other.move);
+        chessMove.copyFrom(other.chessMove);
         nextPackage.copyFrom(other.nextPackage);
       }
       return this;
@@ -27171,8 +31715,8 @@ public final class PublicSoldier {
       if (other.hasSync()) {
         getMutableSync().mergeFrom(other.sync);
       }
-      if (other.hasMove()) {
-        getMutableMove().mergeFrom(other.move);
+      if (other.hasChessMove()) {
+        getMutableChessMove().mergeFrom(other.chessMove);
       }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
@@ -27189,7 +31733,7 @@ public final class PublicSoldier {
       bitField0_ = 0;
       deployVersion = 0;
       sync.clear();
-      move.clear();
+      chessMove.clear();
       nextPackage.clear();
       return this;
     }
@@ -27202,7 +31746,7 @@ public final class PublicSoldier {
       cachedSize = -1;
       bitField0_ = 0;
       sync.clearQuick();
-      move.clearQuick();
+      chessMove.clearQuick();
       nextPackage.clear();
       return this;
     }
@@ -27219,7 +31763,7 @@ public final class PublicSoldier {
       return bitField0_ == other.bitField0_
         && (!hasDeployVersion() || deployVersion == other.deployVersion)
         && (!hasSync() || sync.equals(other.sync))
-        && (!hasMove() || move.equals(other.move))
+        && (!hasChessMove() || chessMove.equals(other.chessMove))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
     }
 
@@ -27235,7 +31779,7 @@ public final class PublicSoldier {
       }
       if ((bitField0_ & 0x00000004) != 0) {
         output.writeRawByte((byte) 26);
-        output.writeMessageNoTag(move);
+        output.writeMessageNoTag(chessMove);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeRawLittleEndian16((short) 32762);
@@ -27253,7 +31797,7 @@ public final class PublicSoldier {
         size += 1 + ProtoSink.computeMessageSizeNoTag(sync);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(move);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(chessMove);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
@@ -27287,8 +31831,8 @@ public final class PublicSoldier {
             }
           }
           case 26: {
-            // move
-            input.readMessage(move);
+            // chessMove
+            input.readMessage(chessMove);
             bitField0_ |= 0x00000004;
             tag = input.readTag();
             if (tag != 16378) {
@@ -27328,7 +31872,7 @@ public final class PublicSoldier {
         output.writeMessage(FieldNames.sync, sync);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeMessage(FieldNames.move, move);
+        output.writeMessage(FieldNames.chessMove, chessMove);
       }
       if ((bitField0_ & 0x00000008) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
@@ -27365,10 +31909,10 @@ public final class PublicSoldier {
             }
             break;
           }
-          case 2404337: {
-            if (input.isAtField(FieldNames.move)) {
+          case -1427163439: {
+            if (input.isAtField(FieldNames.chessMove)) {
               if (!input.trySkipNullValue()) {
-                input.readMessage(move);
+                input.readMessage(chessMove);
                 bitField0_ |= 0x00000004;
               }
             } else {
@@ -27444,7 +31988,7 @@ public final class PublicSoldier {
 
       static final FieldName sync = FieldName.forField("Sync");
 
-      static final FieldName move = FieldName.forField("Move");
+      static final FieldName chessMove = FieldName.forField("ChessMove");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
     }
@@ -28677,10 +33221,5454 @@ public final class PublicSoldier {
   }
 
   /**
+   * Protobuf type {@code InteractEquipSyncReq}
+   */
+  public static final class InteractEquipSyncReq extends ProtoMessage<InteractEquipSyncReq> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 DeployVersion = 1;</code>
+     */
+    private int deployVersion;
+
+    /**
+     * <code>optional .InstallEquipAction EquipInstall = 2;</code>
+     */
+    private final InstallEquipAction equipInstall = InstallEquipAction.newInstance();
+
+    /**
+     * <code>optional .UninstallEquipAction EquipUninstall = 3;</code>
+     */
+    private final UninstallEquipAction equipUninstall = UninstallEquipAction.newInstance();
+
+    /**
+     * <code>optional .MoveEquipAction EquipMove = 4;</code>
+     */
+    private final MoveEquipAction equipMove = MoveEquipAction.newInstance();
+
+    /**
+     * <code>optional .ForgeEquipAction EquipForge = 5;</code>
+     */
+    private final ForgeEquipAction equipForge = ForgeEquipAction.newInstance();
+
+    /**
+     * <code>optional .UseItemAction ItemUse = 6;</code>
+     */
+    private final UseItemAction itemUse = UseItemAction.newInstance();
+
+    /**
+     * <code>optional .SelectItemAction ItemSelect = 7;</code>
+     */
+    private final SelectItemAction itemSelect = SelectItemAction.newInstance();
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private InteractEquipSyncReq() {
+    }
+
+    /**
+     * @return a new empty instance of {@code InteractEquipSyncReq}
+     */
+    public static InteractEquipSyncReq newInstance() {
+      return new InteractEquipSyncReq();
+    }
+
+    /**
+     * <code>optional uint32 DeployVersion = 1;</code>
+     * @return whether the deployVersion field is set
+     */
+    public boolean hasDeployVersion() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 DeployVersion = 1;</code>
+     * @return this
+     */
+    public InteractEquipSyncReq clearDeployVersion() {
+      bitField0_ &= ~0x00000001;
+      deployVersion = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 DeployVersion = 1;</code>
+     * @return the deployVersion
+     */
+    public int getDeployVersion() {
+      return deployVersion;
+    }
+
+    /**
+     * <code>optional uint32 DeployVersion = 1;</code>
+     * @param value the deployVersion to set
+     * @return this
+     */
+    public InteractEquipSyncReq setDeployVersion(final int value) {
+      bitField0_ |= 0x00000001;
+      deployVersion = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .InstallEquipAction EquipInstall = 2;</code>
+     * @return whether the equipInstall field is set
+     */
+    public boolean hasEquipInstall() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional .InstallEquipAction EquipInstall = 2;</code>
+     * @return this
+     */
+    public InteractEquipSyncReq clearEquipInstall() {
+      bitField0_ &= ~0x00000002;
+      equipInstall.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .InstallEquipAction EquipInstall = 2;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipInstall()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public InstallEquipAction getEquipInstall() {
+      return equipInstall;
+    }
+
+    /**
+     * <code>optional .InstallEquipAction EquipInstall = 2;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public InstallEquipAction getMutableEquipInstall() {
+      bitField0_ |= 0x00000002;
+      return equipInstall;
+    }
+
+    /**
+     * <code>optional .InstallEquipAction EquipInstall = 2;</code>
+     * @param value the equipInstall to set
+     * @return this
+     */
+    public InteractEquipSyncReq setEquipInstall(final InstallEquipAction value) {
+      bitField0_ |= 0x00000002;
+      equipInstall.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .UninstallEquipAction EquipUninstall = 3;</code>
+     * @return whether the equipUninstall field is set
+     */
+    public boolean hasEquipUninstall() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional .UninstallEquipAction EquipUninstall = 3;</code>
+     * @return this
+     */
+    public InteractEquipSyncReq clearEquipUninstall() {
+      bitField0_ &= ~0x00000004;
+      equipUninstall.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .UninstallEquipAction EquipUninstall = 3;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipUninstall()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public UninstallEquipAction getEquipUninstall() {
+      return equipUninstall;
+    }
+
+    /**
+     * <code>optional .UninstallEquipAction EquipUninstall = 3;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public UninstallEquipAction getMutableEquipUninstall() {
+      bitField0_ |= 0x00000004;
+      return equipUninstall;
+    }
+
+    /**
+     * <code>optional .UninstallEquipAction EquipUninstall = 3;</code>
+     * @param value the equipUninstall to set
+     * @return this
+     */
+    public InteractEquipSyncReq setEquipUninstall(final UninstallEquipAction value) {
+      bitField0_ |= 0x00000004;
+      equipUninstall.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .MoveEquipAction EquipMove = 4;</code>
+     * @return whether the equipMove field is set
+     */
+    public boolean hasEquipMove() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional .MoveEquipAction EquipMove = 4;</code>
+     * @return this
+     */
+    public InteractEquipSyncReq clearEquipMove() {
+      bitField0_ &= ~0x00000008;
+      equipMove.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .MoveEquipAction EquipMove = 4;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipMove()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public MoveEquipAction getEquipMove() {
+      return equipMove;
+    }
+
+    /**
+     * <code>optional .MoveEquipAction EquipMove = 4;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public MoveEquipAction getMutableEquipMove() {
+      bitField0_ |= 0x00000008;
+      return equipMove;
+    }
+
+    /**
+     * <code>optional .MoveEquipAction EquipMove = 4;</code>
+     * @param value the equipMove to set
+     * @return this
+     */
+    public InteractEquipSyncReq setEquipMove(final MoveEquipAction value) {
+      bitField0_ |= 0x00000008;
+      equipMove.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .ForgeEquipAction EquipForge = 5;</code>
+     * @return whether the equipForge field is set
+     */
+    public boolean hasEquipForge() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>optional .ForgeEquipAction EquipForge = 5;</code>
+     * @return this
+     */
+    public InteractEquipSyncReq clearEquipForge() {
+      bitField0_ &= ~0x00000010;
+      equipForge.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .ForgeEquipAction EquipForge = 5;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipForge()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public ForgeEquipAction getEquipForge() {
+      return equipForge;
+    }
+
+    /**
+     * <code>optional .ForgeEquipAction EquipForge = 5;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public ForgeEquipAction getMutableEquipForge() {
+      bitField0_ |= 0x00000010;
+      return equipForge;
+    }
+
+    /**
+     * <code>optional .ForgeEquipAction EquipForge = 5;</code>
+     * @param value the equipForge to set
+     * @return this
+     */
+    public InteractEquipSyncReq setEquipForge(final ForgeEquipAction value) {
+      bitField0_ |= 0x00000010;
+      equipForge.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .UseItemAction ItemUse = 6;</code>
+     * @return whether the itemUse field is set
+     */
+    public boolean hasItemUse() {
+      return (bitField0_ & 0x00000020) != 0;
+    }
+
+    /**
+     * <code>optional .UseItemAction ItemUse = 6;</code>
+     * @return this
+     */
+    public InteractEquipSyncReq clearItemUse() {
+      bitField0_ &= ~0x00000020;
+      itemUse.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .UseItemAction ItemUse = 6;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableItemUse()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public UseItemAction getItemUse() {
+      return itemUse;
+    }
+
+    /**
+     * <code>optional .UseItemAction ItemUse = 6;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public UseItemAction getMutableItemUse() {
+      bitField0_ |= 0x00000020;
+      return itemUse;
+    }
+
+    /**
+     * <code>optional .UseItemAction ItemUse = 6;</code>
+     * @param value the itemUse to set
+     * @return this
+     */
+    public InteractEquipSyncReq setItemUse(final UseItemAction value) {
+      bitField0_ |= 0x00000020;
+      itemUse.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SelectItemAction ItemSelect = 7;</code>
+     * @return whether the itemSelect field is set
+     */
+    public boolean hasItemSelect() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>optional .SelectItemAction ItemSelect = 7;</code>
+     * @return this
+     */
+    public InteractEquipSyncReq clearItemSelect() {
+      bitField0_ &= ~0x00000040;
+      itemSelect.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SelectItemAction ItemSelect = 7;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableItemSelect()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SelectItemAction getItemSelect() {
+      return itemSelect;
+    }
+
+    /**
+     * <code>optional .SelectItemAction ItemSelect = 7;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SelectItemAction getMutableItemSelect() {
+      bitField0_ |= 0x00000040;
+      return itemSelect;
+    }
+
+    /**
+     * <code>optional .SelectItemAction ItemSelect = 7;</code>
+     * @param value the itemSelect to set
+     * @return this
+     */
+    public InteractEquipSyncReq setItemSelect(final SelectItemAction value) {
+      bitField0_ |= 0x00000040;
+      itemSelect.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000080) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public InteractEquipSyncReq clearNextPackage() {
+      bitField0_ &= ~0x00000080;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000080;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public InteractEquipSyncReq addNextPackage(final byte value) {
+      bitField0_ |= 0x00000080;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public InteractEquipSyncReq addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000080;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public InteractEquipSyncReq setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000080;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public InteractEquipSyncReq copyFrom(final InteractEquipSyncReq other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        deployVersion = other.deployVersion;
+        equipInstall.copyFrom(other.equipInstall);
+        equipUninstall.copyFrom(other.equipUninstall);
+        equipMove.copyFrom(other.equipMove);
+        equipForge.copyFrom(other.equipForge);
+        itemUse.copyFrom(other.itemUse);
+        itemSelect.copyFrom(other.itemSelect);
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public InteractEquipSyncReq mergeFrom(final InteractEquipSyncReq other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasDeployVersion()) {
+        setDeployVersion(other.deployVersion);
+      }
+      if (other.hasEquipInstall()) {
+        getMutableEquipInstall().mergeFrom(other.equipInstall);
+      }
+      if (other.hasEquipUninstall()) {
+        getMutableEquipUninstall().mergeFrom(other.equipUninstall);
+      }
+      if (other.hasEquipMove()) {
+        getMutableEquipMove().mergeFrom(other.equipMove);
+      }
+      if (other.hasEquipForge()) {
+        getMutableEquipForge().mergeFrom(other.equipForge);
+      }
+      if (other.hasItemUse()) {
+        getMutableItemUse().mergeFrom(other.itemUse);
+      }
+      if (other.hasItemSelect()) {
+        getMutableItemSelect().mergeFrom(other.itemSelect);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public InteractEquipSyncReq clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      deployVersion = 0;
+      equipInstall.clear();
+      equipUninstall.clear();
+      equipMove.clear();
+      equipForge.clear();
+      itemUse.clear();
+      itemSelect.clear();
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public InteractEquipSyncReq clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      equipInstall.clearQuick();
+      equipUninstall.clearQuick();
+      equipMove.clearQuick();
+      equipForge.clearQuick();
+      itemUse.clearQuick();
+      itemSelect.clearQuick();
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof InteractEquipSyncReq)) {
+        return false;
+      }
+      InteractEquipSyncReq other = (InteractEquipSyncReq) o;
+      return bitField0_ == other.bitField0_
+        && (!hasDeployVersion() || deployVersion == other.deployVersion)
+        && (!hasEquipInstall() || equipInstall.equals(other.equipInstall))
+        && (!hasEquipUninstall() || equipUninstall.equals(other.equipUninstall))
+        && (!hasEquipMove() || equipMove.equals(other.equipMove))
+        && (!hasEquipForge() || equipForge.equals(other.equipForge))
+        && (!hasItemUse() || itemUse.equals(other.itemUse))
+        && (!hasItemSelect() || itemSelect.equals(other.itemSelect))
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(deployVersion);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 18);
+        output.writeMessageNoTag(equipInstall);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 26);
+        output.writeMessageNoTag(equipUninstall);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawByte((byte) 34);
+        output.writeMessageNoTag(equipMove);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRawByte((byte) 42);
+        output.writeMessageNoTag(equipForge);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeRawByte((byte) 50);
+        output.writeMessageNoTag(itemUse);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        output.writeRawByte((byte) 58);
+        output.writeMessageNoTag(itemSelect);
+      }
+      if ((bitField0_ & 0x00000080) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(deployVersion);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(equipInstall);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(equipUninstall);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(equipMove);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(equipForge);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(itemUse);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(itemSelect);
+      }
+      if ((bitField0_ & 0x00000080) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public InteractEquipSyncReq mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // deployVersion
+            deployVersion = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // equipInstall
+            input.readMessage(equipInstall);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 26) {
+              break;
+            }
+          }
+          case 26: {
+            // equipUninstall
+            input.readMessage(equipUninstall);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 34) {
+              break;
+            }
+          }
+          case 34: {
+            // equipMove
+            input.readMessage(equipMove);
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 42) {
+              break;
+            }
+          }
+          case 42: {
+            // equipForge
+            input.readMessage(equipForge);
+            bitField0_ |= 0x00000010;
+            tag = input.readTag();
+            if (tag != 50) {
+              break;
+            }
+          }
+          case 50: {
+            // itemUse
+            input.readMessage(itemUse);
+            bitField0_ |= 0x00000020;
+            tag = input.readTag();
+            if (tag != 58) {
+              break;
+            }
+          }
+          case 58: {
+            // itemSelect
+            input.readMessage(itemSelect);
+            bitField0_ |= 0x00000040;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000080;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.deployVersion, deployVersion);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeMessage(FieldNames.equipInstall, equipInstall);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeMessage(FieldNames.equipUninstall, equipUninstall);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeMessage(FieldNames.equipMove, equipMove);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeMessage(FieldNames.equipForge, equipForge);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeMessage(FieldNames.itemUse, itemUse);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        output.writeMessage(FieldNames.itemSelect, itemSelect);
+      }
+      if ((bitField0_ & 0x00000080) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public InteractEquipSyncReq mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 1916137937: {
+            if (input.isAtField(FieldNames.deployVersion)) {
+              if (!input.trySkipNullValue()) {
+                deployVersion = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1948183701: {
+            if (input.isAtField(FieldNames.equipInstall)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(equipInstall);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -253435214: {
+            if (input.isAtField(FieldNames.equipUninstall)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(equipUninstall);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1215586303: {
+            if (input.isAtField(FieldNames.equipMove)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(equipMove);
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 965061943: {
+            if (input.isAtField(FieldNames.equipForge)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(equipForge);
+                bitField0_ |= 0x00000010;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -514118316: {
+            if (input.isAtField(FieldNames.itemUse)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(itemUse);
+                bitField0_ |= 0x00000020;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -315253233: {
+            if (input.isAtField(FieldNames.itemSelect)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(itemSelect);
+                bitField0_ |= 0x00000040;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000080;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public InteractEquipSyncReq clone() {
+      return new InteractEquipSyncReq().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static InteractEquipSyncReq parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new InteractEquipSyncReq(), data).checkInitialized();
+    }
+
+    public static InteractEquipSyncReq parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InteractEquipSyncReq(), input).checkInitialized();
+    }
+
+    public static InteractEquipSyncReq parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InteractEquipSyncReq(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating InteractEquipSyncReq messages
+     */
+    public static MessageFactory<InteractEquipSyncReq> getFactory() {
+      return InteractEquipSyncReqFactory.INSTANCE;
+    }
+
+    private enum InteractEquipSyncReqFactory implements MessageFactory<InteractEquipSyncReq> {
+      INSTANCE;
+
+      @Override
+      public InteractEquipSyncReq create() {
+        return InteractEquipSyncReq.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName deployVersion = FieldName.forField("DeployVersion");
+
+      static final FieldName equipInstall = FieldName.forField("EquipInstall");
+
+      static final FieldName equipUninstall = FieldName.forField("EquipUninstall");
+
+      static final FieldName equipMove = FieldName.forField("EquipMove");
+
+      static final FieldName equipForge = FieldName.forField("EquipForge");
+
+      static final FieldName itemUse = FieldName.forField("ItemUse");
+
+      static final FieldName itemSelect = FieldName.forField("ItemSelect");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code InstallEquipAction}
+   */
+  public static final class InstallEquipAction extends ProtoMessage<InstallEquipAction> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     */
+    private int equipUID;
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     */
+    private int chessUID;
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     */
+    private int slot;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private InstallEquipAction() {
+    }
+
+    /**
+     * @return a new empty instance of {@code InstallEquipAction}
+     */
+    public static InstallEquipAction newInstance() {
+      return new InstallEquipAction();
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return whether the equipUID field is set
+     */
+    public boolean hasEquipUID() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return this
+     */
+    public InstallEquipAction clearEquipUID() {
+      bitField0_ &= ~0x00000001;
+      equipUID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return the equipUID
+     */
+    public int getEquipUID() {
+      return equipUID;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @param value the equipUID to set
+     * @return this
+     */
+    public InstallEquipAction setEquipUID(final int value) {
+      bitField0_ |= 0x00000001;
+      equipUID = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @return whether the chessUID field is set
+     */
+    public boolean hasChessUID() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @return this
+     */
+    public InstallEquipAction clearChessUID() {
+      bitField0_ &= ~0x00000002;
+      chessUID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @return the chessUID
+     */
+    public int getChessUID() {
+      return chessUID;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @param value the chessUID to set
+     * @return this
+     */
+    public InstallEquipAction setChessUID(final int value) {
+      bitField0_ |= 0x00000002;
+      chessUID = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     * @return whether the slot field is set
+     */
+    public boolean hasSlot() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     * @return this
+     */
+    public InstallEquipAction clearSlot() {
+      bitField0_ &= ~0x00000004;
+      slot = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     * @return the slot
+     */
+    public int getSlot() {
+      return slot;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     * @param value the slot to set
+     * @return this
+     */
+    public InstallEquipAction setSlot(final int value) {
+      bitField0_ |= 0x00000004;
+      slot = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public InstallEquipAction clearNextPackage() {
+      bitField0_ &= ~0x00000008;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000008;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public InstallEquipAction addNextPackage(final byte value) {
+      bitField0_ |= 0x00000008;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public InstallEquipAction addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000008;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public InstallEquipAction setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000008;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public InstallEquipAction copyFrom(final InstallEquipAction other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        equipUID = other.equipUID;
+        chessUID = other.chessUID;
+        slot = other.slot;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public InstallEquipAction mergeFrom(final InstallEquipAction other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasEquipUID()) {
+        setEquipUID(other.equipUID);
+      }
+      if (other.hasChessUID()) {
+        setChessUID(other.chessUID);
+      }
+      if (other.hasSlot()) {
+        setSlot(other.slot);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public InstallEquipAction clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      equipUID = 0;
+      chessUID = 0;
+      slot = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public InstallEquipAction clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof InstallEquipAction)) {
+        return false;
+      }
+      InstallEquipAction other = (InstallEquipAction) o;
+      return bitField0_ == other.bitField0_
+        && (!hasEquipUID() || equipUID == other.equipUID)
+        && (!hasChessUID() || chessUID == other.chessUID)
+        && (!hasSlot() || slot == other.slot)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(chessUID);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 24);
+        output.writeUInt32NoTag(slot);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(chessUID);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(slot);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public InstallEquipAction mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // equipUID
+            equipUID = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // chessUID
+            chessUID = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 24) {
+              break;
+            }
+          }
+          case 24: {
+            // slot
+            slot = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.equipUID, equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.chessUID, chessUID);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.slot, slot);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public InstallEquipAction mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 653530656: {
+            if (input.isAtField(FieldNames.equipUID)) {
+              if (!input.trySkipNullValue()) {
+                equipUID = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1616536912: {
+            if (input.isAtField(FieldNames.chessUID)) {
+              if (!input.trySkipNullValue()) {
+                chessUID = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2579998: {
+            if (input.isAtField(FieldNames.slot)) {
+              if (!input.trySkipNullValue()) {
+                slot = input.readUInt32();
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public InstallEquipAction clone() {
+      return new InstallEquipAction().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static InstallEquipAction parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new InstallEquipAction(), data).checkInitialized();
+    }
+
+    public static InstallEquipAction parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InstallEquipAction(), input).checkInitialized();
+    }
+
+    public static InstallEquipAction parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InstallEquipAction(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating InstallEquipAction messages
+     */
+    public static MessageFactory<InstallEquipAction> getFactory() {
+      return InstallEquipActionFactory.INSTANCE;
+    }
+
+    private enum InstallEquipActionFactory implements MessageFactory<InstallEquipAction> {
+      INSTANCE;
+
+      @Override
+      public InstallEquipAction create() {
+        return InstallEquipAction.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName equipUID = FieldName.forField("EquipUID");
+
+      static final FieldName chessUID = FieldName.forField("ChessUID");
+
+      static final FieldName slot = FieldName.forField("Slot");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code UninstallEquipAction}
+   */
+  public static final class UninstallEquipAction extends ProtoMessage<UninstallEquipAction> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     */
+    private int equipUID;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private UninstallEquipAction() {
+    }
+
+    /**
+     * @return a new empty instance of {@code UninstallEquipAction}
+     */
+    public static UninstallEquipAction newInstance() {
+      return new UninstallEquipAction();
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return whether the equipUID field is set
+     */
+    public boolean hasEquipUID() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return this
+     */
+    public UninstallEquipAction clearEquipUID() {
+      bitField0_ &= ~0x00000001;
+      equipUID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return the equipUID
+     */
+    public int getEquipUID() {
+      return equipUID;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @param value the equipUID to set
+     * @return this
+     */
+    public UninstallEquipAction setEquipUID(final int value) {
+      bitField0_ |= 0x00000001;
+      equipUID = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public UninstallEquipAction clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public UninstallEquipAction addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public UninstallEquipAction addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public UninstallEquipAction setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public UninstallEquipAction copyFrom(final UninstallEquipAction other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        equipUID = other.equipUID;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public UninstallEquipAction mergeFrom(final UninstallEquipAction other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasEquipUID()) {
+        setEquipUID(other.equipUID);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public UninstallEquipAction clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      equipUID = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public UninstallEquipAction clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof UninstallEquipAction)) {
+        return false;
+      }
+      UninstallEquipAction other = (UninstallEquipAction) o;
+      return bitField0_ == other.bitField0_
+        && (!hasEquipUID() || equipUID == other.equipUID)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public UninstallEquipAction mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // equipUID
+            equipUID = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.equipUID, equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public UninstallEquipAction mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 653530656: {
+            if (input.isAtField(FieldNames.equipUID)) {
+              if (!input.trySkipNullValue()) {
+                equipUID = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public UninstallEquipAction clone() {
+      return new UninstallEquipAction().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static UninstallEquipAction parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new UninstallEquipAction(), data).checkInitialized();
+    }
+
+    public static UninstallEquipAction parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new UninstallEquipAction(), input).checkInitialized();
+    }
+
+    public static UninstallEquipAction parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new UninstallEquipAction(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating UninstallEquipAction messages
+     */
+    public static MessageFactory<UninstallEquipAction> getFactory() {
+      return UninstallEquipActionFactory.INSTANCE;
+    }
+
+    private enum UninstallEquipActionFactory implements MessageFactory<UninstallEquipAction> {
+      INSTANCE;
+
+      @Override
+      public UninstallEquipAction create() {
+        return UninstallEquipAction.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName equipUID = FieldName.forField("EquipUID");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code MoveEquipAction}
+   */
+  public static final class MoveEquipAction extends ProtoMessage<MoveEquipAction> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     */
+    private int equipUID;
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     */
+    private int chessUID;
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     */
+    private int slot;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private MoveEquipAction() {
+    }
+
+    /**
+     * @return a new empty instance of {@code MoveEquipAction}
+     */
+    public static MoveEquipAction newInstance() {
+      return new MoveEquipAction();
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return whether the equipUID field is set
+     */
+    public boolean hasEquipUID() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return this
+     */
+    public MoveEquipAction clearEquipUID() {
+      bitField0_ &= ~0x00000001;
+      equipUID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return the equipUID
+     */
+    public int getEquipUID() {
+      return equipUID;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @param value the equipUID to set
+     * @return this
+     */
+    public MoveEquipAction setEquipUID(final int value) {
+      bitField0_ |= 0x00000001;
+      equipUID = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @return whether the chessUID field is set
+     */
+    public boolean hasChessUID() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @return this
+     */
+    public MoveEquipAction clearChessUID() {
+      bitField0_ &= ~0x00000002;
+      chessUID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @return the chessUID
+     */
+    public int getChessUID() {
+      return chessUID;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @param value the chessUID to set
+     * @return this
+     */
+    public MoveEquipAction setChessUID(final int value) {
+      bitField0_ |= 0x00000002;
+      chessUID = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     * @return whether the slot field is set
+     */
+    public boolean hasSlot() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     * @return this
+     */
+    public MoveEquipAction clearSlot() {
+      bitField0_ &= ~0x00000004;
+      slot = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     * @return the slot
+     */
+    public int getSlot() {
+      return slot;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     * @param value the slot to set
+     * @return this
+     */
+    public MoveEquipAction setSlot(final int value) {
+      bitField0_ |= 0x00000004;
+      slot = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public MoveEquipAction clearNextPackage() {
+      bitField0_ &= ~0x00000008;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000008;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public MoveEquipAction addNextPackage(final byte value) {
+      bitField0_ |= 0x00000008;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public MoveEquipAction addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000008;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public MoveEquipAction setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000008;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public MoveEquipAction copyFrom(final MoveEquipAction other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        equipUID = other.equipUID;
+        chessUID = other.chessUID;
+        slot = other.slot;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public MoveEquipAction mergeFrom(final MoveEquipAction other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasEquipUID()) {
+        setEquipUID(other.equipUID);
+      }
+      if (other.hasChessUID()) {
+        setChessUID(other.chessUID);
+      }
+      if (other.hasSlot()) {
+        setSlot(other.slot);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public MoveEquipAction clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      equipUID = 0;
+      chessUID = 0;
+      slot = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public MoveEquipAction clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof MoveEquipAction)) {
+        return false;
+      }
+      MoveEquipAction other = (MoveEquipAction) o;
+      return bitField0_ == other.bitField0_
+        && (!hasEquipUID() || equipUID == other.equipUID)
+        && (!hasChessUID() || chessUID == other.chessUID)
+        && (!hasSlot() || slot == other.slot)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(chessUID);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 24);
+        output.writeUInt32NoTag(slot);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(chessUID);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(slot);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public MoveEquipAction mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // equipUID
+            equipUID = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // chessUID
+            chessUID = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 24) {
+              break;
+            }
+          }
+          case 24: {
+            // slot
+            slot = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.equipUID, equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.chessUID, chessUID);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.slot, slot);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public MoveEquipAction mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 653530656: {
+            if (input.isAtField(FieldNames.equipUID)) {
+              if (!input.trySkipNullValue()) {
+                equipUID = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1616536912: {
+            if (input.isAtField(FieldNames.chessUID)) {
+              if (!input.trySkipNullValue()) {
+                chessUID = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2579998: {
+            if (input.isAtField(FieldNames.slot)) {
+              if (!input.trySkipNullValue()) {
+                slot = input.readUInt32();
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public MoveEquipAction clone() {
+      return new MoveEquipAction().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static MoveEquipAction parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new MoveEquipAction(), data).checkInitialized();
+    }
+
+    public static MoveEquipAction parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new MoveEquipAction(), input).checkInitialized();
+    }
+
+    public static MoveEquipAction parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new MoveEquipAction(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating MoveEquipAction messages
+     */
+    public static MessageFactory<MoveEquipAction> getFactory() {
+      return MoveEquipActionFactory.INSTANCE;
+    }
+
+    private enum MoveEquipActionFactory implements MessageFactory<MoveEquipAction> {
+      INSTANCE;
+
+      @Override
+      public MoveEquipAction create() {
+        return MoveEquipAction.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName equipUID = FieldName.forField("EquipUID");
+
+      static final FieldName chessUID = FieldName.forField("ChessUID");
+
+      static final FieldName slot = FieldName.forField("Slot");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code ForgeEquipAction}
+   */
+  public static final class ForgeEquipAction extends ProtoMessage<ForgeEquipAction> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     */
+    private int equipUID;
+
+    /**
+     * <code>optional uint32 TargetTid = 2;</code>
+     */
+    private int targetTid;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private ForgeEquipAction() {
+    }
+
+    /**
+     * @return a new empty instance of {@code ForgeEquipAction}
+     */
+    public static ForgeEquipAction newInstance() {
+      return new ForgeEquipAction();
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return whether the equipUID field is set
+     */
+    public boolean hasEquipUID() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return this
+     */
+    public ForgeEquipAction clearEquipUID() {
+      bitField0_ &= ~0x00000001;
+      equipUID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @return the equipUID
+     */
+    public int getEquipUID() {
+      return equipUID;
+    }
+
+    /**
+     * <code>optional uint32 EquipUID = 1;</code>
+     * @param value the equipUID to set
+     * @return this
+     */
+    public ForgeEquipAction setEquipUID(final int value) {
+      bitField0_ |= 0x00000001;
+      equipUID = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 TargetTid = 2;</code>
+     * @return whether the targetTid field is set
+     */
+    public boolean hasTargetTid() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 TargetTid = 2;</code>
+     * @return this
+     */
+    public ForgeEquipAction clearTargetTid() {
+      bitField0_ &= ~0x00000002;
+      targetTid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 TargetTid = 2;</code>
+     * @return the targetTid
+     */
+    public int getTargetTid() {
+      return targetTid;
+    }
+
+    /**
+     * <code>optional uint32 TargetTid = 2;</code>
+     * @param value the targetTid to set
+     * @return this
+     */
+    public ForgeEquipAction setTargetTid(final int value) {
+      bitField0_ |= 0x00000002;
+      targetTid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public ForgeEquipAction clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public ForgeEquipAction addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public ForgeEquipAction addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public ForgeEquipAction setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public ForgeEquipAction copyFrom(final ForgeEquipAction other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        equipUID = other.equipUID;
+        targetTid = other.targetTid;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public ForgeEquipAction mergeFrom(final ForgeEquipAction other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasEquipUID()) {
+        setEquipUID(other.equipUID);
+      }
+      if (other.hasTargetTid()) {
+        setTargetTid(other.targetTid);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public ForgeEquipAction clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      equipUID = 0;
+      targetTid = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public ForgeEquipAction clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof ForgeEquipAction)) {
+        return false;
+      }
+      ForgeEquipAction other = (ForgeEquipAction) o;
+      return bitField0_ == other.bitField0_
+        && (!hasEquipUID() || equipUID == other.equipUID)
+        && (!hasTargetTid() || targetTid == other.targetTid)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(targetTid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(targetTid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public ForgeEquipAction mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // equipUID
+            equipUID = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // targetTid
+            targetTid = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.equipUID, equipUID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.targetTid, targetTid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public ForgeEquipAction mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 653530656: {
+            if (input.isAtField(FieldNames.equipUID)) {
+              if (!input.trySkipNullValue()) {
+                equipUID = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1188380958: {
+            if (input.isAtField(FieldNames.targetTid)) {
+              if (!input.trySkipNullValue()) {
+                targetTid = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public ForgeEquipAction clone() {
+      return new ForgeEquipAction().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static ForgeEquipAction parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new ForgeEquipAction(), data).checkInitialized();
+    }
+
+    public static ForgeEquipAction parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new ForgeEquipAction(), input).checkInitialized();
+    }
+
+    public static ForgeEquipAction parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new ForgeEquipAction(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating ForgeEquipAction messages
+     */
+    public static MessageFactory<ForgeEquipAction> getFactory() {
+      return ForgeEquipActionFactory.INSTANCE;
+    }
+
+    private enum ForgeEquipActionFactory implements MessageFactory<ForgeEquipAction> {
+      INSTANCE;
+
+      @Override
+      public ForgeEquipAction create() {
+        return ForgeEquipAction.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName equipUID = FieldName.forField("EquipUID");
+
+      static final FieldName targetTid = FieldName.forField("TargetTid");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code UseItemAction}
+   */
+  public static final class UseItemAction extends ProtoMessage<UseItemAction> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     */
+    private int tid;
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     */
+    private int chessUID;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private UseItemAction() {
+    }
+
+    /**
+     * @return a new empty instance of {@code UseItemAction}
+     */
+    public static UseItemAction newInstance() {
+      return new UseItemAction();
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return whether the tid field is set
+     */
+    public boolean hasTid() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return this
+     */
+    public UseItemAction clearTid() {
+      bitField0_ &= ~0x00000001;
+      tid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return the tid
+     */
+    public int getTid() {
+      return tid;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @param value the tid to set
+     * @return this
+     */
+    public UseItemAction setTid(final int value) {
+      bitField0_ |= 0x00000001;
+      tid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @return whether the chessUID field is set
+     */
+    public boolean hasChessUID() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @return this
+     */
+    public UseItemAction clearChessUID() {
+      bitField0_ &= ~0x00000002;
+      chessUID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @return the chessUID
+     */
+    public int getChessUID() {
+      return chessUID;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @param value the chessUID to set
+     * @return this
+     */
+    public UseItemAction setChessUID(final int value) {
+      bitField0_ |= 0x00000002;
+      chessUID = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public UseItemAction clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public UseItemAction addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public UseItemAction addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public UseItemAction setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public UseItemAction copyFrom(final UseItemAction other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        tid = other.tid;
+        chessUID = other.chessUID;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public UseItemAction mergeFrom(final UseItemAction other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasTid()) {
+        setTid(other.tid);
+      }
+      if (other.hasChessUID()) {
+        setChessUID(other.chessUID);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public UseItemAction clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      tid = 0;
+      chessUID = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public UseItemAction clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof UseItemAction)) {
+        return false;
+      }
+      UseItemAction other = (UseItemAction) o;
+      return bitField0_ == other.bitField0_
+        && (!hasTid() || tid == other.tid)
+        && (!hasChessUID() || chessUID == other.chessUID)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(tid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(chessUID);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(chessUID);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public UseItemAction mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // tid
+            tid = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // chessUID
+            chessUID = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.tid, tid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.chessUID, chessUID);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public UseItemAction mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 84079: {
+            if (input.isAtField(FieldNames.tid)) {
+              if (!input.trySkipNullValue()) {
+                tid = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1616536912: {
+            if (input.isAtField(FieldNames.chessUID)) {
+              if (!input.trySkipNullValue()) {
+                chessUID = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public UseItemAction clone() {
+      return new UseItemAction().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static UseItemAction parseFrom(final byte[] data) throws InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new UseItemAction(), data).checkInitialized();
+    }
+
+    public static UseItemAction parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new UseItemAction(), input).checkInitialized();
+    }
+
+    public static UseItemAction parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new UseItemAction(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating UseItemAction messages
+     */
+    public static MessageFactory<UseItemAction> getFactory() {
+      return UseItemActionFactory.INSTANCE;
+    }
+
+    private enum UseItemActionFactory implements MessageFactory<UseItemAction> {
+      INSTANCE;
+
+      @Override
+      public UseItemAction create() {
+        return UseItemAction.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName tid = FieldName.forField("Tid");
+
+      static final FieldName chessUID = FieldName.forField("ChessUID");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SelectItemAction}
+   */
+  public static final class SelectItemAction extends ProtoMessage<SelectItemAction> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     */
+    private int tid;
+
+    /**
+     * <code>optional uint32 SelectTid = 2;</code>
+     */
+    private int selectTid;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SelectItemAction() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SelectItemAction}
+     */
+    public static SelectItemAction newInstance() {
+      return new SelectItemAction();
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return whether the tid field is set
+     */
+    public boolean hasTid() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return this
+     */
+    public SelectItemAction clearTid() {
+      bitField0_ &= ~0x00000001;
+      tid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return the tid
+     */
+    public int getTid() {
+      return tid;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @param value the tid to set
+     * @return this
+     */
+    public SelectItemAction setTid(final int value) {
+      bitField0_ |= 0x00000001;
+      tid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 SelectTid = 2;</code>
+     * @return whether the selectTid field is set
+     */
+    public boolean hasSelectTid() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 SelectTid = 2;</code>
+     * @return this
+     */
+    public SelectItemAction clearSelectTid() {
+      bitField0_ &= ~0x00000002;
+      selectTid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 SelectTid = 2;</code>
+     * @return the selectTid
+     */
+    public int getSelectTid() {
+      return selectTid;
+    }
+
+    /**
+     * <code>optional uint32 SelectTid = 2;</code>
+     * @param value the selectTid to set
+     * @return this
+     */
+    public SelectItemAction setSelectTid(final int value) {
+      bitField0_ |= 0x00000002;
+      selectTid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SelectItemAction clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SelectItemAction addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SelectItemAction addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SelectItemAction setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SelectItemAction copyFrom(final SelectItemAction other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        tid = other.tid;
+        selectTid = other.selectTid;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SelectItemAction mergeFrom(final SelectItemAction other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasTid()) {
+        setTid(other.tid);
+      }
+      if (other.hasSelectTid()) {
+        setSelectTid(other.selectTid);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SelectItemAction clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      tid = 0;
+      selectTid = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SelectItemAction clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SelectItemAction)) {
+        return false;
+      }
+      SelectItemAction other = (SelectItemAction) o;
+      return bitField0_ == other.bitField0_
+        && (!hasTid() || tid == other.tid)
+        && (!hasSelectTid() || selectTid == other.selectTid)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(tid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(selectTid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(selectTid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SelectItemAction mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // tid
+            tid = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // selectTid
+            selectTid = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.tid, tid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.selectTid, selectTid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SelectItemAction mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 84079: {
+            if (input.isAtField(FieldNames.tid)) {
+              if (!input.trySkipNullValue()) {
+                tid = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 287982035: {
+            if (input.isAtField(FieldNames.selectTid)) {
+              if (!input.trySkipNullValue()) {
+                selectTid = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SelectItemAction clone() {
+      return new SelectItemAction().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SelectItemAction parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SelectItemAction(), data).checkInitialized();
+    }
+
+    public static SelectItemAction parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SelectItemAction(), input).checkInitialized();
+    }
+
+    public static SelectItemAction parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SelectItemAction(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SelectItemAction messages
+     */
+    public static MessageFactory<SelectItemAction> getFactory() {
+      return SelectItemActionFactory.INSTANCE;
+    }
+
+    private enum SelectItemActionFactory implements MessageFactory<SelectItemAction> {
+      INSTANCE;
+
+      @Override
+      public SelectItemAction create() {
+        return SelectItemAction.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName tid = FieldName.forField("Tid");
+
+      static final FieldName selectTid = FieldName.forField("SelectTid");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierShowItem}
+   */
+  public static final class SoldierShowItem extends ProtoMessage<SoldierShowItem> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 UID = 1;</code>
+     */
+    private int uID;
+
+    /**
+     * <code>optional uint32 Tid = 2;</code>
+     */
+    private int tid;
+
+    /**
+     * <code>optional uint32 Qty = 3;</code>
+     */
+    private int qty;
+
+    /**
+     * <code>optional uint32 Type = 4;</code>
+     */
+    private int type;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierShowItem() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierShowItem}
+     */
+    public static SoldierShowItem newInstance() {
+      return new SoldierShowItem();
+    }
+
+    /**
+     * <code>optional uint32 UID = 1;</code>
+     * @return whether the uID field is set
+     */
+    public boolean hasUID() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 UID = 1;</code>
+     * @return this
+     */
+    public SoldierShowItem clearUID() {
+      bitField0_ &= ~0x00000001;
+      uID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 UID = 1;</code>
+     * @return the uID
+     */
+    public int getUID() {
+      return uID;
+    }
+
+    /**
+     * <code>optional uint32 UID = 1;</code>
+     * @param value the uID to set
+     * @return this
+     */
+    public SoldierShowItem setUID(final int value) {
+      bitField0_ |= 0x00000001;
+      uID = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 2;</code>
+     * @return whether the tid field is set
+     */
+    public boolean hasTid() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 2;</code>
+     * @return this
+     */
+    public SoldierShowItem clearTid() {
+      bitField0_ &= ~0x00000002;
+      tid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 2;</code>
+     * @return the tid
+     */
+    public int getTid() {
+      return tid;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 2;</code>
+     * @param value the tid to set
+     * @return this
+     */
+    public SoldierShowItem setTid(final int value) {
+      bitField0_ |= 0x00000002;
+      tid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Qty = 3;</code>
+     * @return whether the qty field is set
+     */
+    public boolean hasQty() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Qty = 3;</code>
+     * @return this
+     */
+    public SoldierShowItem clearQty() {
+      bitField0_ &= ~0x00000004;
+      qty = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Qty = 3;</code>
+     * @return the qty
+     */
+    public int getQty() {
+      return qty;
+    }
+
+    /**
+     * <code>optional uint32 Qty = 3;</code>
+     * @param value the qty to set
+     * @return this
+     */
+    public SoldierShowItem setQty(final int value) {
+      bitField0_ |= 0x00000004;
+      qty = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Type = 4;</code>
+     * @return whether the type field is set
+     */
+    public boolean hasType() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Type = 4;</code>
+     * @return this
+     */
+    public SoldierShowItem clearType() {
+      bitField0_ &= ~0x00000008;
+      type = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Type = 4;</code>
+     * @return the type
+     */
+    public int getType() {
+      return type;
+    }
+
+    /**
+     * <code>optional uint32 Type = 4;</code>
+     * @param value the type to set
+     * @return this
+     */
+    public SoldierShowItem setType(final int value) {
+      bitField0_ |= 0x00000008;
+      type = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierShowItem clearNextPackage() {
+      bitField0_ &= ~0x00000010;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000010;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierShowItem addNextPackage(final byte value) {
+      bitField0_ |= 0x00000010;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierShowItem addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000010;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierShowItem setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000010;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierShowItem copyFrom(final SoldierShowItem other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        uID = other.uID;
+        tid = other.tid;
+        qty = other.qty;
+        type = other.type;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierShowItem mergeFrom(final SoldierShowItem other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasUID()) {
+        setUID(other.uID);
+      }
+      if (other.hasTid()) {
+        setTid(other.tid);
+      }
+      if (other.hasQty()) {
+        setQty(other.qty);
+      }
+      if (other.hasType()) {
+        setType(other.type);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierShowItem clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      uID = 0;
+      tid = 0;
+      qty = 0;
+      type = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierShowItem clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierShowItem)) {
+        return false;
+      }
+      SoldierShowItem other = (SoldierShowItem) o;
+      return bitField0_ == other.bitField0_
+        && (!hasUID() || uID == other.uID)
+        && (!hasTid() || tid == other.tid)
+        && (!hasQty() || qty == other.qty)
+        && (!hasType() || type == other.type)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(uID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 24);
+        output.writeUInt32NoTag(qty);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawByte((byte) 32);
+        output.writeUInt32NoTag(type);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(uID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(qty);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(type);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierShowItem mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // uID
+            uID = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // tid
+            tid = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 24) {
+              break;
+            }
+          }
+          case 24: {
+            // qty
+            qty = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 32) {
+              break;
+            }
+          }
+          case 32: {
+            // type
+            type = input.readUInt32();
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000010;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.uID, uID);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.tid, tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.qty, qty);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeUInt32(FieldNames.type, type);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierShowItem mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 84016: {
+            if (input.isAtField(FieldNames.uID)) {
+              if (!input.trySkipNullValue()) {
+                uID = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 84079: {
+            if (input.isAtField(FieldNames.tid)) {
+              if (!input.trySkipNullValue()) {
+                tid = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 81558: {
+            if (input.isAtField(FieldNames.qty)) {
+              if (!input.trySkipNullValue()) {
+                qty = input.readUInt32();
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2622298: {
+            if (input.isAtField(FieldNames.type)) {
+              if (!input.trySkipNullValue()) {
+                type = input.readUInt32();
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000010;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierShowItem clone() {
+      return new SoldierShowItem().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierShowItem parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierShowItem(), data).checkInitialized();
+    }
+
+    public static SoldierShowItem parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierShowItem(), input).checkInitialized();
+    }
+
+    public static SoldierShowItem parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierShowItem(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierShowItem messages
+     */
+    public static MessageFactory<SoldierShowItem> getFactory() {
+      return SoldierShowItemFactory.INSTANCE;
+    }
+
+    private enum SoldierShowItemFactory implements MessageFactory<SoldierShowItem> {
+      INSTANCE;
+
+      @Override
+      public SoldierShowItem create() {
+        return SoldierShowItem.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName uID = FieldName.forField("UID");
+
+      static final FieldName tid = FieldName.forField("Tid");
+
+      static final FieldName qty = FieldName.forField("Qty");
+
+      static final FieldName type = FieldName.forField("Type");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierShowItems}
+   */
+  public static final class SoldierShowItems extends ProtoMessage<SoldierShowItems> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .SoldierShowItem Items = 1;</code>
+     */
+    private final RepeatedMessage<SoldierShowItem> items = RepeatedMessage.newEmptyInstance(SoldierShowItem.getFactory());
+
+    private SoldierShowItems() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierShowItems}
+     */
+    public static SoldierShowItems newInstance() {
+      return new SoldierShowItems();
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierShowItems clearNextPackage() {
+      bitField0_ &= ~0x00000001;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000001;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierShowItems addNextPackage(final byte value) {
+      bitField0_ |= 0x00000001;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierShowItems addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierShowItems setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierShowItem Items = 1;</code>
+     * @return whether the items field is set
+     */
+    public boolean hasItems() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierShowItem Items = 1;</code>
+     * @return this
+     */
+    public SoldierShowItems clearItems() {
+      bitField0_ &= ~0x00000002;
+      items.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierShowItem Items = 1;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableItems()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierShowItem> getItems() {
+      return items;
+    }
+
+    /**
+     * <code>repeated .SoldierShowItem Items = 1;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierShowItem> getMutableItems() {
+      bitField0_ |= 0x00000002;
+      return items;
+    }
+
+    /**
+     * <code>repeated .SoldierShowItem Items = 1;</code>
+     * @param value the items to add
+     * @return this
+     */
+    public SoldierShowItems addItems(final SoldierShowItem value) {
+      bitField0_ |= 0x00000002;
+      items.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierShowItem Items = 1;</code>
+     * @param values the items to add
+     * @return this
+     */
+    public SoldierShowItems addAllItems(final SoldierShowItem... values) {
+      bitField0_ |= 0x00000002;
+      items.addAll(values);
+      return this;
+    }
+
+    @Override
+    public SoldierShowItems copyFrom(final SoldierShowItems other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        nextPackage.copyFrom(other.nextPackage);
+        items.copyFrom(other.items);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierShowItems mergeFrom(final SoldierShowItems other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasItems()) {
+        getMutableItems().addAll(other.items);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierShowItems clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      items.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierShowItems clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      items.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierShowItems)) {
+        return false;
+      }
+      SoldierShowItems other = (SoldierShowItems) o;
+      return bitField0_ == other.bitField0_
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasItems() || items.equals(other.items));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        for (int i = 0; i < items.length(); i++) {
+          output.writeRawByte((byte) 10);
+          output.writeMessageNoTag(items.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += (1 * items.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(items);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierShowItems mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 10) {
+              break;
+            }
+          }
+          case 10: {
+            // items
+            tag = input.readRepeatedMessage(items, tag);
+            bitField0_ |= 0x00000002;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRepeatedMessage(FieldNames.items, items);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierShowItems mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 70973344: {
+            if (input.isAtField(FieldNames.items)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(items);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierShowItems clone() {
+      return new SoldierShowItems().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierShowItems parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierShowItems(), data).checkInitialized();
+    }
+
+    public static SoldierShowItems parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierShowItems(), input).checkInitialized();
+    }
+
+    public static SoldierShowItems parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierShowItems(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierShowItems messages
+     */
+    public static MessageFactory<SoldierShowItems> getFactory() {
+      return SoldierShowItemsFactory.INSTANCE;
+    }
+
+    private enum SoldierShowItemsFactory implements MessageFactory<SoldierShowItems> {
+      INSTANCE;
+
+      @Override
+      public SoldierShowItems create() {
+        return SoldierShowItems.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName items = FieldName.forField("Items");
+    }
+  }
+
+  /**
+   * Protobuf type {@code InteractEquipSyncResp}
+   */
+  public static final class InteractEquipSyncResp extends ProtoMessage<InteractEquipSyncResp> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional .Nil Succeed = 1;</code>
+     */
+    private final Public.Nil succeed = Public.Nil.newInstance();
+
+    /**
+     * <code>optional .SoldierDeploy Deploy = 2;</code>
+     */
+    private final SoldierDeploy deploy = SoldierDeploy.newInstance();
+
+    /**
+     * <code>optional .SoldierItemSelect ItemSelect = 3;</code>
+     */
+    private final SoldierItemSelect itemSelect = SoldierItemSelect.newInstance();
+
+    /**
+     * <code>optional .SoldierShowItems ShowItems = 4;</code>
+     */
+    private final SoldierShowItems showItems = SoldierShowItems.newInstance();
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private InteractEquipSyncResp() {
+    }
+
+    /**
+     * @return a new empty instance of {@code InteractEquipSyncResp}
+     */
+    public static InteractEquipSyncResp newInstance() {
+      return new InteractEquipSyncResp();
+    }
+
+    /**
+     * <code>optional .Nil Succeed = 1;</code>
+     * @return whether the succeed field is set
+     */
+    public boolean hasSucceed() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional .Nil Succeed = 1;</code>
+     * @return this
+     */
+    public InteractEquipSyncResp clearSucceed() {
+      bitField0_ &= ~0x00000001;
+      succeed.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .Nil Succeed = 1;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableSucceed()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public Public.Nil getSucceed() {
+      return succeed;
+    }
+
+    /**
+     * <code>optional .Nil Succeed = 1;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public Public.Nil getMutableSucceed() {
+      bitField0_ |= 0x00000001;
+      return succeed;
+    }
+
+    /**
+     * <code>optional .Nil Succeed = 1;</code>
+     * @param value the succeed to set
+     * @return this
+     */
+    public InteractEquipSyncResp setSucceed(final Public.Nil value) {
+      bitField0_ |= 0x00000001;
+      succeed.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierDeploy Deploy = 2;</code>
+     * @return whether the deploy field is set
+     */
+    public boolean hasDeploy() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierDeploy Deploy = 2;</code>
+     * @return this
+     */
+    public InteractEquipSyncResp clearDeploy() {
+      bitField0_ &= ~0x00000002;
+      deploy.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierDeploy Deploy = 2;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDeploy()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierDeploy getDeploy() {
+      return deploy;
+    }
+
+    /**
+     * <code>optional .SoldierDeploy Deploy = 2;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierDeploy getMutableDeploy() {
+      bitField0_ |= 0x00000002;
+      return deploy;
+    }
+
+    /**
+     * <code>optional .SoldierDeploy Deploy = 2;</code>
+     * @param value the deploy to set
+     * @return this
+     */
+    public InteractEquipSyncResp setDeploy(final SoldierDeploy value) {
+      bitField0_ |= 0x00000002;
+      deploy.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierItemSelect ItemSelect = 3;</code>
+     * @return whether the itemSelect field is set
+     */
+    public boolean hasItemSelect() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierItemSelect ItemSelect = 3;</code>
+     * @return this
+     */
+    public InteractEquipSyncResp clearItemSelect() {
+      bitField0_ &= ~0x00000004;
+      itemSelect.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierItemSelect ItemSelect = 3;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableItemSelect()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierItemSelect getItemSelect() {
+      return itemSelect;
+    }
+
+    /**
+     * <code>optional .SoldierItemSelect ItemSelect = 3;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierItemSelect getMutableItemSelect() {
+      bitField0_ |= 0x00000004;
+      return itemSelect;
+    }
+
+    /**
+     * <code>optional .SoldierItemSelect ItemSelect = 3;</code>
+     * @param value the itemSelect to set
+     * @return this
+     */
+    public InteractEquipSyncResp setItemSelect(final SoldierItemSelect value) {
+      bitField0_ |= 0x00000004;
+      itemSelect.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierShowItems ShowItems = 4;</code>
+     * @return whether the showItems field is set
+     */
+    public boolean hasShowItems() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierShowItems ShowItems = 4;</code>
+     * @return this
+     */
+    public InteractEquipSyncResp clearShowItems() {
+      bitField0_ &= ~0x00000008;
+      showItems.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierShowItems ShowItems = 4;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableShowItems()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierShowItems getShowItems() {
+      return showItems;
+    }
+
+    /**
+     * <code>optional .SoldierShowItems ShowItems = 4;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierShowItems getMutableShowItems() {
+      bitField0_ |= 0x00000008;
+      return showItems;
+    }
+
+    /**
+     * <code>optional .SoldierShowItems ShowItems = 4;</code>
+     * @param value the showItems to set
+     * @return this
+     */
+    public InteractEquipSyncResp setShowItems(final SoldierShowItems value) {
+      bitField0_ |= 0x00000008;
+      showItems.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public InteractEquipSyncResp clearNextPackage() {
+      bitField0_ &= ~0x00000010;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000010;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public InteractEquipSyncResp addNextPackage(final byte value) {
+      bitField0_ |= 0x00000010;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public InteractEquipSyncResp addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000010;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public InteractEquipSyncResp setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000010;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public InteractEquipSyncResp copyFrom(final InteractEquipSyncResp other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        succeed.copyFrom(other.succeed);
+        deploy.copyFrom(other.deploy);
+        itemSelect.copyFrom(other.itemSelect);
+        showItems.copyFrom(other.showItems);
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public InteractEquipSyncResp mergeFrom(final InteractEquipSyncResp other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasSucceed()) {
+        getMutableSucceed().mergeFrom(other.succeed);
+      }
+      if (other.hasDeploy()) {
+        getMutableDeploy().mergeFrom(other.deploy);
+      }
+      if (other.hasItemSelect()) {
+        getMutableItemSelect().mergeFrom(other.itemSelect);
+      }
+      if (other.hasShowItems()) {
+        getMutableShowItems().mergeFrom(other.showItems);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public InteractEquipSyncResp clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      succeed.clear();
+      deploy.clear();
+      itemSelect.clear();
+      showItems.clear();
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public InteractEquipSyncResp clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      succeed.clearQuick();
+      deploy.clearQuick();
+      itemSelect.clearQuick();
+      showItems.clearQuick();
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof InteractEquipSyncResp)) {
+        return false;
+      }
+      InteractEquipSyncResp other = (InteractEquipSyncResp) o;
+      return bitField0_ == other.bitField0_
+        && (!hasSucceed() || succeed.equals(other.succeed))
+        && (!hasDeploy() || deploy.equals(other.deploy))
+        && (!hasItemSelect() || itemSelect.equals(other.itemSelect))
+        && (!hasShowItems() || showItems.equals(other.showItems))
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 10);
+        output.writeMessageNoTag(succeed);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 18);
+        output.writeMessageNoTag(deploy);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 26);
+        output.writeMessageNoTag(itemSelect);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawByte((byte) 34);
+        output.writeMessageNoTag(showItems);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(succeed);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(deploy);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(itemSelect);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(showItems);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public InteractEquipSyncResp mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 10: {
+            // succeed
+            input.readMessage(succeed);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // deploy
+            input.readMessage(deploy);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 26) {
+              break;
+            }
+          }
+          case 26: {
+            // itemSelect
+            input.readMessage(itemSelect);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 34) {
+              break;
+            }
+          }
+          case 34: {
+            // showItems
+            input.readMessage(showItems);
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000010;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeMessage(FieldNames.succeed, succeed);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeMessage(FieldNames.deploy, deploy);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeMessage(FieldNames.itemSelect, itemSelect);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeMessage(FieldNames.showItems, showItems);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public InteractEquipSyncResp mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -202516958: {
+            if (input.isAtField(FieldNames.succeed)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(succeed);
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2043501831: {
+            if (input.isAtField(FieldNames.deploy)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(deploy);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -315253233: {
+            if (input.isAtField(FieldNames.itemSelect)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(itemSelect);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 80319139: {
+            if (input.isAtField(FieldNames.showItems)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(showItems);
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000010;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public InteractEquipSyncResp clone() {
+      return new InteractEquipSyncResp().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static InteractEquipSyncResp parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new InteractEquipSyncResp(), data).checkInitialized();
+    }
+
+    public static InteractEquipSyncResp parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InteractEquipSyncResp(), input).checkInitialized();
+    }
+
+    public static InteractEquipSyncResp parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new InteractEquipSyncResp(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating InteractEquipSyncResp messages
+     */
+    public static MessageFactory<InteractEquipSyncResp> getFactory() {
+      return InteractEquipSyncRespFactory.INSTANCE;
+    }
+
+    private enum InteractEquipSyncRespFactory implements MessageFactory<InteractEquipSyncResp> {
+      INSTANCE;
+
+      @Override
+      public InteractEquipSyncResp create() {
+        return InteractEquipSyncResp.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName succeed = FieldName.forField("Succeed");
+
+      static final FieldName deploy = FieldName.forField("Deploy");
+
+      static final FieldName itemSelect = FieldName.forField("ItemSelect");
+
+      static final FieldName showItems = FieldName.forField("ShowItems");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
    * Protobuf type {@code SoldierEffect}
    */
   public static final class SoldierEffect extends ProtoMessage<SoldierEffect> implements Cloneable {
     private static final long serialVersionUID = 0L;
+
+    private int bitField1_;
 
     /**
      * <code>optional uint32 Id = 1;</code>
@@ -28781,6 +38769,81 @@ public final class PublicSoldier {
      * <code>optional .SoldierShopTempFreeState TempFree = 22;</code>
      */
     private final SoldierShopTempFreeState tempFree = SoldierShopTempFreeState.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectUnlockEquipmentSystem UnlockEquipmentSystem = 23;</code>
+     */
+    private final SoldierEffectUnlockEquipmentSystem unlockEquipmentSystem = SoldierEffectUnlockEquipmentSystem.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseCoinGain DisableBaseCoinGain = 24;</code>
+     */
+    private final SoldierEffectDisableBaseCoinGain disableBaseCoinGain = SoldierEffectDisableBaseCoinGain.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseExpGain DisableBaseExpGain = 25;</code>
+     */
+    private final SoldierEffectDisableBaseExpGain disableBaseExpGain = SoldierEffectDisableBaseExpGain.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectDisableInterestGain DisableInterestGain = 26;</code>
+     */
+    private final SoldierEffectDisableInterestGain disableInterestGain = SoldierEffectDisableInterestGain.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectDisableWinningStreakGain DisableWinningStreakGain = 27;</code>
+     */
+    private final SoldierEffectDisableWinningStreakGain disableWinningStreakGain = SoldierEffectDisableWinningStreakGain.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectDisableLosingStreakGain DisableLosingStreakGain = 28;</code>
+     */
+    private final SoldierEffectDisableLosingStreakGain disableLosingStreakGain = SoldierEffectDisableLosingStreakGain.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectDuplicateFirstPurchaseChessAtNode DuplicateFirstPurchaseChessAtNode = 29;</code>
+     */
+    private final SoldierEffectDuplicateFirstPurchaseChessAtNode duplicateFirstPurchaseChessAtNode = SoldierEffectDuplicateFirstPurchaseChessAtNode.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectGainInterestDouble GainInterestDouble = 30;</code>
+     */
+    private final SoldierEffectGainInterestDouble gainInterestDouble = SoldierEffectGainInterestDouble.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectGainRandomChessByCostAndOnShopUpgrade GainRandomChessByCostAndOnShopUpgrade = 31;</code>
+     */
+    private final SoldierEffectGainRandomChessByCostAndOnShopUpgrade gainRandomChessByCostAndOnShopUpgrade = SoldierEffectGainRandomChessByCostAndOnShopUpgrade.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectRandomlySwapSpecificTypeEquipment RandomlySwapSpecificTypeEquipment = 32;</code>
+     */
+    private final SoldierEffectRandomlySwapSpecificTypeEquipment randomlySwapSpecificTypeEquipment = SoldierEffectRandomlySwapSpecificTypeEquipment.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectShopRandomRarityPropDouble ShopRandomRarityPropDouble = 33;</code>
+     */
+    private final SoldierEffectShopRandomRarityPropDouble shopRandomRarityPropDouble = SoldierEffectShopRandomRarityPropDouble.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectWinningStreakSet WinningStreakSet = 34;</code>
+     */
+    private final SoldierEffectWinningStreakSet winningStreakSet = SoldierEffectWinningStreakSet.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectLosingStreakSet LosingStreakSet = 35;</code>
+     */
+    private final SoldierEffectLosingStreakSet losingStreakSet = SoldierEffectLosingStreakSet.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectRollDiceGreatSuccessExtraReward RollDiceGreatSuccessExtraReward = 36;</code>
+     */
+    private final SoldierEffectRollDiceGreatSuccessExtraReward rollDiceGreatSuccessExtraReward = SoldierEffectRollDiceGreatSuccessExtraReward.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectNodesPassedAtLevelGainCoin NodesPassedAtLevelGainCoin = 37;</code>
+     */
+    private final SoldierEffectNodesPassedAtLevelGainCoin nodesPassedAtLevelGainCoin = SoldierEffectNodesPassedAtLevelGainCoin.newInstance();
 
     /**
      * <code>optional bytes NextPackage = 2047;</code>
@@ -29880,11 +39943,879 @@ public final class PublicSoldier {
     }
 
     /**
+     * <code>optional .SoldierEffectUnlockEquipmentSystem UnlockEquipmentSystem = 23;</code>
+     * @return whether the unlockEquipmentSystem field is set
+     */
+    public boolean hasUnlockEquipmentSystem() {
+      return (bitField0_ & 0x00100000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectUnlockEquipmentSystem UnlockEquipmentSystem = 23;</code>
+     * @return this
+     */
+    public SoldierEffect clearUnlockEquipmentSystem() {
+      bitField0_ &= ~0x00100000;
+      unlockEquipmentSystem.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectUnlockEquipmentSystem UnlockEquipmentSystem = 23;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableUnlockEquipmentSystem()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectUnlockEquipmentSystem getUnlockEquipmentSystem() {
+      return unlockEquipmentSystem;
+    }
+
+    /**
+     * <code>optional .SoldierEffectUnlockEquipmentSystem UnlockEquipmentSystem = 23;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectUnlockEquipmentSystem getMutableUnlockEquipmentSystem() {
+      bitField0_ |= 0x00100000;
+      return unlockEquipmentSystem;
+    }
+
+    /**
+     * <code>optional .SoldierEffectUnlockEquipmentSystem UnlockEquipmentSystem = 23;</code>
+     * @param value the unlockEquipmentSystem to set
+     * @return this
+     */
+    public SoldierEffect setUnlockEquipmentSystem(final SoldierEffectUnlockEquipmentSystem value) {
+      bitField0_ |= 0x00100000;
+      unlockEquipmentSystem.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseCoinGain DisableBaseCoinGain = 24;</code>
+     * @return whether the disableBaseCoinGain field is set
+     */
+    public boolean hasDisableBaseCoinGain() {
+      return (bitField0_ & 0x00200000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseCoinGain DisableBaseCoinGain = 24;</code>
+     * @return this
+     */
+    public SoldierEffect clearDisableBaseCoinGain() {
+      bitField0_ &= ~0x00200000;
+      disableBaseCoinGain.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseCoinGain DisableBaseCoinGain = 24;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDisableBaseCoinGain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectDisableBaseCoinGain getDisableBaseCoinGain() {
+      return disableBaseCoinGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseCoinGain DisableBaseCoinGain = 24;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectDisableBaseCoinGain getMutableDisableBaseCoinGain() {
+      bitField0_ |= 0x00200000;
+      return disableBaseCoinGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseCoinGain DisableBaseCoinGain = 24;</code>
+     * @param value the disableBaseCoinGain to set
+     * @return this
+     */
+    public SoldierEffect setDisableBaseCoinGain(final SoldierEffectDisableBaseCoinGain value) {
+      bitField0_ |= 0x00200000;
+      disableBaseCoinGain.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseExpGain DisableBaseExpGain = 25;</code>
+     * @return whether the disableBaseExpGain field is set
+     */
+    public boolean hasDisableBaseExpGain() {
+      return (bitField0_ & 0x00400000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseExpGain DisableBaseExpGain = 25;</code>
+     * @return this
+     */
+    public SoldierEffect clearDisableBaseExpGain() {
+      bitField0_ &= ~0x00400000;
+      disableBaseExpGain.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseExpGain DisableBaseExpGain = 25;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDisableBaseExpGain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectDisableBaseExpGain getDisableBaseExpGain() {
+      return disableBaseExpGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseExpGain DisableBaseExpGain = 25;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectDisableBaseExpGain getMutableDisableBaseExpGain() {
+      bitField0_ |= 0x00400000;
+      return disableBaseExpGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseExpGain DisableBaseExpGain = 25;</code>
+     * @param value the disableBaseExpGain to set
+     * @return this
+     */
+    public SoldierEffect setDisableBaseExpGain(final SoldierEffectDisableBaseExpGain value) {
+      bitField0_ |= 0x00400000;
+      disableBaseExpGain.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableInterestGain DisableInterestGain = 26;</code>
+     * @return whether the disableInterestGain field is set
+     */
+    public boolean hasDisableInterestGain() {
+      return (bitField0_ & 0x00800000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableInterestGain DisableInterestGain = 26;</code>
+     * @return this
+     */
+    public SoldierEffect clearDisableInterestGain() {
+      bitField0_ &= ~0x00800000;
+      disableInterestGain.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableInterestGain DisableInterestGain = 26;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDisableInterestGain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectDisableInterestGain getDisableInterestGain() {
+      return disableInterestGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableInterestGain DisableInterestGain = 26;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectDisableInterestGain getMutableDisableInterestGain() {
+      bitField0_ |= 0x00800000;
+      return disableInterestGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableInterestGain DisableInterestGain = 26;</code>
+     * @param value the disableInterestGain to set
+     * @return this
+     */
+    public SoldierEffect setDisableInterestGain(final SoldierEffectDisableInterestGain value) {
+      bitField0_ |= 0x00800000;
+      disableInterestGain.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableWinningStreakGain DisableWinningStreakGain = 27;</code>
+     * @return whether the disableWinningStreakGain field is set
+     */
+    public boolean hasDisableWinningStreakGain() {
+      return (bitField0_ & 0x01000000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableWinningStreakGain DisableWinningStreakGain = 27;</code>
+     * @return this
+     */
+    public SoldierEffect clearDisableWinningStreakGain() {
+      bitField0_ &= ~0x01000000;
+      disableWinningStreakGain.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableWinningStreakGain DisableWinningStreakGain = 27;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDisableWinningStreakGain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectDisableWinningStreakGain getDisableWinningStreakGain() {
+      return disableWinningStreakGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableWinningStreakGain DisableWinningStreakGain = 27;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectDisableWinningStreakGain getMutableDisableWinningStreakGain() {
+      bitField0_ |= 0x01000000;
+      return disableWinningStreakGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableWinningStreakGain DisableWinningStreakGain = 27;</code>
+     * @param value the disableWinningStreakGain to set
+     * @return this
+     */
+    public SoldierEffect setDisableWinningStreakGain(
+        final SoldierEffectDisableWinningStreakGain value) {
+      bitField0_ |= 0x01000000;
+      disableWinningStreakGain.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableLosingStreakGain DisableLosingStreakGain = 28;</code>
+     * @return whether the disableLosingStreakGain field is set
+     */
+    public boolean hasDisableLosingStreakGain() {
+      return (bitField0_ & 0x02000000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableLosingStreakGain DisableLosingStreakGain = 28;</code>
+     * @return this
+     */
+    public SoldierEffect clearDisableLosingStreakGain() {
+      bitField0_ &= ~0x02000000;
+      disableLosingStreakGain.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableLosingStreakGain DisableLosingStreakGain = 28;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDisableLosingStreakGain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectDisableLosingStreakGain getDisableLosingStreakGain() {
+      return disableLosingStreakGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableLosingStreakGain DisableLosingStreakGain = 28;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectDisableLosingStreakGain getMutableDisableLosingStreakGain() {
+      bitField0_ |= 0x02000000;
+      return disableLosingStreakGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableLosingStreakGain DisableLosingStreakGain = 28;</code>
+     * @param value the disableLosingStreakGain to set
+     * @return this
+     */
+    public SoldierEffect setDisableLosingStreakGain(
+        final SoldierEffectDisableLosingStreakGain value) {
+      bitField0_ |= 0x02000000;
+      disableLosingStreakGain.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDuplicateFirstPurchaseChessAtNode DuplicateFirstPurchaseChessAtNode = 29;</code>
+     * @return whether the duplicateFirstPurchaseChessAtNode field is set
+     */
+    public boolean hasDuplicateFirstPurchaseChessAtNode() {
+      return (bitField0_ & 0x04000000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDuplicateFirstPurchaseChessAtNode DuplicateFirstPurchaseChessAtNode = 29;</code>
+     * @return this
+     */
+    public SoldierEffect clearDuplicateFirstPurchaseChessAtNode() {
+      bitField0_ &= ~0x04000000;
+      duplicateFirstPurchaseChessAtNode.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDuplicateFirstPurchaseChessAtNode DuplicateFirstPurchaseChessAtNode = 29;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDuplicateFirstPurchaseChessAtNode()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode getDuplicateFirstPurchaseChessAtNode() {
+      return duplicateFirstPurchaseChessAtNode;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDuplicateFirstPurchaseChessAtNode DuplicateFirstPurchaseChessAtNode = 29;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode getMutableDuplicateFirstPurchaseChessAtNode(
+        ) {
+      bitField0_ |= 0x04000000;
+      return duplicateFirstPurchaseChessAtNode;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDuplicateFirstPurchaseChessAtNode DuplicateFirstPurchaseChessAtNode = 29;</code>
+     * @param value the duplicateFirstPurchaseChessAtNode to set
+     * @return this
+     */
+    public SoldierEffect setDuplicateFirstPurchaseChessAtNode(
+        final SoldierEffectDuplicateFirstPurchaseChessAtNode value) {
+      bitField0_ |= 0x04000000;
+      duplicateFirstPurchaseChessAtNode.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainInterestDouble GainInterestDouble = 30;</code>
+     * @return whether the gainInterestDouble field is set
+     */
+    public boolean hasGainInterestDouble() {
+      return (bitField0_ & 0x08000000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainInterestDouble GainInterestDouble = 30;</code>
+     * @return this
+     */
+    public SoldierEffect clearGainInterestDouble() {
+      bitField0_ &= ~0x08000000;
+      gainInterestDouble.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainInterestDouble GainInterestDouble = 30;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableGainInterestDouble()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectGainInterestDouble getGainInterestDouble() {
+      return gainInterestDouble;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainInterestDouble GainInterestDouble = 30;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectGainInterestDouble getMutableGainInterestDouble() {
+      bitField0_ |= 0x08000000;
+      return gainInterestDouble;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainInterestDouble GainInterestDouble = 30;</code>
+     * @param value the gainInterestDouble to set
+     * @return this
+     */
+    public SoldierEffect setGainInterestDouble(final SoldierEffectGainInterestDouble value) {
+      bitField0_ |= 0x08000000;
+      gainInterestDouble.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainRandomChessByCostAndOnShopUpgrade GainRandomChessByCostAndOnShopUpgrade = 31;</code>
+     * @return whether the gainRandomChessByCostAndOnShopUpgrade field is set
+     */
+    public boolean hasGainRandomChessByCostAndOnShopUpgrade() {
+      return (bitField0_ & 0x10000000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainRandomChessByCostAndOnShopUpgrade GainRandomChessByCostAndOnShopUpgrade = 31;</code>
+     * @return this
+     */
+    public SoldierEffect clearGainRandomChessByCostAndOnShopUpgrade() {
+      bitField0_ &= ~0x10000000;
+      gainRandomChessByCostAndOnShopUpgrade.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainRandomChessByCostAndOnShopUpgrade GainRandomChessByCostAndOnShopUpgrade = 31;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableGainRandomChessByCostAndOnShopUpgrade()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade getGainRandomChessByCostAndOnShopUpgrade(
+        ) {
+      return gainRandomChessByCostAndOnShopUpgrade;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainRandomChessByCostAndOnShopUpgrade GainRandomChessByCostAndOnShopUpgrade = 31;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade getMutableGainRandomChessByCostAndOnShopUpgrade(
+        ) {
+      bitField0_ |= 0x10000000;
+      return gainRandomChessByCostAndOnShopUpgrade;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainRandomChessByCostAndOnShopUpgrade GainRandomChessByCostAndOnShopUpgrade = 31;</code>
+     * @param value the gainRandomChessByCostAndOnShopUpgrade to set
+     * @return this
+     */
+    public SoldierEffect setGainRandomChessByCostAndOnShopUpgrade(
+        final SoldierEffectGainRandomChessByCostAndOnShopUpgrade value) {
+      bitField0_ |= 0x10000000;
+      gainRandomChessByCostAndOnShopUpgrade.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRandomlySwapSpecificTypeEquipment RandomlySwapSpecificTypeEquipment = 32;</code>
+     * @return whether the randomlySwapSpecificTypeEquipment field is set
+     */
+    public boolean hasRandomlySwapSpecificTypeEquipment() {
+      return (bitField0_ & 0x20000000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRandomlySwapSpecificTypeEquipment RandomlySwapSpecificTypeEquipment = 32;</code>
+     * @return this
+     */
+    public SoldierEffect clearRandomlySwapSpecificTypeEquipment() {
+      bitField0_ &= ~0x20000000;
+      randomlySwapSpecificTypeEquipment.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRandomlySwapSpecificTypeEquipment RandomlySwapSpecificTypeEquipment = 32;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableRandomlySwapSpecificTypeEquipment()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectRandomlySwapSpecificTypeEquipment getRandomlySwapSpecificTypeEquipment() {
+      return randomlySwapSpecificTypeEquipment;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRandomlySwapSpecificTypeEquipment RandomlySwapSpecificTypeEquipment = 32;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectRandomlySwapSpecificTypeEquipment getMutableRandomlySwapSpecificTypeEquipment(
+        ) {
+      bitField0_ |= 0x20000000;
+      return randomlySwapSpecificTypeEquipment;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRandomlySwapSpecificTypeEquipment RandomlySwapSpecificTypeEquipment = 32;</code>
+     * @param value the randomlySwapSpecificTypeEquipment to set
+     * @return this
+     */
+    public SoldierEffect setRandomlySwapSpecificTypeEquipment(
+        final SoldierEffectRandomlySwapSpecificTypeEquipment value) {
+      bitField0_ |= 0x20000000;
+      randomlySwapSpecificTypeEquipment.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectShopRandomRarityPropDouble ShopRandomRarityPropDouble = 33;</code>
+     * @return whether the shopRandomRarityPropDouble field is set
+     */
+    public boolean hasShopRandomRarityPropDouble() {
+      return (bitField0_ & 0x40000000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectShopRandomRarityPropDouble ShopRandomRarityPropDouble = 33;</code>
+     * @return this
+     */
+    public SoldierEffect clearShopRandomRarityPropDouble() {
+      bitField0_ &= ~0x40000000;
+      shopRandomRarityPropDouble.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectShopRandomRarityPropDouble ShopRandomRarityPropDouble = 33;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableShopRandomRarityPropDouble()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectShopRandomRarityPropDouble getShopRandomRarityPropDouble() {
+      return shopRandomRarityPropDouble;
+    }
+
+    /**
+     * <code>optional .SoldierEffectShopRandomRarityPropDouble ShopRandomRarityPropDouble = 33;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectShopRandomRarityPropDouble getMutableShopRandomRarityPropDouble() {
+      bitField0_ |= 0x40000000;
+      return shopRandomRarityPropDouble;
+    }
+
+    /**
+     * <code>optional .SoldierEffectShopRandomRarityPropDouble ShopRandomRarityPropDouble = 33;</code>
+     * @param value the shopRandomRarityPropDouble to set
+     * @return this
+     */
+    public SoldierEffect setShopRandomRarityPropDouble(
+        final SoldierEffectShopRandomRarityPropDouble value) {
+      bitField0_ |= 0x40000000;
+      shopRandomRarityPropDouble.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectWinningStreakSet WinningStreakSet = 34;</code>
+     * @return whether the winningStreakSet field is set
+     */
+    public boolean hasWinningStreakSet() {
+      return (bitField0_ & 0x80000000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectWinningStreakSet WinningStreakSet = 34;</code>
+     * @return this
+     */
+    public SoldierEffect clearWinningStreakSet() {
+      bitField0_ &= ~0x80000000;
+      winningStreakSet.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectWinningStreakSet WinningStreakSet = 34;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableWinningStreakSet()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectWinningStreakSet getWinningStreakSet() {
+      return winningStreakSet;
+    }
+
+    /**
+     * <code>optional .SoldierEffectWinningStreakSet WinningStreakSet = 34;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectWinningStreakSet getMutableWinningStreakSet() {
+      bitField0_ |= 0x80000000;
+      return winningStreakSet;
+    }
+
+    /**
+     * <code>optional .SoldierEffectWinningStreakSet WinningStreakSet = 34;</code>
+     * @param value the winningStreakSet to set
+     * @return this
+     */
+    public SoldierEffect setWinningStreakSet(final SoldierEffectWinningStreakSet value) {
+      bitField0_ |= 0x80000000;
+      winningStreakSet.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectLosingStreakSet LosingStreakSet = 35;</code>
+     * @return whether the losingStreakSet field is set
+     */
+    public boolean hasLosingStreakSet() {
+      return (bitField1_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectLosingStreakSet LosingStreakSet = 35;</code>
+     * @return this
+     */
+    public SoldierEffect clearLosingStreakSet() {
+      bitField1_ &= ~0x00000001;
+      losingStreakSet.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectLosingStreakSet LosingStreakSet = 35;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableLosingStreakSet()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectLosingStreakSet getLosingStreakSet() {
+      return losingStreakSet;
+    }
+
+    /**
+     * <code>optional .SoldierEffectLosingStreakSet LosingStreakSet = 35;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectLosingStreakSet getMutableLosingStreakSet() {
+      bitField1_ |= 0x00000001;
+      return losingStreakSet;
+    }
+
+    /**
+     * <code>optional .SoldierEffectLosingStreakSet LosingStreakSet = 35;</code>
+     * @param value the losingStreakSet to set
+     * @return this
+     */
+    public SoldierEffect setLosingStreakSet(final SoldierEffectLosingStreakSet value) {
+      bitField1_ |= 0x00000001;
+      losingStreakSet.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRollDiceGreatSuccessExtraReward RollDiceGreatSuccessExtraReward = 36;</code>
+     * @return whether the rollDiceGreatSuccessExtraReward field is set
+     */
+    public boolean hasRollDiceGreatSuccessExtraReward() {
+      return (bitField1_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRollDiceGreatSuccessExtraReward RollDiceGreatSuccessExtraReward = 36;</code>
+     * @return this
+     */
+    public SoldierEffect clearRollDiceGreatSuccessExtraReward() {
+      bitField1_ &= ~0x00000002;
+      rollDiceGreatSuccessExtraReward.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRollDiceGreatSuccessExtraReward RollDiceGreatSuccessExtraReward = 36;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableRollDiceGreatSuccessExtraReward()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectRollDiceGreatSuccessExtraReward getRollDiceGreatSuccessExtraReward() {
+      return rollDiceGreatSuccessExtraReward;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRollDiceGreatSuccessExtraReward RollDiceGreatSuccessExtraReward = 36;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectRollDiceGreatSuccessExtraReward getMutableRollDiceGreatSuccessExtraReward(
+        ) {
+      bitField1_ |= 0x00000002;
+      return rollDiceGreatSuccessExtraReward;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRollDiceGreatSuccessExtraReward RollDiceGreatSuccessExtraReward = 36;</code>
+     * @param value the rollDiceGreatSuccessExtraReward to set
+     * @return this
+     */
+    public SoldierEffect setRollDiceGreatSuccessExtraReward(
+        final SoldierEffectRollDiceGreatSuccessExtraReward value) {
+      bitField1_ |= 0x00000002;
+      rollDiceGreatSuccessExtraReward.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectNodesPassedAtLevelGainCoin NodesPassedAtLevelGainCoin = 37;</code>
+     * @return whether the nodesPassedAtLevelGainCoin field is set
+     */
+    public boolean hasNodesPassedAtLevelGainCoin() {
+      return (bitField1_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectNodesPassedAtLevelGainCoin NodesPassedAtLevelGainCoin = 37;</code>
+     * @return this
+     */
+    public SoldierEffect clearNodesPassedAtLevelGainCoin() {
+      bitField1_ &= ~0x00000004;
+      nodesPassedAtLevelGainCoin.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectNodesPassedAtLevelGainCoin NodesPassedAtLevelGainCoin = 37;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNodesPassedAtLevelGainCoin()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectNodesPassedAtLevelGainCoin getNodesPassedAtLevelGainCoin() {
+      return nodesPassedAtLevelGainCoin;
+    }
+
+    /**
+     * <code>optional .SoldierEffectNodesPassedAtLevelGainCoin NodesPassedAtLevelGainCoin = 37;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectNodesPassedAtLevelGainCoin getMutableNodesPassedAtLevelGainCoin() {
+      bitField1_ |= 0x00000004;
+      return nodesPassedAtLevelGainCoin;
+    }
+
+    /**
+     * <code>optional .SoldierEffectNodesPassedAtLevelGainCoin NodesPassedAtLevelGainCoin = 37;</code>
+     * @param value the nodesPassedAtLevelGainCoin to set
+     * @return this
+     */
+    public SoldierEffect setNodesPassedAtLevelGainCoin(
+        final SoldierEffectNodesPassedAtLevelGainCoin value) {
+      bitField1_ |= 0x00000004;
+      nodesPassedAtLevelGainCoin.copyFrom(value);
+      return this;
+    }
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00100000) != 0;
+      return (bitField1_ & 0x00000008) != 0;
     }
 
     /**
@@ -29892,7 +40823,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierEffect clearNextPackage() {
-      bitField0_ &= ~0x00100000;
+      bitField1_ &= ~0x00000008;
       nextPackage.clear();
       return this;
     }
@@ -29921,7 +40852,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00100000;
+      bitField1_ |= 0x00000008;
       return nextPackage;
     }
 
@@ -29931,7 +40862,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierEffect addNextPackage(final byte value) {
-      bitField0_ |= 0x00100000;
+      bitField1_ |= 0x00000008;
       nextPackage.add(value);
       return this;
     }
@@ -29942,7 +40873,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierEffect addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00100000;
+      bitField1_ |= 0x00000008;
       nextPackage.addAll(values);
       return this;
     }
@@ -29953,7 +40884,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierEffect setNextPackage(final byte... values) {
-      bitField0_ |= 0x00100000;
+      bitField1_ |= 0x00000008;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -29983,6 +40914,24 @@ public final class PublicSoldier {
         cardReRoll.copyFrom(other.cardReRoll);
         diceAddPoint.copyFrom(other.diceAddPoint);
         tempFree.copyFrom(other.tempFree);
+        unlockEquipmentSystem.copyFrom(other.unlockEquipmentSystem);
+        disableBaseCoinGain.copyFrom(other.disableBaseCoinGain);
+        disableBaseExpGain.copyFrom(other.disableBaseExpGain);
+        disableInterestGain.copyFrom(other.disableInterestGain);
+        disableWinningStreakGain.copyFrom(other.disableWinningStreakGain);
+        disableLosingStreakGain.copyFrom(other.disableLosingStreakGain);
+        duplicateFirstPurchaseChessAtNode.copyFrom(other.duplicateFirstPurchaseChessAtNode);
+        gainInterestDouble.copyFrom(other.gainInterestDouble);
+        gainRandomChessByCostAndOnShopUpgrade.copyFrom(other.gainRandomChessByCostAndOnShopUpgrade);
+        randomlySwapSpecificTypeEquipment.copyFrom(other.randomlySwapSpecificTypeEquipment);
+        shopRandomRarityPropDouble.copyFrom(other.shopRandomRarityPropDouble);
+        winningStreakSet.copyFrom(other.winningStreakSet);
+      }
+      if ((bitField1_ | other.bitField1_) != 0) {
+        bitField1_ = other.bitField1_;
+        losingStreakSet.copyFrom(other.losingStreakSet);
+        rollDiceGreatSuccessExtraReward.copyFrom(other.rollDiceGreatSuccessExtraReward);
+        nodesPassedAtLevelGainCoin.copyFrom(other.nodesPassedAtLevelGainCoin);
         nextPackage.copyFrom(other.nextPackage);
       }
       return this;
@@ -30054,6 +41003,51 @@ public final class PublicSoldier {
       if (other.hasTempFree()) {
         getMutableTempFree().mergeFrom(other.tempFree);
       }
+      if (other.hasUnlockEquipmentSystem()) {
+        getMutableUnlockEquipmentSystem().mergeFrom(other.unlockEquipmentSystem);
+      }
+      if (other.hasDisableBaseCoinGain()) {
+        getMutableDisableBaseCoinGain().mergeFrom(other.disableBaseCoinGain);
+      }
+      if (other.hasDisableBaseExpGain()) {
+        getMutableDisableBaseExpGain().mergeFrom(other.disableBaseExpGain);
+      }
+      if (other.hasDisableInterestGain()) {
+        getMutableDisableInterestGain().mergeFrom(other.disableInterestGain);
+      }
+      if (other.hasDisableWinningStreakGain()) {
+        getMutableDisableWinningStreakGain().mergeFrom(other.disableWinningStreakGain);
+      }
+      if (other.hasDisableLosingStreakGain()) {
+        getMutableDisableLosingStreakGain().mergeFrom(other.disableLosingStreakGain);
+      }
+      if (other.hasDuplicateFirstPurchaseChessAtNode()) {
+        getMutableDuplicateFirstPurchaseChessAtNode().mergeFrom(other.duplicateFirstPurchaseChessAtNode);
+      }
+      if (other.hasGainInterestDouble()) {
+        getMutableGainInterestDouble().mergeFrom(other.gainInterestDouble);
+      }
+      if (other.hasGainRandomChessByCostAndOnShopUpgrade()) {
+        getMutableGainRandomChessByCostAndOnShopUpgrade().mergeFrom(other.gainRandomChessByCostAndOnShopUpgrade);
+      }
+      if (other.hasRandomlySwapSpecificTypeEquipment()) {
+        getMutableRandomlySwapSpecificTypeEquipment().mergeFrom(other.randomlySwapSpecificTypeEquipment);
+      }
+      if (other.hasShopRandomRarityPropDouble()) {
+        getMutableShopRandomRarityPropDouble().mergeFrom(other.shopRandomRarityPropDouble);
+      }
+      if (other.hasWinningStreakSet()) {
+        getMutableWinningStreakSet().mergeFrom(other.winningStreakSet);
+      }
+      if (other.hasLosingStreakSet()) {
+        getMutableLosingStreakSet().mergeFrom(other.losingStreakSet);
+      }
+      if (other.hasRollDiceGreatSuccessExtraReward()) {
+        getMutableRollDiceGreatSuccessExtraReward().mergeFrom(other.rollDiceGreatSuccessExtraReward);
+      }
+      if (other.hasNodesPassedAtLevelGainCoin()) {
+        getMutableNodesPassedAtLevelGainCoin().mergeFrom(other.nodesPassedAtLevelGainCoin);
+      }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
@@ -30067,6 +41061,7 @@ public final class PublicSoldier {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      bitField1_ = 0;
       id = 0;
       tid = 0;
       buffId = 0;
@@ -30087,6 +41082,21 @@ public final class PublicSoldier {
       cardReRoll.clear();
       diceAddPoint.clear();
       tempFree.clear();
+      unlockEquipmentSystem.clear();
+      disableBaseCoinGain.clear();
+      disableBaseExpGain.clear();
+      disableInterestGain.clear();
+      disableWinningStreakGain.clear();
+      disableLosingStreakGain.clear();
+      duplicateFirstPurchaseChessAtNode.clear();
+      gainInterestDouble.clear();
+      gainRandomChessByCostAndOnShopUpgrade.clear();
+      randomlySwapSpecificTypeEquipment.clear();
+      shopRandomRarityPropDouble.clear();
+      winningStreakSet.clear();
+      losingStreakSet.clear();
+      rollDiceGreatSuccessExtraReward.clear();
+      nodesPassedAtLevelGainCoin.clear();
       nextPackage.clear();
       return this;
     }
@@ -30098,6 +41108,7 @@ public final class PublicSoldier {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      bitField1_ = 0;
       leftmostChange.clearQuick();
       becomeAnother.clearQuick();
       partnerAdditional.clearQuick();
@@ -30115,6 +41126,21 @@ public final class PublicSoldier {
       cardReRoll.clearQuick();
       diceAddPoint.clearQuick();
       tempFree.clearQuick();
+      unlockEquipmentSystem.clearQuick();
+      disableBaseCoinGain.clearQuick();
+      disableBaseExpGain.clearQuick();
+      disableInterestGain.clearQuick();
+      disableWinningStreakGain.clearQuick();
+      disableLosingStreakGain.clearQuick();
+      duplicateFirstPurchaseChessAtNode.clearQuick();
+      gainInterestDouble.clearQuick();
+      gainRandomChessByCostAndOnShopUpgrade.clearQuick();
+      randomlySwapSpecificTypeEquipment.clearQuick();
+      shopRandomRarityPropDouble.clearQuick();
+      winningStreakSet.clearQuick();
+      losingStreakSet.clearQuick();
+      rollDiceGreatSuccessExtraReward.clearQuick();
+      nodesPassedAtLevelGainCoin.clearQuick();
       nextPackage.clear();
       return this;
     }
@@ -30129,6 +41155,7 @@ public final class PublicSoldier {
       }
       SoldierEffect other = (SoldierEffect) o;
       return bitField0_ == other.bitField0_
+        && bitField1_ == other.bitField1_
         && (!hasId() || id == other.id)
         && (!hasTid() || tid == other.tid)
         && (!hasBuffId() || buffId == other.buffId)
@@ -30149,6 +41176,21 @@ public final class PublicSoldier {
         && (!hasCardReRoll() || cardReRoll.equals(other.cardReRoll))
         && (!hasDiceAddPoint() || diceAddPoint.equals(other.diceAddPoint))
         && (!hasTempFree() || tempFree.equals(other.tempFree))
+        && (!hasUnlockEquipmentSystem() || unlockEquipmentSystem.equals(other.unlockEquipmentSystem))
+        && (!hasDisableBaseCoinGain() || disableBaseCoinGain.equals(other.disableBaseCoinGain))
+        && (!hasDisableBaseExpGain() || disableBaseExpGain.equals(other.disableBaseExpGain))
+        && (!hasDisableInterestGain() || disableInterestGain.equals(other.disableInterestGain))
+        && (!hasDisableWinningStreakGain() || disableWinningStreakGain.equals(other.disableWinningStreakGain))
+        && (!hasDisableLosingStreakGain() || disableLosingStreakGain.equals(other.disableLosingStreakGain))
+        && (!hasDuplicateFirstPurchaseChessAtNode() || duplicateFirstPurchaseChessAtNode.equals(other.duplicateFirstPurchaseChessAtNode))
+        && (!hasGainInterestDouble() || gainInterestDouble.equals(other.gainInterestDouble))
+        && (!hasGainRandomChessByCostAndOnShopUpgrade() || gainRandomChessByCostAndOnShopUpgrade.equals(other.gainRandomChessByCostAndOnShopUpgrade))
+        && (!hasRandomlySwapSpecificTypeEquipment() || randomlySwapSpecificTypeEquipment.equals(other.randomlySwapSpecificTypeEquipment))
+        && (!hasShopRandomRarityPropDouble() || shopRandomRarityPropDouble.equals(other.shopRandomRarityPropDouble))
+        && (!hasWinningStreakSet() || winningStreakSet.equals(other.winningStreakSet))
+        && (!hasLosingStreakSet() || losingStreakSet.equals(other.losingStreakSet))
+        && (!hasRollDiceGreatSuccessExtraReward() || rollDiceGreatSuccessExtraReward.equals(other.rollDiceGreatSuccessExtraReward))
+        && (!hasNodesPassedAtLevelGainCoin() || nodesPassedAtLevelGainCoin.equals(other.nodesPassedAtLevelGainCoin))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
     }
 
@@ -30235,6 +41277,66 @@ public final class PublicSoldier {
         output.writeMessageNoTag(tempFree);
       }
       if ((bitField0_ & 0x00100000) != 0) {
+        output.writeRawLittleEndian16((short) 442);
+        output.writeMessageNoTag(unlockEquipmentSystem);
+      }
+      if ((bitField0_ & 0x00200000) != 0) {
+        output.writeRawLittleEndian16((short) 450);
+        output.writeMessageNoTag(disableBaseCoinGain);
+      }
+      if ((bitField0_ & 0x00400000) != 0) {
+        output.writeRawLittleEndian16((short) 458);
+        output.writeMessageNoTag(disableBaseExpGain);
+      }
+      if ((bitField0_ & 0x00800000) != 0) {
+        output.writeRawLittleEndian16((short) 466);
+        output.writeMessageNoTag(disableInterestGain);
+      }
+      if ((bitField0_ & 0x01000000) != 0) {
+        output.writeRawLittleEndian16((short) 474);
+        output.writeMessageNoTag(disableWinningStreakGain);
+      }
+      if ((bitField0_ & 0x02000000) != 0) {
+        output.writeRawLittleEndian16((short) 482);
+        output.writeMessageNoTag(disableLosingStreakGain);
+      }
+      if ((bitField0_ & 0x04000000) != 0) {
+        output.writeRawLittleEndian16((short) 490);
+        output.writeMessageNoTag(duplicateFirstPurchaseChessAtNode);
+      }
+      if ((bitField0_ & 0x08000000) != 0) {
+        output.writeRawLittleEndian16((short) 498);
+        output.writeMessageNoTag(gainInterestDouble);
+      }
+      if ((bitField0_ & 0x10000000) != 0) {
+        output.writeRawLittleEndian16((short) 506);
+        output.writeMessageNoTag(gainRandomChessByCostAndOnShopUpgrade);
+      }
+      if ((bitField0_ & 0x20000000) != 0) {
+        output.writeRawLittleEndian16((short) 642);
+        output.writeMessageNoTag(randomlySwapSpecificTypeEquipment);
+      }
+      if ((bitField0_ & 0x40000000) != 0) {
+        output.writeRawLittleEndian16((short) 650);
+        output.writeMessageNoTag(shopRandomRarityPropDouble);
+      }
+      if ((bitField0_ & 0x80000000) != 0) {
+        output.writeRawLittleEndian16((short) 658);
+        output.writeMessageNoTag(winningStreakSet);
+      }
+      if ((bitField1_ & 0x00000001) != 0) {
+        output.writeRawLittleEndian16((short) 666);
+        output.writeMessageNoTag(losingStreakSet);
+      }
+      if ((bitField1_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 674);
+        output.writeMessageNoTag(rollDiceGreatSuccessExtraReward);
+      }
+      if ((bitField1_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 682);
+        output.writeMessageNoTag(nodesPassedAtLevelGainCoin);
+      }
+      if ((bitField1_ & 0x00000008) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
@@ -30304,6 +41406,51 @@ public final class PublicSoldier {
         size += 2 + ProtoSink.computeMessageSizeNoTag(tempFree);
       }
       if ((bitField0_ & 0x00100000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(unlockEquipmentSystem);
+      }
+      if ((bitField0_ & 0x00200000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(disableBaseCoinGain);
+      }
+      if ((bitField0_ & 0x00400000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(disableBaseExpGain);
+      }
+      if ((bitField0_ & 0x00800000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(disableInterestGain);
+      }
+      if ((bitField0_ & 0x01000000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(disableWinningStreakGain);
+      }
+      if ((bitField0_ & 0x02000000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(disableLosingStreakGain);
+      }
+      if ((bitField0_ & 0x04000000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(duplicateFirstPurchaseChessAtNode);
+      }
+      if ((bitField0_ & 0x08000000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(gainInterestDouble);
+      }
+      if ((bitField0_ & 0x10000000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(gainRandomChessByCostAndOnShopUpgrade);
+      }
+      if ((bitField0_ & 0x20000000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(randomlySwapSpecificTypeEquipment);
+      }
+      if ((bitField0_ & 0x40000000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(shopRandomRarityPropDouble);
+      }
+      if ((bitField0_ & 0x80000000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(winningStreakSet);
+      }
+      if ((bitField1_ & 0x00000001) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(losingStreakSet);
+      }
+      if ((bitField1_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(rollDiceGreatSuccessExtraReward);
+      }
+      if ((bitField1_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(nodesPassedAtLevelGainCoin);
+      }
+      if ((bitField1_ & 0x00000008) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       return size;
@@ -30492,6 +41639,141 @@ public final class PublicSoldier {
             input.readMessage(tempFree);
             bitField0_ |= 0x00080000;
             tag = input.readTag();
+            if (tag != 186) {
+              break;
+            }
+          }
+          case 186: {
+            // unlockEquipmentSystem
+            input.readMessage(unlockEquipmentSystem);
+            bitField0_ |= 0x00100000;
+            tag = input.readTag();
+            if (tag != 194) {
+              break;
+            }
+          }
+          case 194: {
+            // disableBaseCoinGain
+            input.readMessage(disableBaseCoinGain);
+            bitField0_ |= 0x00200000;
+            tag = input.readTag();
+            if (tag != 202) {
+              break;
+            }
+          }
+          case 202: {
+            // disableBaseExpGain
+            input.readMessage(disableBaseExpGain);
+            bitField0_ |= 0x00400000;
+            tag = input.readTag();
+            if (tag != 210) {
+              break;
+            }
+          }
+          case 210: {
+            // disableInterestGain
+            input.readMessage(disableInterestGain);
+            bitField0_ |= 0x00800000;
+            tag = input.readTag();
+            if (tag != 218) {
+              break;
+            }
+          }
+          case 218: {
+            // disableWinningStreakGain
+            input.readMessage(disableWinningStreakGain);
+            bitField0_ |= 0x01000000;
+            tag = input.readTag();
+            if (tag != 226) {
+              break;
+            }
+          }
+          case 226: {
+            // disableLosingStreakGain
+            input.readMessage(disableLosingStreakGain);
+            bitField0_ |= 0x02000000;
+            tag = input.readTag();
+            if (tag != 234) {
+              break;
+            }
+          }
+          case 234: {
+            // duplicateFirstPurchaseChessAtNode
+            input.readMessage(duplicateFirstPurchaseChessAtNode);
+            bitField0_ |= 0x04000000;
+            tag = input.readTag();
+            if (tag != 242) {
+              break;
+            }
+          }
+          case 242: {
+            // gainInterestDouble
+            input.readMessage(gainInterestDouble);
+            bitField0_ |= 0x08000000;
+            tag = input.readTag();
+            if (tag != 250) {
+              break;
+            }
+          }
+          case 250: {
+            // gainRandomChessByCostAndOnShopUpgrade
+            input.readMessage(gainRandomChessByCostAndOnShopUpgrade);
+            bitField0_ |= 0x10000000;
+            tag = input.readTag();
+            if (tag != 258) {
+              break;
+            }
+          }
+          case 258: {
+            // randomlySwapSpecificTypeEquipment
+            input.readMessage(randomlySwapSpecificTypeEquipment);
+            bitField0_ |= 0x20000000;
+            tag = input.readTag();
+            if (tag != 266) {
+              break;
+            }
+          }
+          case 266: {
+            // shopRandomRarityPropDouble
+            input.readMessage(shopRandomRarityPropDouble);
+            bitField0_ |= 0x40000000;
+            tag = input.readTag();
+            if (tag != 274) {
+              break;
+            }
+          }
+          case 274: {
+            // winningStreakSet
+            input.readMessage(winningStreakSet);
+            bitField0_ |= 0x80000000;
+            tag = input.readTag();
+            if (tag != 282) {
+              break;
+            }
+          }
+          case 282: {
+            // losingStreakSet
+            input.readMessage(losingStreakSet);
+            bitField1_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 290) {
+              break;
+            }
+          }
+          case 290: {
+            // rollDiceGreatSuccessExtraReward
+            input.readMessage(rollDiceGreatSuccessExtraReward);
+            bitField1_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 298) {
+              break;
+            }
+          }
+          case 298: {
+            // nodesPassedAtLevelGainCoin
+            input.readMessage(nodesPassedAtLevelGainCoin);
+            bitField1_ |= 0x00000004;
+            tag = input.readTag();
             if (tag != 16378) {
               break;
             }
@@ -30499,7 +41781,7 @@ public final class PublicSoldier {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00100000;
+            bitField1_ |= 0x00000008;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -30583,6 +41865,51 @@ public final class PublicSoldier {
         output.writeMessage(FieldNames.tempFree, tempFree);
       }
       if ((bitField0_ & 0x00100000) != 0) {
+        output.writeMessage(FieldNames.unlockEquipmentSystem, unlockEquipmentSystem);
+      }
+      if ((bitField0_ & 0x00200000) != 0) {
+        output.writeMessage(FieldNames.disableBaseCoinGain, disableBaseCoinGain);
+      }
+      if ((bitField0_ & 0x00400000) != 0) {
+        output.writeMessage(FieldNames.disableBaseExpGain, disableBaseExpGain);
+      }
+      if ((bitField0_ & 0x00800000) != 0) {
+        output.writeMessage(FieldNames.disableInterestGain, disableInterestGain);
+      }
+      if ((bitField0_ & 0x01000000) != 0) {
+        output.writeMessage(FieldNames.disableWinningStreakGain, disableWinningStreakGain);
+      }
+      if ((bitField0_ & 0x02000000) != 0) {
+        output.writeMessage(FieldNames.disableLosingStreakGain, disableLosingStreakGain);
+      }
+      if ((bitField0_ & 0x04000000) != 0) {
+        output.writeMessage(FieldNames.duplicateFirstPurchaseChessAtNode, duplicateFirstPurchaseChessAtNode);
+      }
+      if ((bitField0_ & 0x08000000) != 0) {
+        output.writeMessage(FieldNames.gainInterestDouble, gainInterestDouble);
+      }
+      if ((bitField0_ & 0x10000000) != 0) {
+        output.writeMessage(FieldNames.gainRandomChessByCostAndOnShopUpgrade, gainRandomChessByCostAndOnShopUpgrade);
+      }
+      if ((bitField0_ & 0x20000000) != 0) {
+        output.writeMessage(FieldNames.randomlySwapSpecificTypeEquipment, randomlySwapSpecificTypeEquipment);
+      }
+      if ((bitField0_ & 0x40000000) != 0) {
+        output.writeMessage(FieldNames.shopRandomRarityPropDouble, shopRandomRarityPropDouble);
+      }
+      if ((bitField0_ & 0x80000000) != 0) {
+        output.writeMessage(FieldNames.winningStreakSet, winningStreakSet);
+      }
+      if ((bitField1_ & 0x00000001) != 0) {
+        output.writeMessage(FieldNames.losingStreakSet, losingStreakSet);
+      }
+      if ((bitField1_ & 0x00000002) != 0) {
+        output.writeMessage(FieldNames.rollDiceGreatSuccessExtraReward, rollDiceGreatSuccessExtraReward);
+      }
+      if ((bitField1_ & 0x00000004) != 0) {
+        output.writeMessage(FieldNames.nodesPassedAtLevelGainCoin, nodesPassedAtLevelGainCoin);
+      }
+      if ((bitField1_ & 0x00000008) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       output.endObject();
@@ -30815,11 +42142,176 @@ public final class PublicSoldier {
             }
             break;
           }
+          case 433035609: {
+            if (input.isAtField(FieldNames.unlockEquipmentSystem)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(unlockEquipmentSystem);
+                bitField0_ |= 0x00100000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 981330569: {
+            if (input.isAtField(FieldNames.disableBaseCoinGain)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(disableBaseCoinGain);
+                bitField0_ |= 0x00200000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1792558915: {
+            if (input.isAtField(FieldNames.disableBaseExpGain)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(disableBaseExpGain);
+                bitField0_ |= 0x00400000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 117302449: {
+            if (input.isAtField(FieldNames.disableInterestGain)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(disableInterestGain);
+                bitField0_ |= 0x00800000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1642040549: {
+            if (input.isAtField(FieldNames.disableWinningStreakGain)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(disableWinningStreakGain);
+                bitField0_ |= 0x01000000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1752846135: {
+            if (input.isAtField(FieldNames.disableLosingStreakGain)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(disableLosingStreakGain);
+                bitField0_ |= 0x02000000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -586092689: {
+            if (input.isAtField(FieldNames.duplicateFirstPurchaseChessAtNode)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(duplicateFirstPurchaseChessAtNode);
+                bitField0_ |= 0x04000000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1178742502: {
+            if (input.isAtField(FieldNames.gainInterestDouble)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(gainInterestDouble);
+                bitField0_ |= 0x08000000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -487671886: {
+            if (input.isAtField(FieldNames.gainRandomChessByCostAndOnShopUpgrade)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(gainRandomChessByCostAndOnShopUpgrade);
+                bitField0_ |= 0x10000000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2109228097: {
+            if (input.isAtField(FieldNames.randomlySwapSpecificTypeEquipment)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(randomlySwapSpecificTypeEquipment);
+                bitField0_ |= 0x20000000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -284710216: {
+            if (input.isAtField(FieldNames.shopRandomRarityPropDouble)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(shopRandomRarityPropDouble);
+                bitField0_ |= 0x40000000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -579237004: {
+            if (input.isAtField(FieldNames.winningStreakSet)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(winningStreakSet);
+                bitField0_ |= 0x80000000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1854339726: {
+            if (input.isAtField(FieldNames.losingStreakSet)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(losingStreakSet);
+                bitField1_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -266578363: {
+            if (input.isAtField(FieldNames.rollDiceGreatSuccessExtraReward)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(rollDiceGreatSuccessExtraReward);
+                bitField1_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2132335680: {
+            if (input.isAtField(FieldNames.nodesPassedAtLevelGainCoin)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(nodesPassedAtLevelGainCoin);
+                bitField1_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -2082324045: {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00100000;
+                bitField1_ |= 0x00000008;
               }
             } else {
               input.skipUnknownField();
@@ -30843,7 +42335,7 @@ public final class PublicSoldier {
 
     @Override
     public boolean isEmpty() {
-      return ((bitField0_) == 0);
+      return ((bitField0_ | bitField1_) == 0);
     }
 
     public static SoldierEffect parseFrom(final byte[] data) throws InvalidProtocolBufferException {
@@ -30918,6 +42410,36 @@ public final class PublicSoldier {
 
       static final FieldName tempFree = FieldName.forField("TempFree");
 
+      static final FieldName unlockEquipmentSystem = FieldName.forField("UnlockEquipmentSystem");
+
+      static final FieldName disableBaseCoinGain = FieldName.forField("DisableBaseCoinGain");
+
+      static final FieldName disableBaseExpGain = FieldName.forField("DisableBaseExpGain");
+
+      static final FieldName disableInterestGain = FieldName.forField("DisableInterestGain");
+
+      static final FieldName disableWinningStreakGain = FieldName.forField("DisableWinningStreakGain");
+
+      static final FieldName disableLosingStreakGain = FieldName.forField("DisableLosingStreakGain");
+
+      static final FieldName duplicateFirstPurchaseChessAtNode = FieldName.forField("DuplicateFirstPurchaseChessAtNode");
+
+      static final FieldName gainInterestDouble = FieldName.forField("GainInterestDouble");
+
+      static final FieldName gainRandomChessByCostAndOnShopUpgrade = FieldName.forField("GainRandomChessByCostAndOnShopUpgrade");
+
+      static final FieldName randomlySwapSpecificTypeEquipment = FieldName.forField("RandomlySwapSpecificTypeEquipment");
+
+      static final FieldName shopRandomRarityPropDouble = FieldName.forField("ShopRandomRarityPropDouble");
+
+      static final FieldName winningStreakSet = FieldName.forField("WinningStreakSet");
+
+      static final FieldName losingStreakSet = FieldName.forField("LosingStreakSet");
+
+      static final FieldName rollDiceGreatSuccessExtraReward = FieldName.forField("RollDiceGreatSuccessExtraReward");
+
+      static final FieldName nodesPassedAtLevelGainCoin = FieldName.forField("NodesPassedAtLevelGainCoin");
+
       static final FieldName nextPackage = FieldName.forField("NextPackage");
     }
   }
@@ -30954,19 +42476,74 @@ public final class PublicSoldier {
     private final SoldierEffectCardReRoll cardReRoll = SoldierEffectCardReRoll.newInstance();
 
     /**
-     * <code>optional .SoldierNodeTypeModify NodeTypeModify = 10;</code>
+     * <code>optional .SoldierEffectUnlockEquipmentSystem UnlockEquipmentSystem = 6;</code>
+     */
+    private final SoldierEffectUnlockEquipmentSystem unlockEquipmentSystem = SoldierEffectUnlockEquipmentSystem.newInstance();
+
+    /**
+     * <code>optional .SoldierNodeTypeModify NodeTypeModify = 7;</code>
      */
     private final SoldierNodeTypeModify nodeTypeModify = SoldierNodeTypeModify.newInstance();
 
     /**
-     * <code>optional .SoldierClientEffectAttr ClientAttr = 11;</code>
+     * <code>optional .SoldierClientEffectAttr ClientAttr = 8;</code>
      */
     private final SoldierClientEffectAttr clientAttr = SoldierClientEffectAttr.newInstance();
 
     /**
-     * <code>optional .SoldierEffectDiceAddPoint DiceAddPoint = 12;</code>
+     * <code>optional .SoldierEffectDiceAddPoint DiceAddPoint = 9;</code>
      */
     private final SoldierEffectDiceAddPoint diceAddPoint = SoldierEffectDiceAddPoint.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectGainRandomChessByCostAndOnShopUpgrade GainRandomChessByCostAndOnShopUpgrade = 10;</code>
+     */
+    private final SoldierEffectGainRandomChessByCostAndOnShopUpgrade gainRandomChessByCostAndOnShopUpgrade = SoldierEffectGainRandomChessByCostAndOnShopUpgrade.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectShopRandomRarityPropDouble ShopRandomRarityPropDouble = 11;</code>
+     */
+    private final SoldierEffectShopRandomRarityPropDouble shopRandomRarityPropDouble = SoldierEffectShopRandomRarityPropDouble.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectRollDiceGreatSuccessExtraReward RollDiceGreatSuccessExtraReward = 12;</code>
+     */
+    private final SoldierEffectRollDiceGreatSuccessExtraReward rollDiceGreatSuccessExtraReward = SoldierEffectRollDiceGreatSuccessExtraReward.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectNodesPassedAtLevelGainCoin NodesPassedAtLevelGainCoin = 13;</code>
+     */
+    private final SoldierEffectNodesPassedAtLevelGainCoin nodesPassedAtLevelGainCoin = SoldierEffectNodesPassedAtLevelGainCoin.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseCoinGain DisableBaseCoinGain = 14;</code>
+     */
+    private final SoldierEffectDisableBaseCoinGain disableBaseCoinGain = SoldierEffectDisableBaseCoinGain.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseExpGain DisableBaseExpGain = 15;</code>
+     */
+    private final SoldierEffectDisableBaseExpGain disableBaseExpGain = SoldierEffectDisableBaseExpGain.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectDisableInterestGain DisableInterestGain = 16;</code>
+     */
+    private final SoldierEffectDisableInterestGain disableInterestGain = SoldierEffectDisableInterestGain.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectDisableWinningStreakGain DisableWinningStreakGain = 17;</code>
+     */
+    private final SoldierEffectDisableWinningStreakGain disableWinningStreakGain = SoldierEffectDisableWinningStreakGain.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectDisableLosingStreakGain DisableLosingStreakGain = 18;</code>
+     */
+    private final SoldierEffectDisableLosingStreakGain disableLosingStreakGain = SoldierEffectDisableLosingStreakGain.newInstance();
+
+    /**
+     * <code>optional .SoldierEffectGainInterestDouble GainInterestDouble = 19;</code>
+     */
+    private final SoldierEffectGainInterestDouble gainInterestDouble = SoldierEffectGainInterestDouble.newInstance();
 
     /**
      * <code>optional bytes NextPackage = 2047;</code>
@@ -31270,25 +42847,83 @@ public final class PublicSoldier {
     }
 
     /**
-     * <code>optional .SoldierNodeTypeModify NodeTypeModify = 10;</code>
-     * @return whether the nodeTypeModify field is set
+     * <code>optional .SoldierEffectUnlockEquipmentSystem UnlockEquipmentSystem = 6;</code>
+     * @return whether the unlockEquipmentSystem field is set
      */
-    public boolean hasNodeTypeModify() {
+    public boolean hasUnlockEquipmentSystem() {
       return (bitField0_ & 0x00000020) != 0;
     }
 
     /**
-     * <code>optional .SoldierNodeTypeModify NodeTypeModify = 10;</code>
+     * <code>optional .SoldierEffectUnlockEquipmentSystem UnlockEquipmentSystem = 6;</code>
+     * @return this
+     */
+    public SoldierEffectInfo clearUnlockEquipmentSystem() {
+      bitField0_ &= ~0x00000020;
+      unlockEquipmentSystem.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectUnlockEquipmentSystem UnlockEquipmentSystem = 6;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableUnlockEquipmentSystem()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectUnlockEquipmentSystem getUnlockEquipmentSystem() {
+      return unlockEquipmentSystem;
+    }
+
+    /**
+     * <code>optional .SoldierEffectUnlockEquipmentSystem UnlockEquipmentSystem = 6;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectUnlockEquipmentSystem getMutableUnlockEquipmentSystem() {
+      bitField0_ |= 0x00000020;
+      return unlockEquipmentSystem;
+    }
+
+    /**
+     * <code>optional .SoldierEffectUnlockEquipmentSystem UnlockEquipmentSystem = 6;</code>
+     * @param value the unlockEquipmentSystem to set
+     * @return this
+     */
+    public SoldierEffectInfo setUnlockEquipmentSystem(
+        final SoldierEffectUnlockEquipmentSystem value) {
+      bitField0_ |= 0x00000020;
+      unlockEquipmentSystem.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierNodeTypeModify NodeTypeModify = 7;</code>
+     * @return whether the nodeTypeModify field is set
+     */
+    public boolean hasNodeTypeModify() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierNodeTypeModify NodeTypeModify = 7;</code>
      * @return this
      */
     public SoldierEffectInfo clearNodeTypeModify() {
-      bitField0_ &= ~0x00000020;
+      bitField0_ &= ~0x00000040;
       nodeTypeModify.clear();
       return this;
     }
 
     /**
-     * <code>optional .SoldierNodeTypeModify NodeTypeModify = 10;</code>
+     * <code>optional .SoldierNodeTypeModify NodeTypeModify = 7;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -31302,7 +42937,7 @@ public final class PublicSoldier {
     }
 
     /**
-     * <code>optional .SoldierNodeTypeModify NodeTypeModify = 10;</code>
+     * <code>optional .SoldierNodeTypeModify NodeTypeModify = 7;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -31311,41 +42946,41 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public SoldierNodeTypeModify getMutableNodeTypeModify() {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       return nodeTypeModify;
     }
 
     /**
-     * <code>optional .SoldierNodeTypeModify NodeTypeModify = 10;</code>
+     * <code>optional .SoldierNodeTypeModify NodeTypeModify = 7;</code>
      * @param value the nodeTypeModify to set
      * @return this
      */
     public SoldierEffectInfo setNodeTypeModify(final SoldierNodeTypeModify value) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       nodeTypeModify.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>optional .SoldierClientEffectAttr ClientAttr = 11;</code>
+     * <code>optional .SoldierClientEffectAttr ClientAttr = 8;</code>
      * @return whether the clientAttr field is set
      */
     public boolean hasClientAttr() {
-      return (bitField0_ & 0x00000040) != 0;
+      return (bitField0_ & 0x00000080) != 0;
     }
 
     /**
-     * <code>optional .SoldierClientEffectAttr ClientAttr = 11;</code>
+     * <code>optional .SoldierClientEffectAttr ClientAttr = 8;</code>
      * @return this
      */
     public SoldierEffectInfo clearClientAttr() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000080;
       clientAttr.clear();
       return this;
     }
 
     /**
-     * <code>optional .SoldierClientEffectAttr ClientAttr = 11;</code>
+     * <code>optional .SoldierClientEffectAttr ClientAttr = 8;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -31359,7 +42994,7 @@ public final class PublicSoldier {
     }
 
     /**
-     * <code>optional .SoldierClientEffectAttr ClientAttr = 11;</code>
+     * <code>optional .SoldierClientEffectAttr ClientAttr = 8;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -31368,41 +43003,41 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public SoldierClientEffectAttr getMutableClientAttr() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000080;
       return clientAttr;
     }
 
     /**
-     * <code>optional .SoldierClientEffectAttr ClientAttr = 11;</code>
+     * <code>optional .SoldierClientEffectAttr ClientAttr = 8;</code>
      * @param value the clientAttr to set
      * @return this
      */
     public SoldierEffectInfo setClientAttr(final SoldierClientEffectAttr value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000080;
       clientAttr.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>optional .SoldierEffectDiceAddPoint DiceAddPoint = 12;</code>
+     * <code>optional .SoldierEffectDiceAddPoint DiceAddPoint = 9;</code>
      * @return whether the diceAddPoint field is set
      */
     public boolean hasDiceAddPoint() {
-      return (bitField0_ & 0x00000080) != 0;
+      return (bitField0_ & 0x00000100) != 0;
     }
 
     /**
-     * <code>optional .SoldierEffectDiceAddPoint DiceAddPoint = 12;</code>
+     * <code>optional .SoldierEffectDiceAddPoint DiceAddPoint = 9;</code>
      * @return this
      */
     public SoldierEffectInfo clearDiceAddPoint() {
-      bitField0_ &= ~0x00000080;
+      bitField0_ &= ~0x00000100;
       diceAddPoint.clear();
       return this;
     }
 
     /**
-     * <code>optional .SoldierEffectDiceAddPoint DiceAddPoint = 12;</code>
+     * <code>optional .SoldierEffectDiceAddPoint DiceAddPoint = 9;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -31416,7 +43051,7 @@ public final class PublicSoldier {
     }
 
     /**
-     * <code>optional .SoldierEffectDiceAddPoint DiceAddPoint = 12;</code>
+     * <code>optional .SoldierEffectDiceAddPoint DiceAddPoint = 9;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -31425,18 +43060,597 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public SoldierEffectDiceAddPoint getMutableDiceAddPoint() {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       return diceAddPoint;
     }
 
     /**
-     * <code>optional .SoldierEffectDiceAddPoint DiceAddPoint = 12;</code>
+     * <code>optional .SoldierEffectDiceAddPoint DiceAddPoint = 9;</code>
      * @param value the diceAddPoint to set
      * @return this
      */
     public SoldierEffectInfo setDiceAddPoint(final SoldierEffectDiceAddPoint value) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       diceAddPoint.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainRandomChessByCostAndOnShopUpgrade GainRandomChessByCostAndOnShopUpgrade = 10;</code>
+     * @return whether the gainRandomChessByCostAndOnShopUpgrade field is set
+     */
+    public boolean hasGainRandomChessByCostAndOnShopUpgrade() {
+      return (bitField0_ & 0x00000200) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainRandomChessByCostAndOnShopUpgrade GainRandomChessByCostAndOnShopUpgrade = 10;</code>
+     * @return this
+     */
+    public SoldierEffectInfo clearGainRandomChessByCostAndOnShopUpgrade() {
+      bitField0_ &= ~0x00000200;
+      gainRandomChessByCostAndOnShopUpgrade.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainRandomChessByCostAndOnShopUpgrade GainRandomChessByCostAndOnShopUpgrade = 10;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableGainRandomChessByCostAndOnShopUpgrade()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade getGainRandomChessByCostAndOnShopUpgrade(
+        ) {
+      return gainRandomChessByCostAndOnShopUpgrade;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainRandomChessByCostAndOnShopUpgrade GainRandomChessByCostAndOnShopUpgrade = 10;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade getMutableGainRandomChessByCostAndOnShopUpgrade(
+        ) {
+      bitField0_ |= 0x00000200;
+      return gainRandomChessByCostAndOnShopUpgrade;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainRandomChessByCostAndOnShopUpgrade GainRandomChessByCostAndOnShopUpgrade = 10;</code>
+     * @param value the gainRandomChessByCostAndOnShopUpgrade to set
+     * @return this
+     */
+    public SoldierEffectInfo setGainRandomChessByCostAndOnShopUpgrade(
+        final SoldierEffectGainRandomChessByCostAndOnShopUpgrade value) {
+      bitField0_ |= 0x00000200;
+      gainRandomChessByCostAndOnShopUpgrade.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectShopRandomRarityPropDouble ShopRandomRarityPropDouble = 11;</code>
+     * @return whether the shopRandomRarityPropDouble field is set
+     */
+    public boolean hasShopRandomRarityPropDouble() {
+      return (bitField0_ & 0x00000400) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectShopRandomRarityPropDouble ShopRandomRarityPropDouble = 11;</code>
+     * @return this
+     */
+    public SoldierEffectInfo clearShopRandomRarityPropDouble() {
+      bitField0_ &= ~0x00000400;
+      shopRandomRarityPropDouble.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectShopRandomRarityPropDouble ShopRandomRarityPropDouble = 11;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableShopRandomRarityPropDouble()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectShopRandomRarityPropDouble getShopRandomRarityPropDouble() {
+      return shopRandomRarityPropDouble;
+    }
+
+    /**
+     * <code>optional .SoldierEffectShopRandomRarityPropDouble ShopRandomRarityPropDouble = 11;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectShopRandomRarityPropDouble getMutableShopRandomRarityPropDouble() {
+      bitField0_ |= 0x00000400;
+      return shopRandomRarityPropDouble;
+    }
+
+    /**
+     * <code>optional .SoldierEffectShopRandomRarityPropDouble ShopRandomRarityPropDouble = 11;</code>
+     * @param value the shopRandomRarityPropDouble to set
+     * @return this
+     */
+    public SoldierEffectInfo setShopRandomRarityPropDouble(
+        final SoldierEffectShopRandomRarityPropDouble value) {
+      bitField0_ |= 0x00000400;
+      shopRandomRarityPropDouble.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRollDiceGreatSuccessExtraReward RollDiceGreatSuccessExtraReward = 12;</code>
+     * @return whether the rollDiceGreatSuccessExtraReward field is set
+     */
+    public boolean hasRollDiceGreatSuccessExtraReward() {
+      return (bitField0_ & 0x00000800) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRollDiceGreatSuccessExtraReward RollDiceGreatSuccessExtraReward = 12;</code>
+     * @return this
+     */
+    public SoldierEffectInfo clearRollDiceGreatSuccessExtraReward() {
+      bitField0_ &= ~0x00000800;
+      rollDiceGreatSuccessExtraReward.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRollDiceGreatSuccessExtraReward RollDiceGreatSuccessExtraReward = 12;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableRollDiceGreatSuccessExtraReward()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectRollDiceGreatSuccessExtraReward getRollDiceGreatSuccessExtraReward() {
+      return rollDiceGreatSuccessExtraReward;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRollDiceGreatSuccessExtraReward RollDiceGreatSuccessExtraReward = 12;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectRollDiceGreatSuccessExtraReward getMutableRollDiceGreatSuccessExtraReward(
+        ) {
+      bitField0_ |= 0x00000800;
+      return rollDiceGreatSuccessExtraReward;
+    }
+
+    /**
+     * <code>optional .SoldierEffectRollDiceGreatSuccessExtraReward RollDiceGreatSuccessExtraReward = 12;</code>
+     * @param value the rollDiceGreatSuccessExtraReward to set
+     * @return this
+     */
+    public SoldierEffectInfo setRollDiceGreatSuccessExtraReward(
+        final SoldierEffectRollDiceGreatSuccessExtraReward value) {
+      bitField0_ |= 0x00000800;
+      rollDiceGreatSuccessExtraReward.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectNodesPassedAtLevelGainCoin NodesPassedAtLevelGainCoin = 13;</code>
+     * @return whether the nodesPassedAtLevelGainCoin field is set
+     */
+    public boolean hasNodesPassedAtLevelGainCoin() {
+      return (bitField0_ & 0x00001000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectNodesPassedAtLevelGainCoin NodesPassedAtLevelGainCoin = 13;</code>
+     * @return this
+     */
+    public SoldierEffectInfo clearNodesPassedAtLevelGainCoin() {
+      bitField0_ &= ~0x00001000;
+      nodesPassedAtLevelGainCoin.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectNodesPassedAtLevelGainCoin NodesPassedAtLevelGainCoin = 13;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNodesPassedAtLevelGainCoin()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectNodesPassedAtLevelGainCoin getNodesPassedAtLevelGainCoin() {
+      return nodesPassedAtLevelGainCoin;
+    }
+
+    /**
+     * <code>optional .SoldierEffectNodesPassedAtLevelGainCoin NodesPassedAtLevelGainCoin = 13;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectNodesPassedAtLevelGainCoin getMutableNodesPassedAtLevelGainCoin() {
+      bitField0_ |= 0x00001000;
+      return nodesPassedAtLevelGainCoin;
+    }
+
+    /**
+     * <code>optional .SoldierEffectNodesPassedAtLevelGainCoin NodesPassedAtLevelGainCoin = 13;</code>
+     * @param value the nodesPassedAtLevelGainCoin to set
+     * @return this
+     */
+    public SoldierEffectInfo setNodesPassedAtLevelGainCoin(
+        final SoldierEffectNodesPassedAtLevelGainCoin value) {
+      bitField0_ |= 0x00001000;
+      nodesPassedAtLevelGainCoin.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseCoinGain DisableBaseCoinGain = 14;</code>
+     * @return whether the disableBaseCoinGain field is set
+     */
+    public boolean hasDisableBaseCoinGain() {
+      return (bitField0_ & 0x00002000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseCoinGain DisableBaseCoinGain = 14;</code>
+     * @return this
+     */
+    public SoldierEffectInfo clearDisableBaseCoinGain() {
+      bitField0_ &= ~0x00002000;
+      disableBaseCoinGain.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseCoinGain DisableBaseCoinGain = 14;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDisableBaseCoinGain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectDisableBaseCoinGain getDisableBaseCoinGain() {
+      return disableBaseCoinGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseCoinGain DisableBaseCoinGain = 14;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectDisableBaseCoinGain getMutableDisableBaseCoinGain() {
+      bitField0_ |= 0x00002000;
+      return disableBaseCoinGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseCoinGain DisableBaseCoinGain = 14;</code>
+     * @param value the disableBaseCoinGain to set
+     * @return this
+     */
+    public SoldierEffectInfo setDisableBaseCoinGain(final SoldierEffectDisableBaseCoinGain value) {
+      bitField0_ |= 0x00002000;
+      disableBaseCoinGain.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseExpGain DisableBaseExpGain = 15;</code>
+     * @return whether the disableBaseExpGain field is set
+     */
+    public boolean hasDisableBaseExpGain() {
+      return (bitField0_ & 0x00004000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseExpGain DisableBaseExpGain = 15;</code>
+     * @return this
+     */
+    public SoldierEffectInfo clearDisableBaseExpGain() {
+      bitField0_ &= ~0x00004000;
+      disableBaseExpGain.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseExpGain DisableBaseExpGain = 15;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDisableBaseExpGain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectDisableBaseExpGain getDisableBaseExpGain() {
+      return disableBaseExpGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseExpGain DisableBaseExpGain = 15;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectDisableBaseExpGain getMutableDisableBaseExpGain() {
+      bitField0_ |= 0x00004000;
+      return disableBaseExpGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableBaseExpGain DisableBaseExpGain = 15;</code>
+     * @param value the disableBaseExpGain to set
+     * @return this
+     */
+    public SoldierEffectInfo setDisableBaseExpGain(final SoldierEffectDisableBaseExpGain value) {
+      bitField0_ |= 0x00004000;
+      disableBaseExpGain.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableInterestGain DisableInterestGain = 16;</code>
+     * @return whether the disableInterestGain field is set
+     */
+    public boolean hasDisableInterestGain() {
+      return (bitField0_ & 0x00008000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableInterestGain DisableInterestGain = 16;</code>
+     * @return this
+     */
+    public SoldierEffectInfo clearDisableInterestGain() {
+      bitField0_ &= ~0x00008000;
+      disableInterestGain.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableInterestGain DisableInterestGain = 16;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDisableInterestGain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectDisableInterestGain getDisableInterestGain() {
+      return disableInterestGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableInterestGain DisableInterestGain = 16;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectDisableInterestGain getMutableDisableInterestGain() {
+      bitField0_ |= 0x00008000;
+      return disableInterestGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableInterestGain DisableInterestGain = 16;</code>
+     * @param value the disableInterestGain to set
+     * @return this
+     */
+    public SoldierEffectInfo setDisableInterestGain(final SoldierEffectDisableInterestGain value) {
+      bitField0_ |= 0x00008000;
+      disableInterestGain.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableWinningStreakGain DisableWinningStreakGain = 17;</code>
+     * @return whether the disableWinningStreakGain field is set
+     */
+    public boolean hasDisableWinningStreakGain() {
+      return (bitField0_ & 0x00010000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableWinningStreakGain DisableWinningStreakGain = 17;</code>
+     * @return this
+     */
+    public SoldierEffectInfo clearDisableWinningStreakGain() {
+      bitField0_ &= ~0x00010000;
+      disableWinningStreakGain.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableWinningStreakGain DisableWinningStreakGain = 17;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDisableWinningStreakGain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectDisableWinningStreakGain getDisableWinningStreakGain() {
+      return disableWinningStreakGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableWinningStreakGain DisableWinningStreakGain = 17;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectDisableWinningStreakGain getMutableDisableWinningStreakGain() {
+      bitField0_ |= 0x00010000;
+      return disableWinningStreakGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableWinningStreakGain DisableWinningStreakGain = 17;</code>
+     * @param value the disableWinningStreakGain to set
+     * @return this
+     */
+    public SoldierEffectInfo setDisableWinningStreakGain(
+        final SoldierEffectDisableWinningStreakGain value) {
+      bitField0_ |= 0x00010000;
+      disableWinningStreakGain.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableLosingStreakGain DisableLosingStreakGain = 18;</code>
+     * @return whether the disableLosingStreakGain field is set
+     */
+    public boolean hasDisableLosingStreakGain() {
+      return (bitField0_ & 0x00020000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableLosingStreakGain DisableLosingStreakGain = 18;</code>
+     * @return this
+     */
+    public SoldierEffectInfo clearDisableLosingStreakGain() {
+      bitField0_ &= ~0x00020000;
+      disableLosingStreakGain.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableLosingStreakGain DisableLosingStreakGain = 18;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDisableLosingStreakGain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectDisableLosingStreakGain getDisableLosingStreakGain() {
+      return disableLosingStreakGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableLosingStreakGain DisableLosingStreakGain = 18;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectDisableLosingStreakGain getMutableDisableLosingStreakGain() {
+      bitField0_ |= 0x00020000;
+      return disableLosingStreakGain;
+    }
+
+    /**
+     * <code>optional .SoldierEffectDisableLosingStreakGain DisableLosingStreakGain = 18;</code>
+     * @param value the disableLosingStreakGain to set
+     * @return this
+     */
+    public SoldierEffectInfo setDisableLosingStreakGain(
+        final SoldierEffectDisableLosingStreakGain value) {
+      bitField0_ |= 0x00020000;
+      disableLosingStreakGain.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainInterestDouble GainInterestDouble = 19;</code>
+     * @return whether the gainInterestDouble field is set
+     */
+    public boolean hasGainInterestDouble() {
+      return (bitField0_ & 0x00040000) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainInterestDouble GainInterestDouble = 19;</code>
+     * @return this
+     */
+    public SoldierEffectInfo clearGainInterestDouble() {
+      bitField0_ &= ~0x00040000;
+      gainInterestDouble.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainInterestDouble GainInterestDouble = 19;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableGainInterestDouble()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEffectGainInterestDouble getGainInterestDouble() {
+      return gainInterestDouble;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainInterestDouble GainInterestDouble = 19;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEffectGainInterestDouble getMutableGainInterestDouble() {
+      bitField0_ |= 0x00040000;
+      return gainInterestDouble;
+    }
+
+    /**
+     * <code>optional .SoldierEffectGainInterestDouble GainInterestDouble = 19;</code>
+     * @param value the gainInterestDouble to set
+     * @return this
+     */
+    public SoldierEffectInfo setGainInterestDouble(final SoldierEffectGainInterestDouble value) {
+      bitField0_ |= 0x00040000;
+      gainInterestDouble.copyFrom(value);
       return this;
     }
 
@@ -31445,7 +43659,7 @@ public final class PublicSoldier {
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000100) != 0;
+      return (bitField0_ & 0x00080000) != 0;
     }
 
     /**
@@ -31453,7 +43667,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierEffectInfo clearNextPackage() {
-      bitField0_ &= ~0x00000100;
+      bitField0_ &= ~0x00080000;
       nextPackage.clear();
       return this;
     }
@@ -31482,7 +43696,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00080000;
       return nextPackage;
     }
 
@@ -31492,7 +43706,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierEffectInfo addNextPackage(final byte value) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00080000;
       nextPackage.add(value);
       return this;
     }
@@ -31503,7 +43717,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierEffectInfo addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00080000;
       nextPackage.addAll(values);
       return this;
     }
@@ -31514,7 +43728,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierEffectInfo setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00080000;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -31529,9 +43743,20 @@ public final class PublicSoldier {
         clientHarvest.copyFrom(other.clientHarvest);
         interest.copyFrom(other.interest);
         cardReRoll.copyFrom(other.cardReRoll);
+        unlockEquipmentSystem.copyFrom(other.unlockEquipmentSystem);
         nodeTypeModify.copyFrom(other.nodeTypeModify);
         clientAttr.copyFrom(other.clientAttr);
         diceAddPoint.copyFrom(other.diceAddPoint);
+        gainRandomChessByCostAndOnShopUpgrade.copyFrom(other.gainRandomChessByCostAndOnShopUpgrade);
+        shopRandomRarityPropDouble.copyFrom(other.shopRandomRarityPropDouble);
+        rollDiceGreatSuccessExtraReward.copyFrom(other.rollDiceGreatSuccessExtraReward);
+        nodesPassedAtLevelGainCoin.copyFrom(other.nodesPassedAtLevelGainCoin);
+        disableBaseCoinGain.copyFrom(other.disableBaseCoinGain);
+        disableBaseExpGain.copyFrom(other.disableBaseExpGain);
+        disableInterestGain.copyFrom(other.disableInterestGain);
+        disableWinningStreakGain.copyFrom(other.disableWinningStreakGain);
+        disableLosingStreakGain.copyFrom(other.disableLosingStreakGain);
+        gainInterestDouble.copyFrom(other.gainInterestDouble);
         nextPackage.copyFrom(other.nextPackage);
       }
       return this;
@@ -31558,6 +43783,9 @@ public final class PublicSoldier {
       if (other.hasCardReRoll()) {
         getMutableCardReRoll().mergeFrom(other.cardReRoll);
       }
+      if (other.hasUnlockEquipmentSystem()) {
+        getMutableUnlockEquipmentSystem().mergeFrom(other.unlockEquipmentSystem);
+      }
       if (other.hasNodeTypeModify()) {
         getMutableNodeTypeModify().mergeFrom(other.nodeTypeModify);
       }
@@ -31566,6 +43794,36 @@ public final class PublicSoldier {
       }
       if (other.hasDiceAddPoint()) {
         getMutableDiceAddPoint().mergeFrom(other.diceAddPoint);
+      }
+      if (other.hasGainRandomChessByCostAndOnShopUpgrade()) {
+        getMutableGainRandomChessByCostAndOnShopUpgrade().mergeFrom(other.gainRandomChessByCostAndOnShopUpgrade);
+      }
+      if (other.hasShopRandomRarityPropDouble()) {
+        getMutableShopRandomRarityPropDouble().mergeFrom(other.shopRandomRarityPropDouble);
+      }
+      if (other.hasRollDiceGreatSuccessExtraReward()) {
+        getMutableRollDiceGreatSuccessExtraReward().mergeFrom(other.rollDiceGreatSuccessExtraReward);
+      }
+      if (other.hasNodesPassedAtLevelGainCoin()) {
+        getMutableNodesPassedAtLevelGainCoin().mergeFrom(other.nodesPassedAtLevelGainCoin);
+      }
+      if (other.hasDisableBaseCoinGain()) {
+        getMutableDisableBaseCoinGain().mergeFrom(other.disableBaseCoinGain);
+      }
+      if (other.hasDisableBaseExpGain()) {
+        getMutableDisableBaseExpGain().mergeFrom(other.disableBaseExpGain);
+      }
+      if (other.hasDisableInterestGain()) {
+        getMutableDisableInterestGain().mergeFrom(other.disableInterestGain);
+      }
+      if (other.hasDisableWinningStreakGain()) {
+        getMutableDisableWinningStreakGain().mergeFrom(other.disableWinningStreakGain);
+      }
+      if (other.hasDisableLosingStreakGain()) {
+        getMutableDisableLosingStreakGain().mergeFrom(other.disableLosingStreakGain);
+      }
+      if (other.hasGainInterestDouble()) {
+        getMutableGainInterestDouble().mergeFrom(other.gainInterestDouble);
       }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
@@ -31585,9 +43843,20 @@ public final class PublicSoldier {
       clientHarvest.clear();
       interest.clear();
       cardReRoll.clear();
+      unlockEquipmentSystem.clear();
       nodeTypeModify.clear();
       clientAttr.clear();
       diceAddPoint.clear();
+      gainRandomChessByCostAndOnShopUpgrade.clear();
+      shopRandomRarityPropDouble.clear();
+      rollDiceGreatSuccessExtraReward.clear();
+      nodesPassedAtLevelGainCoin.clear();
+      disableBaseCoinGain.clear();
+      disableBaseExpGain.clear();
+      disableInterestGain.clear();
+      disableWinningStreakGain.clear();
+      disableLosingStreakGain.clear();
+      gainInterestDouble.clear();
       nextPackage.clear();
       return this;
     }
@@ -31604,9 +43873,20 @@ public final class PublicSoldier {
       clientHarvest.clearQuick();
       interest.clearQuick();
       cardReRoll.clearQuick();
+      unlockEquipmentSystem.clearQuick();
       nodeTypeModify.clearQuick();
       clientAttr.clearQuick();
       diceAddPoint.clearQuick();
+      gainRandomChessByCostAndOnShopUpgrade.clearQuick();
+      shopRandomRarityPropDouble.clearQuick();
+      rollDiceGreatSuccessExtraReward.clearQuick();
+      nodesPassedAtLevelGainCoin.clearQuick();
+      disableBaseCoinGain.clearQuick();
+      disableBaseExpGain.clearQuick();
+      disableInterestGain.clearQuick();
+      disableWinningStreakGain.clearQuick();
+      disableLosingStreakGain.clearQuick();
+      gainInterestDouble.clearQuick();
       nextPackage.clear();
       return this;
     }
@@ -31626,9 +43906,20 @@ public final class PublicSoldier {
         && (!hasClientHarvest() || clientHarvest.equals(other.clientHarvest))
         && (!hasInterest() || interest.equals(other.interest))
         && (!hasCardReRoll() || cardReRoll.equals(other.cardReRoll))
+        && (!hasUnlockEquipmentSystem() || unlockEquipmentSystem.equals(other.unlockEquipmentSystem))
         && (!hasNodeTypeModify() || nodeTypeModify.equals(other.nodeTypeModify))
         && (!hasClientAttr() || clientAttr.equals(other.clientAttr))
         && (!hasDiceAddPoint() || diceAddPoint.equals(other.diceAddPoint))
+        && (!hasGainRandomChessByCostAndOnShopUpgrade() || gainRandomChessByCostAndOnShopUpgrade.equals(other.gainRandomChessByCostAndOnShopUpgrade))
+        && (!hasShopRandomRarityPropDouble() || shopRandomRarityPropDouble.equals(other.shopRandomRarityPropDouble))
+        && (!hasRollDiceGreatSuccessExtraReward() || rollDiceGreatSuccessExtraReward.equals(other.rollDiceGreatSuccessExtraReward))
+        && (!hasNodesPassedAtLevelGainCoin() || nodesPassedAtLevelGainCoin.equals(other.nodesPassedAtLevelGainCoin))
+        && (!hasDisableBaseCoinGain() || disableBaseCoinGain.equals(other.disableBaseCoinGain))
+        && (!hasDisableBaseExpGain() || disableBaseExpGain.equals(other.disableBaseExpGain))
+        && (!hasDisableInterestGain() || disableInterestGain.equals(other.disableInterestGain))
+        && (!hasDisableWinningStreakGain() || disableWinningStreakGain.equals(other.disableWinningStreakGain))
+        && (!hasDisableLosingStreakGain() || disableLosingStreakGain.equals(other.disableLosingStreakGain))
+        && (!hasGainInterestDouble() || gainInterestDouble.equals(other.gainInterestDouble))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
     }
 
@@ -31655,18 +43946,62 @@ public final class PublicSoldier {
         output.writeMessageNoTag(cardReRoll);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeRawByte((byte) 82);
-        output.writeMessageNoTag(nodeTypeModify);
+        output.writeRawByte((byte) 50);
+        output.writeMessageNoTag(unlockEquipmentSystem);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeRawByte((byte) 90);
-        output.writeMessageNoTag(clientAttr);
+        output.writeRawByte((byte) 58);
+        output.writeMessageNoTag(nodeTypeModify);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        output.writeRawByte((byte) 98);
-        output.writeMessageNoTag(diceAddPoint);
+        output.writeRawByte((byte) 66);
+        output.writeMessageNoTag(clientAttr);
       }
       if ((bitField0_ & 0x00000100) != 0) {
+        output.writeRawByte((byte) 74);
+        output.writeMessageNoTag(diceAddPoint);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
+        output.writeRawByte((byte) 82);
+        output.writeMessageNoTag(gainRandomChessByCostAndOnShopUpgrade);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        output.writeRawByte((byte) 90);
+        output.writeMessageNoTag(shopRandomRarityPropDouble);
+      }
+      if ((bitField0_ & 0x00000800) != 0) {
+        output.writeRawByte((byte) 98);
+        output.writeMessageNoTag(rollDiceGreatSuccessExtraReward);
+      }
+      if ((bitField0_ & 0x00001000) != 0) {
+        output.writeRawByte((byte) 106);
+        output.writeMessageNoTag(nodesPassedAtLevelGainCoin);
+      }
+      if ((bitField0_ & 0x00002000) != 0) {
+        output.writeRawByte((byte) 114);
+        output.writeMessageNoTag(disableBaseCoinGain);
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
+        output.writeRawByte((byte) 122);
+        output.writeMessageNoTag(disableBaseExpGain);
+      }
+      if ((bitField0_ & 0x00008000) != 0) {
+        output.writeRawLittleEndian16((short) 386);
+        output.writeMessageNoTag(disableInterestGain);
+      }
+      if ((bitField0_ & 0x00010000) != 0) {
+        output.writeRawLittleEndian16((short) 394);
+        output.writeMessageNoTag(disableWinningStreakGain);
+      }
+      if ((bitField0_ & 0x00020000) != 0) {
+        output.writeRawLittleEndian16((short) 402);
+        output.writeMessageNoTag(disableLosingStreakGain);
+      }
+      if ((bitField0_ & 0x00040000) != 0) {
+        output.writeRawLittleEndian16((short) 410);
+        output.writeMessageNoTag(gainInterestDouble);
+      }
+      if ((bitField0_ & 0x00080000) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
@@ -31691,15 +44026,48 @@ public final class PublicSoldier {
         size += 1 + ProtoSink.computeMessageSizeNoTag(cardReRoll);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(nodeTypeModify);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(unlockEquipmentSystem);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(clientAttr);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(nodeTypeModify);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(diceAddPoint);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(clientAttr);
       }
       if ((bitField0_ & 0x00000100) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(diceAddPoint);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(gainRandomChessByCostAndOnShopUpgrade);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(shopRandomRarityPropDouble);
+      }
+      if ((bitField0_ & 0x00000800) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(rollDiceGreatSuccessExtraReward);
+      }
+      if ((bitField0_ & 0x00001000) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(nodesPassedAtLevelGainCoin);
+      }
+      if ((bitField0_ & 0x00002000) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(disableBaseCoinGain);
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(disableBaseExpGain);
+      }
+      if ((bitField0_ & 0x00008000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(disableInterestGain);
+      }
+      if ((bitField0_ & 0x00010000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(disableWinningStreakGain);
+      }
+      if ((bitField0_ & 0x00020000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(disableLosingStreakGain);
+      }
+      if ((bitField0_ & 0x00040000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(gainInterestDouble);
+      }
+      if ((bitField0_ & 0x00080000) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       return size;
@@ -31753,32 +44121,131 @@ public final class PublicSoldier {
             input.readMessage(cardReRoll);
             bitField0_ |= 0x00000010;
             tag = input.readTag();
+            if (tag != 50) {
+              break;
+            }
+          }
+          case 50: {
+            // unlockEquipmentSystem
+            input.readMessage(unlockEquipmentSystem);
+            bitField0_ |= 0x00000020;
+            tag = input.readTag();
+            if (tag != 58) {
+              break;
+            }
+          }
+          case 58: {
+            // nodeTypeModify
+            input.readMessage(nodeTypeModify);
+            bitField0_ |= 0x00000040;
+            tag = input.readTag();
+            if (tag != 66) {
+              break;
+            }
+          }
+          case 66: {
+            // clientAttr
+            input.readMessage(clientAttr);
+            bitField0_ |= 0x00000080;
+            tag = input.readTag();
+            if (tag != 74) {
+              break;
+            }
+          }
+          case 74: {
+            // diceAddPoint
+            input.readMessage(diceAddPoint);
+            bitField0_ |= 0x00000100;
+            tag = input.readTag();
             if (tag != 82) {
               break;
             }
           }
           case 82: {
-            // nodeTypeModify
-            input.readMessage(nodeTypeModify);
-            bitField0_ |= 0x00000020;
+            // gainRandomChessByCostAndOnShopUpgrade
+            input.readMessage(gainRandomChessByCostAndOnShopUpgrade);
+            bitField0_ |= 0x00000200;
             tag = input.readTag();
             if (tag != 90) {
               break;
             }
           }
           case 90: {
-            // clientAttr
-            input.readMessage(clientAttr);
-            bitField0_ |= 0x00000040;
+            // shopRandomRarityPropDouble
+            input.readMessage(shopRandomRarityPropDouble);
+            bitField0_ |= 0x00000400;
             tag = input.readTag();
             if (tag != 98) {
               break;
             }
           }
           case 98: {
-            // diceAddPoint
-            input.readMessage(diceAddPoint);
-            bitField0_ |= 0x00000080;
+            // rollDiceGreatSuccessExtraReward
+            input.readMessage(rollDiceGreatSuccessExtraReward);
+            bitField0_ |= 0x00000800;
+            tag = input.readTag();
+            if (tag != 106) {
+              break;
+            }
+          }
+          case 106: {
+            // nodesPassedAtLevelGainCoin
+            input.readMessage(nodesPassedAtLevelGainCoin);
+            bitField0_ |= 0x00001000;
+            tag = input.readTag();
+            if (tag != 114) {
+              break;
+            }
+          }
+          case 114: {
+            // disableBaseCoinGain
+            input.readMessage(disableBaseCoinGain);
+            bitField0_ |= 0x00002000;
+            tag = input.readTag();
+            if (tag != 122) {
+              break;
+            }
+          }
+          case 122: {
+            // disableBaseExpGain
+            input.readMessage(disableBaseExpGain);
+            bitField0_ |= 0x00004000;
+            tag = input.readTag();
+            if (tag != 130) {
+              break;
+            }
+          }
+          case 130: {
+            // disableInterestGain
+            input.readMessage(disableInterestGain);
+            bitField0_ |= 0x00008000;
+            tag = input.readTag();
+            if (tag != 138) {
+              break;
+            }
+          }
+          case 138: {
+            // disableWinningStreakGain
+            input.readMessage(disableWinningStreakGain);
+            bitField0_ |= 0x00010000;
+            tag = input.readTag();
+            if (tag != 146) {
+              break;
+            }
+          }
+          case 146: {
+            // disableLosingStreakGain
+            input.readMessage(disableLosingStreakGain);
+            bitField0_ |= 0x00020000;
+            tag = input.readTag();
+            if (tag != 154) {
+              break;
+            }
+          }
+          case 154: {
+            // gainInterestDouble
+            input.readMessage(gainInterestDouble);
+            bitField0_ |= 0x00040000;
             tag = input.readTag();
             if (tag != 16378) {
               break;
@@ -31787,7 +44254,7 @@ public final class PublicSoldier {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000100;
+            bitField0_ |= 0x00080000;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -31826,15 +44293,48 @@ public final class PublicSoldier {
         output.writeMessage(FieldNames.cardReRoll, cardReRoll);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeMessage(FieldNames.nodeTypeModify, nodeTypeModify);
+        output.writeMessage(FieldNames.unlockEquipmentSystem, unlockEquipmentSystem);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeMessage(FieldNames.clientAttr, clientAttr);
+        output.writeMessage(FieldNames.nodeTypeModify, nodeTypeModify);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        output.writeMessage(FieldNames.diceAddPoint, diceAddPoint);
+        output.writeMessage(FieldNames.clientAttr, clientAttr);
       }
       if ((bitField0_ & 0x00000100) != 0) {
+        output.writeMessage(FieldNames.diceAddPoint, diceAddPoint);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
+        output.writeMessage(FieldNames.gainRandomChessByCostAndOnShopUpgrade, gainRandomChessByCostAndOnShopUpgrade);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        output.writeMessage(FieldNames.shopRandomRarityPropDouble, shopRandomRarityPropDouble);
+      }
+      if ((bitField0_ & 0x00000800) != 0) {
+        output.writeMessage(FieldNames.rollDiceGreatSuccessExtraReward, rollDiceGreatSuccessExtraReward);
+      }
+      if ((bitField0_ & 0x00001000) != 0) {
+        output.writeMessage(FieldNames.nodesPassedAtLevelGainCoin, nodesPassedAtLevelGainCoin);
+      }
+      if ((bitField0_ & 0x00002000) != 0) {
+        output.writeMessage(FieldNames.disableBaseCoinGain, disableBaseCoinGain);
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
+        output.writeMessage(FieldNames.disableBaseExpGain, disableBaseExpGain);
+      }
+      if ((bitField0_ & 0x00008000) != 0) {
+        output.writeMessage(FieldNames.disableInterestGain, disableInterestGain);
+      }
+      if ((bitField0_ & 0x00010000) != 0) {
+        output.writeMessage(FieldNames.disableWinningStreakGain, disableWinningStreakGain);
+      }
+      if ((bitField0_ & 0x00020000) != 0) {
+        output.writeMessage(FieldNames.disableLosingStreakGain, disableLosingStreakGain);
+      }
+      if ((bitField0_ & 0x00040000) != 0) {
+        output.writeMessage(FieldNames.gainInterestDouble, gainInterestDouble);
+      }
+      if ((bitField0_ & 0x00080000) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       output.endObject();
@@ -31902,11 +44402,22 @@ public final class PublicSoldier {
             }
             break;
           }
+          case 433035609: {
+            if (input.isAtField(FieldNames.unlockEquipmentSystem)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(unlockEquipmentSystem);
+                bitField0_ |= 0x00000020;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case 326982742: {
             if (input.isAtField(FieldNames.nodeTypeModify)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(nodeTypeModify);
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000040;
               }
             } else {
               input.skipUnknownField();
@@ -31917,7 +44428,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.clientAttr)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(clientAttr);
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000080;
               }
             } else {
               input.skipUnknownField();
@@ -31928,7 +44439,117 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.diceAddPoint)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(diceAddPoint);
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000100;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -487671886: {
+            if (input.isAtField(FieldNames.gainRandomChessByCostAndOnShopUpgrade)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(gainRandomChessByCostAndOnShopUpgrade);
+                bitField0_ |= 0x00000200;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -284710216: {
+            if (input.isAtField(FieldNames.shopRandomRarityPropDouble)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(shopRandomRarityPropDouble);
+                bitField0_ |= 0x00000400;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -266578363: {
+            if (input.isAtField(FieldNames.rollDiceGreatSuccessExtraReward)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(rollDiceGreatSuccessExtraReward);
+                bitField0_ |= 0x00000800;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2132335680: {
+            if (input.isAtField(FieldNames.nodesPassedAtLevelGainCoin)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(nodesPassedAtLevelGainCoin);
+                bitField0_ |= 0x00001000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 981330569: {
+            if (input.isAtField(FieldNames.disableBaseCoinGain)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(disableBaseCoinGain);
+                bitField0_ |= 0x00002000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1792558915: {
+            if (input.isAtField(FieldNames.disableBaseExpGain)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(disableBaseExpGain);
+                bitField0_ |= 0x00004000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 117302449: {
+            if (input.isAtField(FieldNames.disableInterestGain)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(disableInterestGain);
+                bitField0_ |= 0x00008000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1642040549: {
+            if (input.isAtField(FieldNames.disableWinningStreakGain)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(disableWinningStreakGain);
+                bitField0_ |= 0x00010000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1752846135: {
+            if (input.isAtField(FieldNames.disableLosingStreakGain)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(disableLosingStreakGain);
+                bitField0_ |= 0x00020000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1178742502: {
+            if (input.isAtField(FieldNames.gainInterestDouble)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(gainInterestDouble);
+                bitField0_ |= 0x00040000;
               }
             } else {
               input.skipUnknownField();
@@ -31939,7 +44560,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00080000;
               }
             } else {
               input.skipUnknownField();
@@ -32009,11 +44630,33 @@ public final class PublicSoldier {
 
       static final FieldName cardReRoll = FieldName.forField("CardReRoll");
 
+      static final FieldName unlockEquipmentSystem = FieldName.forField("UnlockEquipmentSystem");
+
       static final FieldName nodeTypeModify = FieldName.forField("NodeTypeModify");
 
       static final FieldName clientAttr = FieldName.forField("ClientAttr");
 
       static final FieldName diceAddPoint = FieldName.forField("DiceAddPoint");
+
+      static final FieldName gainRandomChessByCostAndOnShopUpgrade = FieldName.forField("GainRandomChessByCostAndOnShopUpgrade");
+
+      static final FieldName shopRandomRarityPropDouble = FieldName.forField("ShopRandomRarityPropDouble");
+
+      static final FieldName rollDiceGreatSuccessExtraReward = FieldName.forField("RollDiceGreatSuccessExtraReward");
+
+      static final FieldName nodesPassedAtLevelGainCoin = FieldName.forField("NodesPassedAtLevelGainCoin");
+
+      static final FieldName disableBaseCoinGain = FieldName.forField("DisableBaseCoinGain");
+
+      static final FieldName disableBaseExpGain = FieldName.forField("DisableBaseExpGain");
+
+      static final FieldName disableInterestGain = FieldName.forField("DisableInterestGain");
+
+      static final FieldName disableWinningStreakGain = FieldName.forField("DisableWinningStreakGain");
+
+      static final FieldName disableLosingStreakGain = FieldName.forField("DisableLosingStreakGain");
+
+      static final FieldName gainInterestDouble = FieldName.forField("GainInterestDouble");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
     }
@@ -40786,6 +53429,6036 @@ public final class PublicSoldier {
   }
 
   /**
+   * Protobuf type {@code SoldierEffectUnlockEquipmentSystem}
+   */
+  public static final class SoldierEffectUnlockEquipmentSystem extends ProtoMessage<SoldierEffectUnlockEquipmentSystem> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bool UnlockEquipmentSystem = 1;</code>
+     */
+    private boolean unlockEquipmentSystem;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectUnlockEquipmentSystem() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectUnlockEquipmentSystem}
+     */
+    public static SoldierEffectUnlockEquipmentSystem newInstance() {
+      return new SoldierEffectUnlockEquipmentSystem();
+    }
+
+    /**
+     * <code>optional bool UnlockEquipmentSystem = 1;</code>
+     * @return whether the unlockEquipmentSystem field is set
+     */
+    public boolean hasUnlockEquipmentSystem() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bool UnlockEquipmentSystem = 1;</code>
+     * @return this
+     */
+    public SoldierEffectUnlockEquipmentSystem clearUnlockEquipmentSystem() {
+      bitField0_ &= ~0x00000001;
+      unlockEquipmentSystem = false;
+      return this;
+    }
+
+    /**
+     * <code>optional bool UnlockEquipmentSystem = 1;</code>
+     * @return the unlockEquipmentSystem
+     */
+    public boolean getUnlockEquipmentSystem() {
+      return unlockEquipmentSystem;
+    }
+
+    /**
+     * <code>optional bool UnlockEquipmentSystem = 1;</code>
+     * @param value the unlockEquipmentSystem to set
+     * @return this
+     */
+    public SoldierEffectUnlockEquipmentSystem setUnlockEquipmentSystem(final boolean value) {
+      bitField0_ |= 0x00000001;
+      unlockEquipmentSystem = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectUnlockEquipmentSystem clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectUnlockEquipmentSystem addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectUnlockEquipmentSystem addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectUnlockEquipmentSystem setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectUnlockEquipmentSystem copyFrom(
+        final SoldierEffectUnlockEquipmentSystem other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        unlockEquipmentSystem = other.unlockEquipmentSystem;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectUnlockEquipmentSystem mergeFrom(
+        final SoldierEffectUnlockEquipmentSystem other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasUnlockEquipmentSystem()) {
+        setUnlockEquipmentSystem(other.unlockEquipmentSystem);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectUnlockEquipmentSystem clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      unlockEquipmentSystem = false;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectUnlockEquipmentSystem clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectUnlockEquipmentSystem)) {
+        return false;
+      }
+      SoldierEffectUnlockEquipmentSystem other = (SoldierEffectUnlockEquipmentSystem) o;
+      return bitField0_ == other.bitField0_
+        && (!hasUnlockEquipmentSystem() || unlockEquipmentSystem == other.unlockEquipmentSystem)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeBoolNoTag(unlockEquipmentSystem);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2;
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectUnlockEquipmentSystem mergeFrom(final ProtoSource input) throws
+        IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // unlockEquipmentSystem
+            unlockEquipmentSystem = input.readBool();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBool(FieldNames.unlockEquipmentSystem, unlockEquipmentSystem);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectUnlockEquipmentSystem mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 433035609: {
+            if (input.isAtField(FieldNames.unlockEquipmentSystem)) {
+              if (!input.trySkipNullValue()) {
+                unlockEquipmentSystem = input.readBool();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectUnlockEquipmentSystem clone() {
+      return new SoldierEffectUnlockEquipmentSystem().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectUnlockEquipmentSystem parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectUnlockEquipmentSystem(), data).checkInitialized();
+    }
+
+    public static SoldierEffectUnlockEquipmentSystem parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectUnlockEquipmentSystem(), input).checkInitialized();
+    }
+
+    public static SoldierEffectUnlockEquipmentSystem parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectUnlockEquipmentSystem(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectUnlockEquipmentSystem messages
+     */
+    public static MessageFactory<SoldierEffectUnlockEquipmentSystem> getFactory() {
+      return SoldierEffectUnlockEquipmentSystemFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectUnlockEquipmentSystemFactory implements MessageFactory<SoldierEffectUnlockEquipmentSystem> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectUnlockEquipmentSystem create() {
+        return SoldierEffectUnlockEquipmentSystem.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName unlockEquipmentSystem = FieldName.forField("UnlockEquipmentSystem");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectDisableBaseCoinGain}
+   */
+  public static final class SoldierEffectDisableBaseCoinGain extends ProtoMessage<SoldierEffectDisableBaseCoinGain> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bool DisableBaseCoinGain = 1;</code>
+     */
+    private boolean disableBaseCoinGain;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectDisableBaseCoinGain() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectDisableBaseCoinGain}
+     */
+    public static SoldierEffectDisableBaseCoinGain newInstance() {
+      return new SoldierEffectDisableBaseCoinGain();
+    }
+
+    /**
+     * <code>optional bool DisableBaseCoinGain = 1;</code>
+     * @return whether the disableBaseCoinGain field is set
+     */
+    public boolean hasDisableBaseCoinGain() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bool DisableBaseCoinGain = 1;</code>
+     * @return this
+     */
+    public SoldierEffectDisableBaseCoinGain clearDisableBaseCoinGain() {
+      bitField0_ &= ~0x00000001;
+      disableBaseCoinGain = false;
+      return this;
+    }
+
+    /**
+     * <code>optional bool DisableBaseCoinGain = 1;</code>
+     * @return the disableBaseCoinGain
+     */
+    public boolean getDisableBaseCoinGain() {
+      return disableBaseCoinGain;
+    }
+
+    /**
+     * <code>optional bool DisableBaseCoinGain = 1;</code>
+     * @param value the disableBaseCoinGain to set
+     * @return this
+     */
+    public SoldierEffectDisableBaseCoinGain setDisableBaseCoinGain(final boolean value) {
+      bitField0_ |= 0x00000001;
+      disableBaseCoinGain = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectDisableBaseCoinGain clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectDisableBaseCoinGain addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectDisableBaseCoinGain addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectDisableBaseCoinGain setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableBaseCoinGain copyFrom(final SoldierEffectDisableBaseCoinGain other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        disableBaseCoinGain = other.disableBaseCoinGain;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableBaseCoinGain mergeFrom(
+        final SoldierEffectDisableBaseCoinGain other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasDisableBaseCoinGain()) {
+        setDisableBaseCoinGain(other.disableBaseCoinGain);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableBaseCoinGain clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      disableBaseCoinGain = false;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableBaseCoinGain clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectDisableBaseCoinGain)) {
+        return false;
+      }
+      SoldierEffectDisableBaseCoinGain other = (SoldierEffectDisableBaseCoinGain) o;
+      return bitField0_ == other.bitField0_
+        && (!hasDisableBaseCoinGain() || disableBaseCoinGain == other.disableBaseCoinGain)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeBoolNoTag(disableBaseCoinGain);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2;
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectDisableBaseCoinGain mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // disableBaseCoinGain
+            disableBaseCoinGain = input.readBool();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBool(FieldNames.disableBaseCoinGain, disableBaseCoinGain);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectDisableBaseCoinGain mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 981330569: {
+            if (input.isAtField(FieldNames.disableBaseCoinGain)) {
+              if (!input.trySkipNullValue()) {
+                disableBaseCoinGain = input.readBool();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableBaseCoinGain clone() {
+      return new SoldierEffectDisableBaseCoinGain().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectDisableBaseCoinGain parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableBaseCoinGain(), data).checkInitialized();
+    }
+
+    public static SoldierEffectDisableBaseCoinGain parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableBaseCoinGain(), input).checkInitialized();
+    }
+
+    public static SoldierEffectDisableBaseCoinGain parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableBaseCoinGain(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectDisableBaseCoinGain messages
+     */
+    public static MessageFactory<SoldierEffectDisableBaseCoinGain> getFactory() {
+      return SoldierEffectDisableBaseCoinGainFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectDisableBaseCoinGainFactory implements MessageFactory<SoldierEffectDisableBaseCoinGain> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectDisableBaseCoinGain create() {
+        return SoldierEffectDisableBaseCoinGain.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName disableBaseCoinGain = FieldName.forField("DisableBaseCoinGain");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectDisableBaseExpGain}
+   */
+  public static final class SoldierEffectDisableBaseExpGain extends ProtoMessage<SoldierEffectDisableBaseExpGain> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bool DisableBaseExpGain = 1;</code>
+     */
+    private boolean disableBaseExpGain;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectDisableBaseExpGain() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectDisableBaseExpGain}
+     */
+    public static SoldierEffectDisableBaseExpGain newInstance() {
+      return new SoldierEffectDisableBaseExpGain();
+    }
+
+    /**
+     * <code>optional bool DisableBaseExpGain = 1;</code>
+     * @return whether the disableBaseExpGain field is set
+     */
+    public boolean hasDisableBaseExpGain() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bool DisableBaseExpGain = 1;</code>
+     * @return this
+     */
+    public SoldierEffectDisableBaseExpGain clearDisableBaseExpGain() {
+      bitField0_ &= ~0x00000001;
+      disableBaseExpGain = false;
+      return this;
+    }
+
+    /**
+     * <code>optional bool DisableBaseExpGain = 1;</code>
+     * @return the disableBaseExpGain
+     */
+    public boolean getDisableBaseExpGain() {
+      return disableBaseExpGain;
+    }
+
+    /**
+     * <code>optional bool DisableBaseExpGain = 1;</code>
+     * @param value the disableBaseExpGain to set
+     * @return this
+     */
+    public SoldierEffectDisableBaseExpGain setDisableBaseExpGain(final boolean value) {
+      bitField0_ |= 0x00000001;
+      disableBaseExpGain = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectDisableBaseExpGain clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectDisableBaseExpGain addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectDisableBaseExpGain addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectDisableBaseExpGain setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableBaseExpGain copyFrom(final SoldierEffectDisableBaseExpGain other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        disableBaseExpGain = other.disableBaseExpGain;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableBaseExpGain mergeFrom(final SoldierEffectDisableBaseExpGain other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasDisableBaseExpGain()) {
+        setDisableBaseExpGain(other.disableBaseExpGain);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableBaseExpGain clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      disableBaseExpGain = false;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableBaseExpGain clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectDisableBaseExpGain)) {
+        return false;
+      }
+      SoldierEffectDisableBaseExpGain other = (SoldierEffectDisableBaseExpGain) o;
+      return bitField0_ == other.bitField0_
+        && (!hasDisableBaseExpGain() || disableBaseExpGain == other.disableBaseExpGain)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeBoolNoTag(disableBaseExpGain);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2;
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectDisableBaseExpGain mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // disableBaseExpGain
+            disableBaseExpGain = input.readBool();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBool(FieldNames.disableBaseExpGain, disableBaseExpGain);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectDisableBaseExpGain mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 1792558915: {
+            if (input.isAtField(FieldNames.disableBaseExpGain)) {
+              if (!input.trySkipNullValue()) {
+                disableBaseExpGain = input.readBool();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableBaseExpGain clone() {
+      return new SoldierEffectDisableBaseExpGain().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectDisableBaseExpGain parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableBaseExpGain(), data).checkInitialized();
+    }
+
+    public static SoldierEffectDisableBaseExpGain parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableBaseExpGain(), input).checkInitialized();
+    }
+
+    public static SoldierEffectDisableBaseExpGain parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableBaseExpGain(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectDisableBaseExpGain messages
+     */
+    public static MessageFactory<SoldierEffectDisableBaseExpGain> getFactory() {
+      return SoldierEffectDisableBaseExpGainFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectDisableBaseExpGainFactory implements MessageFactory<SoldierEffectDisableBaseExpGain> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectDisableBaseExpGain create() {
+        return SoldierEffectDisableBaseExpGain.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName disableBaseExpGain = FieldName.forField("DisableBaseExpGain");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectDisableInterestGain}
+   */
+  public static final class SoldierEffectDisableInterestGain extends ProtoMessage<SoldierEffectDisableInterestGain> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bool DisableInterestGain = 1;</code>
+     */
+    private boolean disableInterestGain;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectDisableInterestGain() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectDisableInterestGain}
+     */
+    public static SoldierEffectDisableInterestGain newInstance() {
+      return new SoldierEffectDisableInterestGain();
+    }
+
+    /**
+     * <code>optional bool DisableInterestGain = 1;</code>
+     * @return whether the disableInterestGain field is set
+     */
+    public boolean hasDisableInterestGain() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bool DisableInterestGain = 1;</code>
+     * @return this
+     */
+    public SoldierEffectDisableInterestGain clearDisableInterestGain() {
+      bitField0_ &= ~0x00000001;
+      disableInterestGain = false;
+      return this;
+    }
+
+    /**
+     * <code>optional bool DisableInterestGain = 1;</code>
+     * @return the disableInterestGain
+     */
+    public boolean getDisableInterestGain() {
+      return disableInterestGain;
+    }
+
+    /**
+     * <code>optional bool DisableInterestGain = 1;</code>
+     * @param value the disableInterestGain to set
+     * @return this
+     */
+    public SoldierEffectDisableInterestGain setDisableInterestGain(final boolean value) {
+      bitField0_ |= 0x00000001;
+      disableInterestGain = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectDisableInterestGain clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectDisableInterestGain addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectDisableInterestGain addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectDisableInterestGain setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableInterestGain copyFrom(final SoldierEffectDisableInterestGain other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        disableInterestGain = other.disableInterestGain;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableInterestGain mergeFrom(
+        final SoldierEffectDisableInterestGain other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasDisableInterestGain()) {
+        setDisableInterestGain(other.disableInterestGain);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableInterestGain clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      disableInterestGain = false;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableInterestGain clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectDisableInterestGain)) {
+        return false;
+      }
+      SoldierEffectDisableInterestGain other = (SoldierEffectDisableInterestGain) o;
+      return bitField0_ == other.bitField0_
+        && (!hasDisableInterestGain() || disableInterestGain == other.disableInterestGain)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeBoolNoTag(disableInterestGain);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2;
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectDisableInterestGain mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // disableInterestGain
+            disableInterestGain = input.readBool();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBool(FieldNames.disableInterestGain, disableInterestGain);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectDisableInterestGain mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 117302449: {
+            if (input.isAtField(FieldNames.disableInterestGain)) {
+              if (!input.trySkipNullValue()) {
+                disableInterestGain = input.readBool();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableInterestGain clone() {
+      return new SoldierEffectDisableInterestGain().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectDisableInterestGain parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableInterestGain(), data).checkInitialized();
+    }
+
+    public static SoldierEffectDisableInterestGain parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableInterestGain(), input).checkInitialized();
+    }
+
+    public static SoldierEffectDisableInterestGain parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableInterestGain(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectDisableInterestGain messages
+     */
+    public static MessageFactory<SoldierEffectDisableInterestGain> getFactory() {
+      return SoldierEffectDisableInterestGainFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectDisableInterestGainFactory implements MessageFactory<SoldierEffectDisableInterestGain> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectDisableInterestGain create() {
+        return SoldierEffectDisableInterestGain.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName disableInterestGain = FieldName.forField("DisableInterestGain");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectDisableWinningStreakGain}
+   */
+  public static final class SoldierEffectDisableWinningStreakGain extends ProtoMessage<SoldierEffectDisableWinningStreakGain> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bool DisableWinningStreakGain = 1;</code>
+     */
+    private boolean disableWinningStreakGain;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectDisableWinningStreakGain() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectDisableWinningStreakGain}
+     */
+    public static SoldierEffectDisableWinningStreakGain newInstance() {
+      return new SoldierEffectDisableWinningStreakGain();
+    }
+
+    /**
+     * <code>optional bool DisableWinningStreakGain = 1;</code>
+     * @return whether the disableWinningStreakGain field is set
+     */
+    public boolean hasDisableWinningStreakGain() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bool DisableWinningStreakGain = 1;</code>
+     * @return this
+     */
+    public SoldierEffectDisableWinningStreakGain clearDisableWinningStreakGain() {
+      bitField0_ &= ~0x00000001;
+      disableWinningStreakGain = false;
+      return this;
+    }
+
+    /**
+     * <code>optional bool DisableWinningStreakGain = 1;</code>
+     * @return the disableWinningStreakGain
+     */
+    public boolean getDisableWinningStreakGain() {
+      return disableWinningStreakGain;
+    }
+
+    /**
+     * <code>optional bool DisableWinningStreakGain = 1;</code>
+     * @param value the disableWinningStreakGain to set
+     * @return this
+     */
+    public SoldierEffectDisableWinningStreakGain setDisableWinningStreakGain(final boolean value) {
+      bitField0_ |= 0x00000001;
+      disableWinningStreakGain = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectDisableWinningStreakGain clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectDisableWinningStreakGain addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectDisableWinningStreakGain addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectDisableWinningStreakGain setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableWinningStreakGain copyFrom(
+        final SoldierEffectDisableWinningStreakGain other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        disableWinningStreakGain = other.disableWinningStreakGain;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableWinningStreakGain mergeFrom(
+        final SoldierEffectDisableWinningStreakGain other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasDisableWinningStreakGain()) {
+        setDisableWinningStreakGain(other.disableWinningStreakGain);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableWinningStreakGain clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      disableWinningStreakGain = false;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableWinningStreakGain clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectDisableWinningStreakGain)) {
+        return false;
+      }
+      SoldierEffectDisableWinningStreakGain other = (SoldierEffectDisableWinningStreakGain) o;
+      return bitField0_ == other.bitField0_
+        && (!hasDisableWinningStreakGain() || disableWinningStreakGain == other.disableWinningStreakGain)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeBoolNoTag(disableWinningStreakGain);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2;
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectDisableWinningStreakGain mergeFrom(final ProtoSource input) throws
+        IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // disableWinningStreakGain
+            disableWinningStreakGain = input.readBool();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBool(FieldNames.disableWinningStreakGain, disableWinningStreakGain);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectDisableWinningStreakGain mergeFrom(final JsonSource input) throws
+        IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 1642040549: {
+            if (input.isAtField(FieldNames.disableWinningStreakGain)) {
+              if (!input.trySkipNullValue()) {
+                disableWinningStreakGain = input.readBool();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableWinningStreakGain clone() {
+      return new SoldierEffectDisableWinningStreakGain().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectDisableWinningStreakGain parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableWinningStreakGain(), data).checkInitialized();
+    }
+
+    public static SoldierEffectDisableWinningStreakGain parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableWinningStreakGain(), input).checkInitialized();
+    }
+
+    public static SoldierEffectDisableWinningStreakGain parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableWinningStreakGain(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectDisableWinningStreakGain messages
+     */
+    public static MessageFactory<SoldierEffectDisableWinningStreakGain> getFactory() {
+      return SoldierEffectDisableWinningStreakGainFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectDisableWinningStreakGainFactory implements MessageFactory<SoldierEffectDisableWinningStreakGain> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectDisableWinningStreakGain create() {
+        return SoldierEffectDisableWinningStreakGain.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName disableWinningStreakGain = FieldName.forField("DisableWinningStreakGain");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectDisableLosingStreakGain}
+   */
+  public static final class SoldierEffectDisableLosingStreakGain extends ProtoMessage<SoldierEffectDisableLosingStreakGain> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bool DisableLosingStreakGain = 1;</code>
+     */
+    private boolean disableLosingStreakGain;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectDisableLosingStreakGain() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectDisableLosingStreakGain}
+     */
+    public static SoldierEffectDisableLosingStreakGain newInstance() {
+      return new SoldierEffectDisableLosingStreakGain();
+    }
+
+    /**
+     * <code>optional bool DisableLosingStreakGain = 1;</code>
+     * @return whether the disableLosingStreakGain field is set
+     */
+    public boolean hasDisableLosingStreakGain() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bool DisableLosingStreakGain = 1;</code>
+     * @return this
+     */
+    public SoldierEffectDisableLosingStreakGain clearDisableLosingStreakGain() {
+      bitField0_ &= ~0x00000001;
+      disableLosingStreakGain = false;
+      return this;
+    }
+
+    /**
+     * <code>optional bool DisableLosingStreakGain = 1;</code>
+     * @return the disableLosingStreakGain
+     */
+    public boolean getDisableLosingStreakGain() {
+      return disableLosingStreakGain;
+    }
+
+    /**
+     * <code>optional bool DisableLosingStreakGain = 1;</code>
+     * @param value the disableLosingStreakGain to set
+     * @return this
+     */
+    public SoldierEffectDisableLosingStreakGain setDisableLosingStreakGain(final boolean value) {
+      bitField0_ |= 0x00000001;
+      disableLosingStreakGain = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectDisableLosingStreakGain clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectDisableLosingStreakGain addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectDisableLosingStreakGain addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectDisableLosingStreakGain setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableLosingStreakGain copyFrom(
+        final SoldierEffectDisableLosingStreakGain other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        disableLosingStreakGain = other.disableLosingStreakGain;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableLosingStreakGain mergeFrom(
+        final SoldierEffectDisableLosingStreakGain other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasDisableLosingStreakGain()) {
+        setDisableLosingStreakGain(other.disableLosingStreakGain);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableLosingStreakGain clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      disableLosingStreakGain = false;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableLosingStreakGain clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectDisableLosingStreakGain)) {
+        return false;
+      }
+      SoldierEffectDisableLosingStreakGain other = (SoldierEffectDisableLosingStreakGain) o;
+      return bitField0_ == other.bitField0_
+        && (!hasDisableLosingStreakGain() || disableLosingStreakGain == other.disableLosingStreakGain)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeBoolNoTag(disableLosingStreakGain);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2;
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectDisableLosingStreakGain mergeFrom(final ProtoSource input) throws
+        IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // disableLosingStreakGain
+            disableLosingStreakGain = input.readBool();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBool(FieldNames.disableLosingStreakGain, disableLosingStreakGain);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectDisableLosingStreakGain mergeFrom(final JsonSource input) throws
+        IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 1752846135: {
+            if (input.isAtField(FieldNames.disableLosingStreakGain)) {
+              if (!input.trySkipNullValue()) {
+                disableLosingStreakGain = input.readBool();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDisableLosingStreakGain clone() {
+      return new SoldierEffectDisableLosingStreakGain().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectDisableLosingStreakGain parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableLosingStreakGain(), data).checkInitialized();
+    }
+
+    public static SoldierEffectDisableLosingStreakGain parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableLosingStreakGain(), input).checkInitialized();
+    }
+
+    public static SoldierEffectDisableLosingStreakGain parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDisableLosingStreakGain(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectDisableLosingStreakGain messages
+     */
+    public static MessageFactory<SoldierEffectDisableLosingStreakGain> getFactory() {
+      return SoldierEffectDisableLosingStreakGainFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectDisableLosingStreakGainFactory implements MessageFactory<SoldierEffectDisableLosingStreakGain> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectDisableLosingStreakGain create() {
+        return SoldierEffectDisableLosingStreakGain.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName disableLosingStreakGain = FieldName.forField("DisableLosingStreakGain");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectDuplicateFirstPurchaseChessAtNode}
+   */
+  public static final class SoldierEffectDuplicateFirstPurchaseChessAtNode extends ProtoMessage<SoldierEffectDuplicateFirstPurchaseChessAtNode> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bool DuplicateFirstPurchaseChessAtNode = 1;</code>
+     */
+    private boolean duplicateFirstPurchaseChessAtNode;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectDuplicateFirstPurchaseChessAtNode() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectDuplicateFirstPurchaseChessAtNode}
+     */
+    public static SoldierEffectDuplicateFirstPurchaseChessAtNode newInstance() {
+      return new SoldierEffectDuplicateFirstPurchaseChessAtNode();
+    }
+
+    /**
+     * <code>optional bool DuplicateFirstPurchaseChessAtNode = 1;</code>
+     * @return whether the duplicateFirstPurchaseChessAtNode field is set
+     */
+    public boolean hasDuplicateFirstPurchaseChessAtNode() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bool DuplicateFirstPurchaseChessAtNode = 1;</code>
+     * @return this
+     */
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode clearDuplicateFirstPurchaseChessAtNode() {
+      bitField0_ &= ~0x00000001;
+      duplicateFirstPurchaseChessAtNode = false;
+      return this;
+    }
+
+    /**
+     * <code>optional bool DuplicateFirstPurchaseChessAtNode = 1;</code>
+     * @return the duplicateFirstPurchaseChessAtNode
+     */
+    public boolean getDuplicateFirstPurchaseChessAtNode() {
+      return duplicateFirstPurchaseChessAtNode;
+    }
+
+    /**
+     * <code>optional bool DuplicateFirstPurchaseChessAtNode = 1;</code>
+     * @param value the duplicateFirstPurchaseChessAtNode to set
+     * @return this
+     */
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode setDuplicateFirstPurchaseChessAtNode(
+        final boolean value) {
+      bitField0_ |= 0x00000001;
+      duplicateFirstPurchaseChessAtNode = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode copyFrom(
+        final SoldierEffectDuplicateFirstPurchaseChessAtNode other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        duplicateFirstPurchaseChessAtNode = other.duplicateFirstPurchaseChessAtNode;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode mergeFrom(
+        final SoldierEffectDuplicateFirstPurchaseChessAtNode other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasDuplicateFirstPurchaseChessAtNode()) {
+        setDuplicateFirstPurchaseChessAtNode(other.duplicateFirstPurchaseChessAtNode);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      duplicateFirstPurchaseChessAtNode = false;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectDuplicateFirstPurchaseChessAtNode)) {
+        return false;
+      }
+      SoldierEffectDuplicateFirstPurchaseChessAtNode other = (SoldierEffectDuplicateFirstPurchaseChessAtNode) o;
+      return bitField0_ == other.bitField0_
+        && (!hasDuplicateFirstPurchaseChessAtNode() || duplicateFirstPurchaseChessAtNode == other.duplicateFirstPurchaseChessAtNode)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeBoolNoTag(duplicateFirstPurchaseChessAtNode);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2;
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode mergeFrom(final ProtoSource input) throws
+        IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // duplicateFirstPurchaseChessAtNode
+            duplicateFirstPurchaseChessAtNode = input.readBool();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBool(FieldNames.duplicateFirstPurchaseChessAtNode, duplicateFirstPurchaseChessAtNode);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode mergeFrom(final JsonSource input) throws
+        IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -586092689: {
+            if (input.isAtField(FieldNames.duplicateFirstPurchaseChessAtNode)) {
+              if (!input.trySkipNullValue()) {
+                duplicateFirstPurchaseChessAtNode = input.readBool();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectDuplicateFirstPurchaseChessAtNode clone() {
+      return new SoldierEffectDuplicateFirstPurchaseChessAtNode().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectDuplicateFirstPurchaseChessAtNode parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDuplicateFirstPurchaseChessAtNode(), data).checkInitialized();
+    }
+
+    public static SoldierEffectDuplicateFirstPurchaseChessAtNode parseFrom(final ProtoSource input)
+        throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDuplicateFirstPurchaseChessAtNode(), input).checkInitialized();
+    }
+
+    public static SoldierEffectDuplicateFirstPurchaseChessAtNode parseFrom(final JsonSource input)
+        throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectDuplicateFirstPurchaseChessAtNode(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectDuplicateFirstPurchaseChessAtNode messages
+     */
+    public static MessageFactory<SoldierEffectDuplicateFirstPurchaseChessAtNode> getFactory() {
+      return SoldierEffectDuplicateFirstPurchaseChessAtNodeFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectDuplicateFirstPurchaseChessAtNodeFactory implements MessageFactory<SoldierEffectDuplicateFirstPurchaseChessAtNode> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectDuplicateFirstPurchaseChessAtNode create() {
+        return SoldierEffectDuplicateFirstPurchaseChessAtNode.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName duplicateFirstPurchaseChessAtNode = FieldName.forField("DuplicateFirstPurchaseChessAtNode");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectGainInterestDouble}
+   */
+  public static final class SoldierEffectGainInterestDouble extends ProtoMessage<SoldierEffectGainInterestDouble> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bool GainInterestDouble = 1;</code>
+     */
+    private boolean gainInterestDouble;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectGainInterestDouble() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectGainInterestDouble}
+     */
+    public static SoldierEffectGainInterestDouble newInstance() {
+      return new SoldierEffectGainInterestDouble();
+    }
+
+    /**
+     * <code>optional bool GainInterestDouble = 1;</code>
+     * @return whether the gainInterestDouble field is set
+     */
+    public boolean hasGainInterestDouble() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bool GainInterestDouble = 1;</code>
+     * @return this
+     */
+    public SoldierEffectGainInterestDouble clearGainInterestDouble() {
+      bitField0_ &= ~0x00000001;
+      gainInterestDouble = false;
+      return this;
+    }
+
+    /**
+     * <code>optional bool GainInterestDouble = 1;</code>
+     * @return the gainInterestDouble
+     */
+    public boolean getGainInterestDouble() {
+      return gainInterestDouble;
+    }
+
+    /**
+     * <code>optional bool GainInterestDouble = 1;</code>
+     * @param value the gainInterestDouble to set
+     * @return this
+     */
+    public SoldierEffectGainInterestDouble setGainInterestDouble(final boolean value) {
+      bitField0_ |= 0x00000001;
+      gainInterestDouble = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectGainInterestDouble clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectGainInterestDouble addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectGainInterestDouble addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectGainInterestDouble setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectGainInterestDouble copyFrom(final SoldierEffectGainInterestDouble other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        gainInterestDouble = other.gainInterestDouble;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectGainInterestDouble mergeFrom(final SoldierEffectGainInterestDouble other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasGainInterestDouble()) {
+        setGainInterestDouble(other.gainInterestDouble);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectGainInterestDouble clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      gainInterestDouble = false;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectGainInterestDouble clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectGainInterestDouble)) {
+        return false;
+      }
+      SoldierEffectGainInterestDouble other = (SoldierEffectGainInterestDouble) o;
+      return bitField0_ == other.bitField0_
+        && (!hasGainInterestDouble() || gainInterestDouble == other.gainInterestDouble)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeBoolNoTag(gainInterestDouble);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2;
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectGainInterestDouble mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // gainInterestDouble
+            gainInterestDouble = input.readBool();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBool(FieldNames.gainInterestDouble, gainInterestDouble);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectGainInterestDouble mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -1178742502: {
+            if (input.isAtField(FieldNames.gainInterestDouble)) {
+              if (!input.trySkipNullValue()) {
+                gainInterestDouble = input.readBool();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectGainInterestDouble clone() {
+      return new SoldierEffectGainInterestDouble().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectGainInterestDouble parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectGainInterestDouble(), data).checkInitialized();
+    }
+
+    public static SoldierEffectGainInterestDouble parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectGainInterestDouble(), input).checkInitialized();
+    }
+
+    public static SoldierEffectGainInterestDouble parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectGainInterestDouble(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectGainInterestDouble messages
+     */
+    public static MessageFactory<SoldierEffectGainInterestDouble> getFactory() {
+      return SoldierEffectGainInterestDoubleFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectGainInterestDoubleFactory implements MessageFactory<SoldierEffectGainInterestDouble> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectGainInterestDouble create() {
+        return SoldierEffectGainInterestDouble.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName gainInterestDouble = FieldName.forField("GainInterestDouble");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectGainRandomChessByCostAndOnShopUpgrade}
+   */
+  public static final class SoldierEffectGainRandomChessByCostAndOnShopUpgrade extends ProtoMessage<SoldierEffectGainRandomChessByCostAndOnShopUpgrade> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 ChessTid = 2;</code>
+     */
+    private int chessTid;
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     */
+    private int status;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectGainRandomChessByCostAndOnShopUpgrade() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectGainRandomChessByCostAndOnShopUpgrade}
+     */
+    public static SoldierEffectGainRandomChessByCostAndOnShopUpgrade newInstance() {
+      return new SoldierEffectGainRandomChessByCostAndOnShopUpgrade();
+    }
+
+    /**
+     * <code>optional uint32 ChessTid = 2;</code>
+     * @return whether the chessTid field is set
+     */
+    public boolean hasChessTid() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 ChessTid = 2;</code>
+     * @return this
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade clearChessTid() {
+      bitField0_ &= ~0x00000001;
+      chessTid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 ChessTid = 2;</code>
+     * @return the chessTid
+     */
+    public int getChessTid() {
+      return chessTid;
+    }
+
+    /**
+     * <code>optional uint32 ChessTid = 2;</code>
+     * @param value the chessTid to set
+     * @return this
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade setChessTid(final int value) {
+      bitField0_ |= 0x00000001;
+      chessTid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @return whether the status field is set
+     */
+    public boolean hasStatus() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @return this
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade clearStatus() {
+      bitField0_ &= ~0x00000002;
+      status = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @return the status
+     */
+    public SoldierEffectStatus getStatus() {
+      return SoldierEffectStatus.forNumber(status);
+    }
+
+    /**
+     * Gets the value of the internal enum store. The result is
+     * equivalent to {@link SoldierEffectGainRandomChessByCostAndOnShopUpgrade#getStatus()}.getNumber().
+     *
+     * @return numeric wire representation
+     */
+    public int getStatusValue() {
+      return status;
+    }
+
+    /**
+     * Sets the value of the internal enum store. This does not
+     * do any validity checks, so be sure to use appropriate value
+     * constants from {@link SoldierEffectStatus}. Setting an invalid value
+     * can cause {@link SoldierEffectGainRandomChessByCostAndOnShopUpgrade#getStatus()} to return null
+     *
+     * @param value the numeric wire value to set
+     * @return this
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade setStatusValue(final int value) {
+      bitField0_ |= 0x00000002;
+      status = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @param value the status to set
+     * @return this
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade setStatus(
+        final SoldierEffectStatus value) {
+      bitField0_ |= 0x00000002;
+      status = value.getNumber();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade addAllNextPackage(
+        final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade copyFrom(
+        final SoldierEffectGainRandomChessByCostAndOnShopUpgrade other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        chessTid = other.chessTid;
+        status = other.status;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade mergeFrom(
+        final SoldierEffectGainRandomChessByCostAndOnShopUpgrade other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasChessTid()) {
+        setChessTid(other.chessTid);
+      }
+      if (other.hasStatus()) {
+        setStatusValue(other.status);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      chessTid = 0;
+      status = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectGainRandomChessByCostAndOnShopUpgrade)) {
+        return false;
+      }
+      SoldierEffectGainRandomChessByCostAndOnShopUpgrade other = (SoldierEffectGainRandomChessByCostAndOnShopUpgrade) o;
+      return bitField0_ == other.bitField0_
+        && (!hasChessTid() || chessTid == other.chessTid)
+        && (!hasStatus() || status == other.status)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(chessTid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeEnumNoTag(status);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(chessTid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeEnumSizeNoTag(status);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade mergeFrom(final ProtoSource input)
+        throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16: {
+            // chessTid
+            chessTid = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 8) {
+              break;
+            }
+          }
+          case 8: {
+            // status
+            final int value = input.readInt32();
+            if (SoldierEffectStatus.forNumber(value) != null) {
+              status = value;
+              bitField0_ |= 0x00000002;
+            }
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.chessTid, chessTid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeEnum(FieldNames.status, status, SoldierEffectStatus.converter());
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade mergeFrom(final JsonSource input)
+        throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 1616536975: {
+            if (input.isAtField(FieldNames.chessTid)) {
+              if (!input.trySkipNullValue()) {
+                chessTid = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1808614382: {
+            if (input.isAtField(FieldNames.status)) {
+              if (!input.trySkipNullValue()) {
+                final SoldierEffectStatus value = input.readEnum(SoldierEffectStatus.converter());
+                if (value != null) {
+                  status = value.getNumber();
+                  bitField0_ |= 0x00000002;
+                } else {
+                  input.skipUnknownEnumValue();
+                }
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectGainRandomChessByCostAndOnShopUpgrade clone() {
+      return new SoldierEffectGainRandomChessByCostAndOnShopUpgrade().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectGainRandomChessByCostAndOnShopUpgrade parseFrom(final byte[] data)
+        throws InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectGainRandomChessByCostAndOnShopUpgrade(), data).checkInitialized();
+    }
+
+    public static SoldierEffectGainRandomChessByCostAndOnShopUpgrade parseFrom(
+        final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectGainRandomChessByCostAndOnShopUpgrade(), input).checkInitialized();
+    }
+
+    public static SoldierEffectGainRandomChessByCostAndOnShopUpgrade parseFrom(
+        final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectGainRandomChessByCostAndOnShopUpgrade(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectGainRandomChessByCostAndOnShopUpgrade messages
+     */
+    public static MessageFactory<SoldierEffectGainRandomChessByCostAndOnShopUpgrade> getFactory() {
+      return SoldierEffectGainRandomChessByCostAndOnShopUpgradeFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectGainRandomChessByCostAndOnShopUpgradeFactory implements MessageFactory<SoldierEffectGainRandomChessByCostAndOnShopUpgrade> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectGainRandomChessByCostAndOnShopUpgrade create() {
+        return SoldierEffectGainRandomChessByCostAndOnShopUpgrade.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName chessTid = FieldName.forField("ChessTid");
+
+      static final FieldName status = FieldName.forField("Status");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectRandomlySwapSpecificTypeEquipment}
+   */
+  public static final class SoldierEffectRandomlySwapSpecificTypeEquipment extends ProtoMessage<SoldierEffectRandomlySwapSpecificTypeEquipment> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .SoldierEquip SourceList = 1;</code>
+     */
+    private final RepeatedMessage<SoldierEquip> sourceList = RepeatedMessage.newEmptyInstance(SoldierEquip.getFactory());
+
+    /**
+     * <code>repeated .SoldierEquip ChangeList = 2;</code>
+     */
+    private final RepeatedMessage<SoldierEquip> changeList = RepeatedMessage.newEmptyInstance(SoldierEquip.getFactory());
+
+    private SoldierEffectRandomlySwapSpecificTypeEquipment() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectRandomlySwapSpecificTypeEquipment}
+     */
+    public static SoldierEffectRandomlySwapSpecificTypeEquipment newInstance() {
+      return new SoldierEffectRandomlySwapSpecificTypeEquipment();
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectRandomlySwapSpecificTypeEquipment clearNextPackage() {
+      bitField0_ &= ~0x00000001;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000001;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectRandomlySwapSpecificTypeEquipment addNextPackage(final byte value) {
+      bitField0_ |= 0x00000001;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectRandomlySwapSpecificTypeEquipment addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectRandomlySwapSpecificTypeEquipment setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip SourceList = 1;</code>
+     * @return whether the sourceList field is set
+     */
+    public boolean hasSourceList() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip SourceList = 1;</code>
+     * @return this
+     */
+    public SoldierEffectRandomlySwapSpecificTypeEquipment clearSourceList() {
+      bitField0_ &= ~0x00000002;
+      sourceList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip SourceList = 1;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableSourceList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierEquip> getSourceList() {
+      return sourceList;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip SourceList = 1;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierEquip> getMutableSourceList() {
+      bitField0_ |= 0x00000002;
+      return sourceList;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip SourceList = 1;</code>
+     * @param value the sourceList to add
+     * @return this
+     */
+    public SoldierEffectRandomlySwapSpecificTypeEquipment addSourceList(final SoldierEquip value) {
+      bitField0_ |= 0x00000002;
+      sourceList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip SourceList = 1;</code>
+     * @param values the sourceList to add
+     * @return this
+     */
+    public SoldierEffectRandomlySwapSpecificTypeEquipment addAllSourceList(
+        final SoldierEquip... values) {
+      bitField0_ |= 0x00000002;
+      sourceList.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip ChangeList = 2;</code>
+     * @return whether the changeList field is set
+     */
+    public boolean hasChangeList() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip ChangeList = 2;</code>
+     * @return this
+     */
+    public SoldierEffectRandomlySwapSpecificTypeEquipment clearChangeList() {
+      bitField0_ &= ~0x00000004;
+      changeList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip ChangeList = 2;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableChangeList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierEquip> getChangeList() {
+      return changeList;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip ChangeList = 2;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierEquip> getMutableChangeList() {
+      bitField0_ |= 0x00000004;
+      return changeList;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip ChangeList = 2;</code>
+     * @param value the changeList to add
+     * @return this
+     */
+    public SoldierEffectRandomlySwapSpecificTypeEquipment addChangeList(final SoldierEquip value) {
+      bitField0_ |= 0x00000004;
+      changeList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip ChangeList = 2;</code>
+     * @param values the changeList to add
+     * @return this
+     */
+    public SoldierEffectRandomlySwapSpecificTypeEquipment addAllChangeList(
+        final SoldierEquip... values) {
+      bitField0_ |= 0x00000004;
+      changeList.addAll(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectRandomlySwapSpecificTypeEquipment copyFrom(
+        final SoldierEffectRandomlySwapSpecificTypeEquipment other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        nextPackage.copyFrom(other.nextPackage);
+        sourceList.copyFrom(other.sourceList);
+        changeList.copyFrom(other.changeList);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectRandomlySwapSpecificTypeEquipment mergeFrom(
+        final SoldierEffectRandomlySwapSpecificTypeEquipment other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasSourceList()) {
+        getMutableSourceList().addAll(other.sourceList);
+      }
+      if (other.hasChangeList()) {
+        getMutableChangeList().addAll(other.changeList);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectRandomlySwapSpecificTypeEquipment clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      sourceList.clear();
+      changeList.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectRandomlySwapSpecificTypeEquipment clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      sourceList.clearQuick();
+      changeList.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectRandomlySwapSpecificTypeEquipment)) {
+        return false;
+      }
+      SoldierEffectRandomlySwapSpecificTypeEquipment other = (SoldierEffectRandomlySwapSpecificTypeEquipment) o;
+      return bitField0_ == other.bitField0_
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasSourceList() || sourceList.equals(other.sourceList))
+        && (!hasChangeList() || changeList.equals(other.changeList));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        for (int i = 0; i < sourceList.length(); i++) {
+          output.writeRawByte((byte) 10);
+          output.writeMessageNoTag(sourceList.get(i));
+        }
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        for (int i = 0; i < changeList.length(); i++) {
+          output.writeRawByte((byte) 18);
+          output.writeMessageNoTag(changeList.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += (1 * sourceList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(sourceList);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += (1 * changeList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(changeList);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectRandomlySwapSpecificTypeEquipment mergeFrom(final ProtoSource input) throws
+        IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 10) {
+              break;
+            }
+          }
+          case 10: {
+            // sourceList
+            tag = input.readRepeatedMessage(sourceList, tag);
+            bitField0_ |= 0x00000002;
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // changeList
+            tag = input.readRepeatedMessage(changeList, tag);
+            bitField0_ |= 0x00000004;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRepeatedMessage(FieldNames.sourceList, sourceList);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRepeatedMessage(FieldNames.changeList, changeList);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectRandomlySwapSpecificTypeEquipment mergeFrom(final JsonSource input) throws
+        IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 881779577: {
+            if (input.isAtField(FieldNames.sourceList)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(sourceList);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -138691442: {
+            if (input.isAtField(FieldNames.changeList)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(changeList);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectRandomlySwapSpecificTypeEquipment clone() {
+      return new SoldierEffectRandomlySwapSpecificTypeEquipment().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectRandomlySwapSpecificTypeEquipment parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectRandomlySwapSpecificTypeEquipment(), data).checkInitialized();
+    }
+
+    public static SoldierEffectRandomlySwapSpecificTypeEquipment parseFrom(final ProtoSource input)
+        throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectRandomlySwapSpecificTypeEquipment(), input).checkInitialized();
+    }
+
+    public static SoldierEffectRandomlySwapSpecificTypeEquipment parseFrom(final JsonSource input)
+        throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectRandomlySwapSpecificTypeEquipment(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectRandomlySwapSpecificTypeEquipment messages
+     */
+    public static MessageFactory<SoldierEffectRandomlySwapSpecificTypeEquipment> getFactory() {
+      return SoldierEffectRandomlySwapSpecificTypeEquipmentFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectRandomlySwapSpecificTypeEquipmentFactory implements MessageFactory<SoldierEffectRandomlySwapSpecificTypeEquipment> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectRandomlySwapSpecificTypeEquipment create() {
+        return SoldierEffectRandomlySwapSpecificTypeEquipment.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName sourceList = FieldName.forField("SourceList");
+
+      static final FieldName changeList = FieldName.forField("ChangeList");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectShopRandomRarityPropDouble}
+   */
+  public static final class SoldierEffectShopRandomRarityPropDouble extends ProtoMessage<SoldierEffectShopRandomRarityPropDouble> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Rarity = 2;</code>
+     */
+    private int rarity;
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     */
+    private int status;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectShopRandomRarityPropDouble() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectShopRandomRarityPropDouble}
+     */
+    public static SoldierEffectShopRandomRarityPropDouble newInstance() {
+      return new SoldierEffectShopRandomRarityPropDouble();
+    }
+
+    /**
+     * <code>optional uint32 Rarity = 2;</code>
+     * @return whether the rarity field is set
+     */
+    public boolean hasRarity() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Rarity = 2;</code>
+     * @return this
+     */
+    public SoldierEffectShopRandomRarityPropDouble clearRarity() {
+      bitField0_ &= ~0x00000001;
+      rarity = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Rarity = 2;</code>
+     * @return the rarity
+     */
+    public int getRarity() {
+      return rarity;
+    }
+
+    /**
+     * <code>optional uint32 Rarity = 2;</code>
+     * @param value the rarity to set
+     * @return this
+     */
+    public SoldierEffectShopRandomRarityPropDouble setRarity(final int value) {
+      bitField0_ |= 0x00000001;
+      rarity = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @return whether the status field is set
+     */
+    public boolean hasStatus() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @return this
+     */
+    public SoldierEffectShopRandomRarityPropDouble clearStatus() {
+      bitField0_ &= ~0x00000002;
+      status = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @return the status
+     */
+    public SoldierEffectStatus getStatus() {
+      return SoldierEffectStatus.forNumber(status);
+    }
+
+    /**
+     * Gets the value of the internal enum store. The result is
+     * equivalent to {@link SoldierEffectShopRandomRarityPropDouble#getStatus()}.getNumber().
+     *
+     * @return numeric wire representation
+     */
+    public int getStatusValue() {
+      return status;
+    }
+
+    /**
+     * Sets the value of the internal enum store. This does not
+     * do any validity checks, so be sure to use appropriate value
+     * constants from {@link SoldierEffectStatus}. Setting an invalid value
+     * can cause {@link SoldierEffectShopRandomRarityPropDouble#getStatus()} to return null
+     *
+     * @param value the numeric wire value to set
+     * @return this
+     */
+    public SoldierEffectShopRandomRarityPropDouble setStatusValue(final int value) {
+      bitField0_ |= 0x00000002;
+      status = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @param value the status to set
+     * @return this
+     */
+    public SoldierEffectShopRandomRarityPropDouble setStatus(final SoldierEffectStatus value) {
+      bitField0_ |= 0x00000002;
+      status = value.getNumber();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectShopRandomRarityPropDouble clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectShopRandomRarityPropDouble addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectShopRandomRarityPropDouble addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectShopRandomRarityPropDouble setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectShopRandomRarityPropDouble copyFrom(
+        final SoldierEffectShopRandomRarityPropDouble other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        rarity = other.rarity;
+        status = other.status;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectShopRandomRarityPropDouble mergeFrom(
+        final SoldierEffectShopRandomRarityPropDouble other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasRarity()) {
+        setRarity(other.rarity);
+      }
+      if (other.hasStatus()) {
+        setStatusValue(other.status);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectShopRandomRarityPropDouble clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      rarity = 0;
+      status = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectShopRandomRarityPropDouble clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectShopRandomRarityPropDouble)) {
+        return false;
+      }
+      SoldierEffectShopRandomRarityPropDouble other = (SoldierEffectShopRandomRarityPropDouble) o;
+      return bitField0_ == other.bitField0_
+        && (!hasRarity() || rarity == other.rarity)
+        && (!hasStatus() || status == other.status)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(rarity);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeEnumNoTag(status);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(rarity);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeEnumSizeNoTag(status);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectShopRandomRarityPropDouble mergeFrom(final ProtoSource input) throws
+        IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16: {
+            // rarity
+            rarity = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 8) {
+              break;
+            }
+          }
+          case 8: {
+            // status
+            final int value = input.readInt32();
+            if (SoldierEffectStatus.forNumber(value) != null) {
+              status = value;
+              bitField0_ |= 0x00000002;
+            }
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.rarity, rarity);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeEnum(FieldNames.status, status, SoldierEffectStatus.converter());
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectShopRandomRarityPropDouble mergeFrom(final JsonSource input) throws
+        IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -1854294581: {
+            if (input.isAtField(FieldNames.rarity)) {
+              if (!input.trySkipNullValue()) {
+                rarity = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1808614382: {
+            if (input.isAtField(FieldNames.status)) {
+              if (!input.trySkipNullValue()) {
+                final SoldierEffectStatus value = input.readEnum(SoldierEffectStatus.converter());
+                if (value != null) {
+                  status = value.getNumber();
+                  bitField0_ |= 0x00000002;
+                } else {
+                  input.skipUnknownEnumValue();
+                }
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectShopRandomRarityPropDouble clone() {
+      return new SoldierEffectShopRandomRarityPropDouble().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectShopRandomRarityPropDouble parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectShopRandomRarityPropDouble(), data).checkInitialized();
+    }
+
+    public static SoldierEffectShopRandomRarityPropDouble parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectShopRandomRarityPropDouble(), input).checkInitialized();
+    }
+
+    public static SoldierEffectShopRandomRarityPropDouble parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectShopRandomRarityPropDouble(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectShopRandomRarityPropDouble messages
+     */
+    public static MessageFactory<SoldierEffectShopRandomRarityPropDouble> getFactory() {
+      return SoldierEffectShopRandomRarityPropDoubleFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectShopRandomRarityPropDoubleFactory implements MessageFactory<SoldierEffectShopRandomRarityPropDouble> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectShopRandomRarityPropDouble create() {
+        return SoldierEffectShopRandomRarityPropDouble.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName rarity = FieldName.forField("Rarity");
+
+      static final FieldName status = FieldName.forField("Status");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectWinningStreakSet}
+   */
+  public static final class SoldierEffectWinningStreakSet extends ProtoMessage<SoldierEffectWinningStreakSet> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 WinningStreak = 1;</code>
+     */
+    private int winningStreak;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectWinningStreakSet() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectWinningStreakSet}
+     */
+    public static SoldierEffectWinningStreakSet newInstance() {
+      return new SoldierEffectWinningStreakSet();
+    }
+
+    /**
+     * <code>optional uint32 WinningStreak = 1;</code>
+     * @return whether the winningStreak field is set
+     */
+    public boolean hasWinningStreak() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 WinningStreak = 1;</code>
+     * @return this
+     */
+    public SoldierEffectWinningStreakSet clearWinningStreak() {
+      bitField0_ &= ~0x00000001;
+      winningStreak = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 WinningStreak = 1;</code>
+     * @return the winningStreak
+     */
+    public int getWinningStreak() {
+      return winningStreak;
+    }
+
+    /**
+     * <code>optional uint32 WinningStreak = 1;</code>
+     * @param value the winningStreak to set
+     * @return this
+     */
+    public SoldierEffectWinningStreakSet setWinningStreak(final int value) {
+      bitField0_ |= 0x00000001;
+      winningStreak = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectWinningStreakSet clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectWinningStreakSet addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectWinningStreakSet addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectWinningStreakSet setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectWinningStreakSet copyFrom(final SoldierEffectWinningStreakSet other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        winningStreak = other.winningStreak;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectWinningStreakSet mergeFrom(final SoldierEffectWinningStreakSet other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasWinningStreak()) {
+        setWinningStreak(other.winningStreak);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectWinningStreakSet clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      winningStreak = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectWinningStreakSet clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectWinningStreakSet)) {
+        return false;
+      }
+      SoldierEffectWinningStreakSet other = (SoldierEffectWinningStreakSet) o;
+      return bitField0_ == other.bitField0_
+        && (!hasWinningStreak() || winningStreak == other.winningStreak)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(winningStreak);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(winningStreak);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectWinningStreakSet mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // winningStreak
+            winningStreak = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.winningStreak, winningStreak);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectWinningStreakSet mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 2011584014: {
+            if (input.isAtField(FieldNames.winningStreak)) {
+              if (!input.trySkipNullValue()) {
+                winningStreak = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectWinningStreakSet clone() {
+      return new SoldierEffectWinningStreakSet().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectWinningStreakSet parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectWinningStreakSet(), data).checkInitialized();
+    }
+
+    public static SoldierEffectWinningStreakSet parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectWinningStreakSet(), input).checkInitialized();
+    }
+
+    public static SoldierEffectWinningStreakSet parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectWinningStreakSet(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectWinningStreakSet messages
+     */
+    public static MessageFactory<SoldierEffectWinningStreakSet> getFactory() {
+      return SoldierEffectWinningStreakSetFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectWinningStreakSetFactory implements MessageFactory<SoldierEffectWinningStreakSet> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectWinningStreakSet create() {
+        return SoldierEffectWinningStreakSet.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName winningStreak = FieldName.forField("WinningStreak");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectLosingStreakSet}
+   */
+  public static final class SoldierEffectLosingStreakSet extends ProtoMessage<SoldierEffectLosingStreakSet> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 LosingStreak = 2;</code>
+     */
+    private int losingStreak;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectLosingStreakSet() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectLosingStreakSet}
+     */
+    public static SoldierEffectLosingStreakSet newInstance() {
+      return new SoldierEffectLosingStreakSet();
+    }
+
+    /**
+     * <code>optional uint32 LosingStreak = 2;</code>
+     * @return whether the losingStreak field is set
+     */
+    public boolean hasLosingStreak() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 LosingStreak = 2;</code>
+     * @return this
+     */
+    public SoldierEffectLosingStreakSet clearLosingStreak() {
+      bitField0_ &= ~0x00000001;
+      losingStreak = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 LosingStreak = 2;</code>
+     * @return the losingStreak
+     */
+    public int getLosingStreak() {
+      return losingStreak;
+    }
+
+    /**
+     * <code>optional uint32 LosingStreak = 2;</code>
+     * @param value the losingStreak to set
+     * @return this
+     */
+    public SoldierEffectLosingStreakSet setLosingStreak(final int value) {
+      bitField0_ |= 0x00000001;
+      losingStreak = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectLosingStreakSet clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectLosingStreakSet addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectLosingStreakSet addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectLosingStreakSet setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectLosingStreakSet copyFrom(final SoldierEffectLosingStreakSet other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        losingStreak = other.losingStreak;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectLosingStreakSet mergeFrom(final SoldierEffectLosingStreakSet other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasLosingStreak()) {
+        setLosingStreak(other.losingStreak);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectLosingStreakSet clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      losingStreak = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectLosingStreakSet clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectLosingStreakSet)) {
+        return false;
+      }
+      SoldierEffectLosingStreakSet other = (SoldierEffectLosingStreakSet) o;
+      return bitField0_ == other.bitField0_
+        && (!hasLosingStreak() || losingStreak == other.losingStreak)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(losingStreak);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(losingStreak);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectLosingStreakSet mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16: {
+            // losingStreak
+            losingStreak = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.losingStreak, losingStreak);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectLosingStreakSet mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -460108592: {
+            if (input.isAtField(FieldNames.losingStreak)) {
+              if (!input.trySkipNullValue()) {
+                losingStreak = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectLosingStreakSet clone() {
+      return new SoldierEffectLosingStreakSet().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectLosingStreakSet parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectLosingStreakSet(), data).checkInitialized();
+    }
+
+    public static SoldierEffectLosingStreakSet parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectLosingStreakSet(), input).checkInitialized();
+    }
+
+    public static SoldierEffectLosingStreakSet parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectLosingStreakSet(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectLosingStreakSet messages
+     */
+    public static MessageFactory<SoldierEffectLosingStreakSet> getFactory() {
+      return SoldierEffectLosingStreakSetFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectLosingStreakSetFactory implements MessageFactory<SoldierEffectLosingStreakSet> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectLosingStreakSet create() {
+        return SoldierEffectLosingStreakSet.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName losingStreak = FieldName.forField("LosingStreak");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectRollDiceGreatSuccessExtraReward}
+   */
+  public static final class SoldierEffectRollDiceGreatSuccessExtraReward extends ProtoMessage<SoldierEffectRollDiceGreatSuccessExtraReward> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     */
+    private int status;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectRollDiceGreatSuccessExtraReward() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectRollDiceGreatSuccessExtraReward}
+     */
+    public static SoldierEffectRollDiceGreatSuccessExtraReward newInstance() {
+      return new SoldierEffectRollDiceGreatSuccessExtraReward();
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @return whether the status field is set
+     */
+    public boolean hasStatus() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @return this
+     */
+    public SoldierEffectRollDiceGreatSuccessExtraReward clearStatus() {
+      bitField0_ &= ~0x00000001;
+      status = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @return the status
+     */
+    public SoldierEffectStatus getStatus() {
+      return SoldierEffectStatus.forNumber(status);
+    }
+
+    /**
+     * Gets the value of the internal enum store. The result is
+     * equivalent to {@link SoldierEffectRollDiceGreatSuccessExtraReward#getStatus()}.getNumber().
+     *
+     * @return numeric wire representation
+     */
+    public int getStatusValue() {
+      return status;
+    }
+
+    /**
+     * Sets the value of the internal enum store. This does not
+     * do any validity checks, so be sure to use appropriate value
+     * constants from {@link SoldierEffectStatus}. Setting an invalid value
+     * can cause {@link SoldierEffectRollDiceGreatSuccessExtraReward#getStatus()} to return null
+     *
+     * @param value the numeric wire value to set
+     * @return this
+     */
+    public SoldierEffectRollDiceGreatSuccessExtraReward setStatusValue(final int value) {
+      bitField0_ |= 0x00000001;
+      status = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @param value the status to set
+     * @return this
+     */
+    public SoldierEffectRollDiceGreatSuccessExtraReward setStatus(final SoldierEffectStatus value) {
+      bitField0_ |= 0x00000001;
+      status = value.getNumber();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectRollDiceGreatSuccessExtraReward clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectRollDiceGreatSuccessExtraReward addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectRollDiceGreatSuccessExtraReward addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectRollDiceGreatSuccessExtraReward setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectRollDiceGreatSuccessExtraReward copyFrom(
+        final SoldierEffectRollDiceGreatSuccessExtraReward other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        status = other.status;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectRollDiceGreatSuccessExtraReward mergeFrom(
+        final SoldierEffectRollDiceGreatSuccessExtraReward other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasStatus()) {
+        setStatusValue(other.status);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectRollDiceGreatSuccessExtraReward clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      status = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectRollDiceGreatSuccessExtraReward clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectRollDiceGreatSuccessExtraReward)) {
+        return false;
+      }
+      SoldierEffectRollDiceGreatSuccessExtraReward other = (SoldierEffectRollDiceGreatSuccessExtraReward) o;
+      return bitField0_ == other.bitField0_
+        && (!hasStatus() || status == other.status)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeEnumNoTag(status);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeEnumSizeNoTag(status);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectRollDiceGreatSuccessExtraReward mergeFrom(final ProtoSource input) throws
+        IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // status
+            final int value = input.readInt32();
+            if (SoldierEffectStatus.forNumber(value) != null) {
+              status = value;
+              bitField0_ |= 0x00000001;
+            }
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeEnum(FieldNames.status, status, SoldierEffectStatus.converter());
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectRollDiceGreatSuccessExtraReward mergeFrom(final JsonSource input) throws
+        IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -1808614382: {
+            if (input.isAtField(FieldNames.status)) {
+              if (!input.trySkipNullValue()) {
+                final SoldierEffectStatus value = input.readEnum(SoldierEffectStatus.converter());
+                if (value != null) {
+                  status = value.getNumber();
+                  bitField0_ |= 0x00000001;
+                } else {
+                  input.skipUnknownEnumValue();
+                }
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectRollDiceGreatSuccessExtraReward clone() {
+      return new SoldierEffectRollDiceGreatSuccessExtraReward().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectRollDiceGreatSuccessExtraReward parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectRollDiceGreatSuccessExtraReward(), data).checkInitialized();
+    }
+
+    public static SoldierEffectRollDiceGreatSuccessExtraReward parseFrom(final ProtoSource input)
+        throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectRollDiceGreatSuccessExtraReward(), input).checkInitialized();
+    }
+
+    public static SoldierEffectRollDiceGreatSuccessExtraReward parseFrom(final JsonSource input)
+        throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectRollDiceGreatSuccessExtraReward(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectRollDiceGreatSuccessExtraReward messages
+     */
+    public static MessageFactory<SoldierEffectRollDiceGreatSuccessExtraReward> getFactory() {
+      return SoldierEffectRollDiceGreatSuccessExtraRewardFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectRollDiceGreatSuccessExtraRewardFactory implements MessageFactory<SoldierEffectRollDiceGreatSuccessExtraReward> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectRollDiceGreatSuccessExtraReward create() {
+        return SoldierEffectRollDiceGreatSuccessExtraReward.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName status = FieldName.forField("Status");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEffectNodesPassedAtLevelGainCoin}
+   */
+  public static final class SoldierEffectNodesPassedAtLevelGainCoin extends ProtoMessage<SoldierEffectNodesPassedAtLevelGainCoin> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     */
+    private int status;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierEffectNodesPassedAtLevelGainCoin() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEffectNodesPassedAtLevelGainCoin}
+     */
+    public static SoldierEffectNodesPassedAtLevelGainCoin newInstance() {
+      return new SoldierEffectNodesPassedAtLevelGainCoin();
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @return whether the status field is set
+     */
+    public boolean hasStatus() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @return this
+     */
+    public SoldierEffectNodesPassedAtLevelGainCoin clearStatus() {
+      bitField0_ &= ~0x00000001;
+      status = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @return the status
+     */
+    public SoldierEffectStatus getStatus() {
+      return SoldierEffectStatus.forNumber(status);
+    }
+
+    /**
+     * Gets the value of the internal enum store. The result is
+     * equivalent to {@link SoldierEffectNodesPassedAtLevelGainCoin#getStatus()}.getNumber().
+     *
+     * @return numeric wire representation
+     */
+    public int getStatusValue() {
+      return status;
+    }
+
+    /**
+     * Sets the value of the internal enum store. This does not
+     * do any validity checks, so be sure to use appropriate value
+     * constants from {@link SoldierEffectStatus}. Setting an invalid value
+     * can cause {@link SoldierEffectNodesPassedAtLevelGainCoin#getStatus()} to return null
+     *
+     * @param value the numeric wire value to set
+     * @return this
+     */
+    public SoldierEffectNodesPassedAtLevelGainCoin setStatusValue(final int value) {
+      bitField0_ |= 0x00000001;
+      status = value;
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEffectStatus Status = 1;</code>
+     * @param value the status to set
+     * @return this
+     */
+    public SoldierEffectNodesPassedAtLevelGainCoin setStatus(final SoldierEffectStatus value) {
+      bitField0_ |= 0x00000001;
+      status = value.getNumber();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEffectNodesPassedAtLevelGainCoin clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectNodesPassedAtLevelGainCoin addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEffectNodesPassedAtLevelGainCoin addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEffectNodesPassedAtLevelGainCoin setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEffectNodesPassedAtLevelGainCoin copyFrom(
+        final SoldierEffectNodesPassedAtLevelGainCoin other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        status = other.status;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectNodesPassedAtLevelGainCoin mergeFrom(
+        final SoldierEffectNodesPassedAtLevelGainCoin other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasStatus()) {
+        setStatusValue(other.status);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEffectNodesPassedAtLevelGainCoin clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      status = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectNodesPassedAtLevelGainCoin clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEffectNodesPassedAtLevelGainCoin)) {
+        return false;
+      }
+      SoldierEffectNodesPassedAtLevelGainCoin other = (SoldierEffectNodesPassedAtLevelGainCoin) o;
+      return bitField0_ == other.bitField0_
+        && (!hasStatus() || status == other.status)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeEnumNoTag(status);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeEnumSizeNoTag(status);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEffectNodesPassedAtLevelGainCoin mergeFrom(final ProtoSource input) throws
+        IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // status
+            final int value = input.readInt32();
+            if (SoldierEffectStatus.forNumber(value) != null) {
+              status = value;
+              bitField0_ |= 0x00000001;
+            }
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeEnum(FieldNames.status, status, SoldierEffectStatus.converter());
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEffectNodesPassedAtLevelGainCoin mergeFrom(final JsonSource input) throws
+        IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -1808614382: {
+            if (input.isAtField(FieldNames.status)) {
+              if (!input.trySkipNullValue()) {
+                final SoldierEffectStatus value = input.readEnum(SoldierEffectStatus.converter());
+                if (value != null) {
+                  status = value.getNumber();
+                  bitField0_ |= 0x00000001;
+                } else {
+                  input.skipUnknownEnumValue();
+                }
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEffectNodesPassedAtLevelGainCoin clone() {
+      return new SoldierEffectNodesPassedAtLevelGainCoin().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEffectNodesPassedAtLevelGainCoin parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEffectNodesPassedAtLevelGainCoin(), data).checkInitialized();
+    }
+
+    public static SoldierEffectNodesPassedAtLevelGainCoin parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectNodesPassedAtLevelGainCoin(), input).checkInitialized();
+    }
+
+    public static SoldierEffectNodesPassedAtLevelGainCoin parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEffectNodesPassedAtLevelGainCoin(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEffectNodesPassedAtLevelGainCoin messages
+     */
+    public static MessageFactory<SoldierEffectNodesPassedAtLevelGainCoin> getFactory() {
+      return SoldierEffectNodesPassedAtLevelGainCoinFactory.INSTANCE;
+    }
+
+    private enum SoldierEffectNodesPassedAtLevelGainCoinFactory implements MessageFactory<SoldierEffectNodesPassedAtLevelGainCoin> {
+      INSTANCE;
+
+      @Override
+      public SoldierEffectNodesPassedAtLevelGainCoin create() {
+        return SoldierEffectNodesPassedAtLevelGainCoin.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName status = FieldName.forField("Status");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
    * Protobuf type {@code SoldierSeasonInfo}
    */
   public static final class SoldierSeasonInfo extends ProtoMessage<SoldierSeasonInfo> implements Cloneable {
@@ -40820,6 +59493,26 @@ public final class PublicSoldier {
      * <code>optional uint32 CurRewardLv = 6;</code>
      */
     private int curRewardLv;
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 8;</code>
+     */
+    private final RepeatedByte endingPlanHandbook = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 9;</code>
+     */
+    private final RepeatedByte equipmentHandbook = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 10;</code>
+     */
+    private final RepeatedByte specialItemHandbook = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>optional bytes TechTree = 11;</code>
+     */
+    private final RepeatedByte techTree = RepeatedByte.newEmptyInstance();
 
     /**
      * <code>optional bytes NextPackage = 2047;</code>
@@ -41064,11 +59757,327 @@ public final class PublicSoldier {
     }
 
     /**
+     * <code>optional bytes EndingPlanHandbook = 8;</code>
+     * @return whether the endingPlanHandbook field is set
+     */
+    public boolean hasEndingPlanHandbook() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 8;</code>
+     * @return this
+     */
+    public SoldierSeasonInfo clearEndingPlanHandbook() {
+      bitField0_ &= ~0x00000040;
+      endingPlanHandbook.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 8;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEndingPlanHandbook()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getEndingPlanHandbook() {
+      return endingPlanHandbook;
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 8;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableEndingPlanHandbook() {
+      bitField0_ |= 0x00000040;
+      return endingPlanHandbook;
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 8;</code>
+     * @param value the endingPlanHandbook to add
+     * @return this
+     */
+    public SoldierSeasonInfo addEndingPlanHandbook(final byte value) {
+      bitField0_ |= 0x00000040;
+      endingPlanHandbook.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 8;</code>
+     * @param values the endingPlanHandbook to add
+     * @return this
+     */
+    public SoldierSeasonInfo addAllEndingPlanHandbook(final byte... values) {
+      bitField0_ |= 0x00000040;
+      endingPlanHandbook.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 8;</code>
+     * @param values the endingPlanHandbook to set
+     * @return this
+     */
+    public SoldierSeasonInfo setEndingPlanHandbook(final byte... values) {
+      bitField0_ |= 0x00000040;
+      endingPlanHandbook.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 9;</code>
+     * @return whether the equipmentHandbook field is set
+     */
+    public boolean hasEquipmentHandbook() {
+      return (bitField0_ & 0x00000080) != 0;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 9;</code>
+     * @return this
+     */
+    public SoldierSeasonInfo clearEquipmentHandbook() {
+      bitField0_ &= ~0x00000080;
+      equipmentHandbook.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 9;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipmentHandbook()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getEquipmentHandbook() {
+      return equipmentHandbook;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 9;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableEquipmentHandbook() {
+      bitField0_ |= 0x00000080;
+      return equipmentHandbook;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 9;</code>
+     * @param value the equipmentHandbook to add
+     * @return this
+     */
+    public SoldierSeasonInfo addEquipmentHandbook(final byte value) {
+      bitField0_ |= 0x00000080;
+      equipmentHandbook.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 9;</code>
+     * @param values the equipmentHandbook to add
+     * @return this
+     */
+    public SoldierSeasonInfo addAllEquipmentHandbook(final byte... values) {
+      bitField0_ |= 0x00000080;
+      equipmentHandbook.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 9;</code>
+     * @param values the equipmentHandbook to set
+     * @return this
+     */
+    public SoldierSeasonInfo setEquipmentHandbook(final byte... values) {
+      bitField0_ |= 0x00000080;
+      equipmentHandbook.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 10;</code>
+     * @return whether the specialItemHandbook field is set
+     */
+    public boolean hasSpecialItemHandbook() {
+      return (bitField0_ & 0x00000100) != 0;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 10;</code>
+     * @return this
+     */
+    public SoldierSeasonInfo clearSpecialItemHandbook() {
+      bitField0_ &= ~0x00000100;
+      specialItemHandbook.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 10;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableSpecialItemHandbook()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getSpecialItemHandbook() {
+      return specialItemHandbook;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 10;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableSpecialItemHandbook() {
+      bitField0_ |= 0x00000100;
+      return specialItemHandbook;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 10;</code>
+     * @param value the specialItemHandbook to add
+     * @return this
+     */
+    public SoldierSeasonInfo addSpecialItemHandbook(final byte value) {
+      bitField0_ |= 0x00000100;
+      specialItemHandbook.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 10;</code>
+     * @param values the specialItemHandbook to add
+     * @return this
+     */
+    public SoldierSeasonInfo addAllSpecialItemHandbook(final byte... values) {
+      bitField0_ |= 0x00000100;
+      specialItemHandbook.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 10;</code>
+     * @param values the specialItemHandbook to set
+     * @return this
+     */
+    public SoldierSeasonInfo setSpecialItemHandbook(final byte... values) {
+      bitField0_ |= 0x00000100;
+      specialItemHandbook.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes TechTree = 11;</code>
+     * @return whether the techTree field is set
+     */
+    public boolean hasTechTree() {
+      return (bitField0_ & 0x00000200) != 0;
+    }
+
+    /**
+     * <code>optional bytes TechTree = 11;</code>
+     * @return this
+     */
+    public SoldierSeasonInfo clearTechTree() {
+      bitField0_ &= ~0x00000200;
+      techTree.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes TechTree = 11;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableTechTree()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getTechTree() {
+      return techTree;
+    }
+
+    /**
+     * <code>optional bytes TechTree = 11;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableTechTree() {
+      bitField0_ |= 0x00000200;
+      return techTree;
+    }
+
+    /**
+     * <code>optional bytes TechTree = 11;</code>
+     * @param value the techTree to add
+     * @return this
+     */
+    public SoldierSeasonInfo addTechTree(final byte value) {
+      bitField0_ |= 0x00000200;
+      techTree.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes TechTree = 11;</code>
+     * @param values the techTree to add
+     * @return this
+     */
+    public SoldierSeasonInfo addAllTechTree(final byte... values) {
+      bitField0_ |= 0x00000200;
+      techTree.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes TechTree = 11;</code>
+     * @param values the techTree to set
+     * @return this
+     */
+    public SoldierSeasonInfo setTechTree(final byte... values) {
+      bitField0_ |= 0x00000200;
+      techTree.copyFrom(values);
+      return this;
+    }
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000040) != 0;
+      return (bitField0_ & 0x00000400) != 0;
     }
 
     /**
@@ -41076,7 +60085,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierSeasonInfo clearNextPackage() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000400;
       nextPackage.clear();
       return this;
     }
@@ -41105,7 +60114,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000400;
       return nextPackage;
     }
 
@@ -41115,7 +60124,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierSeasonInfo addNextPackage(final byte value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000400;
       nextPackage.add(value);
       return this;
     }
@@ -41126,7 +60135,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierSeasonInfo addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000400;
       nextPackage.addAll(values);
       return this;
     }
@@ -41137,7 +60146,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierSeasonInfo setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000400;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -41147,7 +60156,7 @@ public final class PublicSoldier {
      * @return whether the newbies field is set
      */
     public boolean hasNewbies() {
-      return (bitField0_ & 0x00000080) != 0;
+      return (bitField0_ & 0x00000800) != 0;
     }
 
     /**
@@ -41155,7 +60164,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierSeasonInfo clearNewbies() {
-      bitField0_ &= ~0x00000080;
+      bitField0_ &= ~0x00000800;
       newbies.clear();
       return this;
     }
@@ -41184,7 +60193,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.NewbieInfo> getMutableNewbies() {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000800;
       return newbies;
     }
 
@@ -41194,7 +60203,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierSeasonInfo addNewbies(final Public.NewbieInfo value) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000800;
       newbies.add(value);
       return this;
     }
@@ -41205,7 +60214,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierSeasonInfo addAllNewbies(final Public.NewbieInfo... values) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000800;
       newbies.addAll(values);
       return this;
     }
@@ -41221,6 +60230,10 @@ public final class PublicSoldier {
         curGradeChallengeId = other.curGradeChallengeId;
         curGradeExp = other.curGradeExp;
         curRewardLv = other.curRewardLv;
+        endingPlanHandbook.copyFrom(other.endingPlanHandbook);
+        equipmentHandbook.copyFrom(other.equipmentHandbook);
+        specialItemHandbook.copyFrom(other.specialItemHandbook);
+        techTree.copyFrom(other.techTree);
         nextPackage.copyFrom(other.nextPackage);
         newbies.copyFrom(other.newbies);
       }
@@ -41251,6 +60264,18 @@ public final class PublicSoldier {
       if (other.hasCurRewardLv()) {
         setCurRewardLv(other.curRewardLv);
       }
+      if (other.hasEndingPlanHandbook()) {
+        getMutableEndingPlanHandbook().copyFrom(other.endingPlanHandbook);
+      }
+      if (other.hasEquipmentHandbook()) {
+        getMutableEquipmentHandbook().copyFrom(other.equipmentHandbook);
+      }
+      if (other.hasSpecialItemHandbook()) {
+        getMutableSpecialItemHandbook().copyFrom(other.specialItemHandbook);
+      }
+      if (other.hasTechTree()) {
+        getMutableTechTree().copyFrom(other.techTree);
+      }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
@@ -41273,6 +60298,10 @@ public final class PublicSoldier {
       curGradeChallengeId = 0;
       curGradeExp = 0;
       curRewardLv = 0;
+      endingPlanHandbook.clear();
+      equipmentHandbook.clear();
+      specialItemHandbook.clear();
+      techTree.clear();
       nextPackage.clear();
       newbies.clear();
       return this;
@@ -41285,6 +60314,10 @@ public final class PublicSoldier {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      endingPlanHandbook.clear();
+      equipmentHandbook.clear();
+      specialItemHandbook.clear();
+      techTree.clear();
       nextPackage.clear();
       newbies.clearQuick();
       return this;
@@ -41306,6 +60339,10 @@ public final class PublicSoldier {
         && (!hasCurGradeChallengeId() || curGradeChallengeId == other.curGradeChallengeId)
         && (!hasCurGradeExp() || curGradeExp == other.curGradeExp)
         && (!hasCurRewardLv() || curRewardLv == other.curRewardLv)
+        && (!hasEndingPlanHandbook() || endingPlanHandbook.equals(other.endingPlanHandbook))
+        && (!hasEquipmentHandbook() || equipmentHandbook.equals(other.equipmentHandbook))
+        && (!hasSpecialItemHandbook() || specialItemHandbook.equals(other.specialItemHandbook))
+        && (!hasTechTree() || techTree.equals(other.techTree))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
         && (!hasNewbies() || newbies.equals(other.newbies));
     }
@@ -41337,10 +60374,26 @@ public final class PublicSoldier {
         output.writeUInt32NoTag(curRewardLv);
       }
       if ((bitField0_ & 0x00000040) != 0) {
+        output.writeRawByte((byte) 66);
+        output.writeBytesNoTag(endingPlanHandbook);
+      }
+      if ((bitField0_ & 0x00000080) != 0) {
+        output.writeRawByte((byte) 74);
+        output.writeBytesNoTag(equipmentHandbook);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        output.writeRawByte((byte) 82);
+        output.writeBytesNoTag(specialItemHandbook);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
+        output.writeRawByte((byte) 90);
+        output.writeBytesNoTag(techTree);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
-      if ((bitField0_ & 0x00000080) != 0) {
+      if ((bitField0_ & 0x00000800) != 0) {
         for (int i = 0; i < newbies.length(); i++) {
           output.writeRawByte((byte) 58);
           output.writeMessageNoTag(newbies.get(i));
@@ -41370,9 +60423,21 @@ public final class PublicSoldier {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(curRewardLv);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+        size += 1 + ProtoSink.computeBytesSizeNoTag(endingPlanHandbook);
       }
       if ((bitField0_ & 0x00000080) != 0) {
+        size += 1 + ProtoSink.computeBytesSizeNoTag(equipmentHandbook);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        size += 1 + ProtoSink.computeBytesSizeNoTag(specialItemHandbook);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
+        size += 1 + ProtoSink.computeBytesSizeNoTag(techTree);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000800) != 0) {
         size += (1 * newbies.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(newbies);
       }
       return size;
@@ -41435,6 +60500,42 @@ public final class PublicSoldier {
             curRewardLv = input.readUInt32();
             bitField0_ |= 0x00000020;
             tag = input.readTag();
+            if (tag != 66) {
+              break;
+            }
+          }
+          case 66: {
+            // endingPlanHandbook
+            input.readBytes(endingPlanHandbook);
+            bitField0_ |= 0x00000040;
+            tag = input.readTag();
+            if (tag != 74) {
+              break;
+            }
+          }
+          case 74: {
+            // equipmentHandbook
+            input.readBytes(equipmentHandbook);
+            bitField0_ |= 0x00000080;
+            tag = input.readTag();
+            if (tag != 82) {
+              break;
+            }
+          }
+          case 82: {
+            // specialItemHandbook
+            input.readBytes(specialItemHandbook);
+            bitField0_ |= 0x00000100;
+            tag = input.readTag();
+            if (tag != 90) {
+              break;
+            }
+          }
+          case 90: {
+            // techTree
+            input.readBytes(techTree);
+            bitField0_ |= 0x00000200;
+            tag = input.readTag();
             if (tag != 16378) {
               break;
             }
@@ -41442,7 +60543,7 @@ public final class PublicSoldier {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000040;
+            bitField0_ |= 0x00000400;
             tag = input.readTag();
             if (tag != 58) {
               break;
@@ -41451,7 +60552,7 @@ public final class PublicSoldier {
           case 58: {
             // newbies
             tag = input.readRepeatedMessage(newbies, tag);
-            bitField0_ |= 0x00000080;
+            bitField0_ |= 0x00000800;
             if (tag != 0) {
               break;
             }
@@ -41492,9 +60593,21 @@ public final class PublicSoldier {
         output.writeUInt32(FieldNames.curRewardLv, curRewardLv);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeBytes(FieldNames.nextPackage, nextPackage);
+        output.writeBytes(FieldNames.endingPlanHandbook, endingPlanHandbook);
       }
       if ((bitField0_ & 0x00000080) != 0) {
+        output.writeBytes(FieldNames.equipmentHandbook, equipmentHandbook);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        output.writeBytes(FieldNames.specialItemHandbook, specialItemHandbook);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
+        output.writeBytes(FieldNames.techTree, techTree);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000800) != 0) {
         output.writeRepeatedMessage(FieldNames.newbies, newbies);
       }
       output.endObject();
@@ -41573,11 +60686,55 @@ public final class PublicSoldier {
             }
             break;
           }
+          case 561843464: {
+            if (input.isAtField(FieldNames.endingPlanHandbook)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(endingPlanHandbook);
+                bitField0_ |= 0x00000040;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1927133338: {
+            if (input.isAtField(FieldNames.equipmentHandbook)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(equipmentHandbook);
+                bitField0_ |= 0x00000080;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -81242300: {
+            if (input.isAtField(FieldNames.specialItemHandbook)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(specialItemHandbook);
+                bitField0_ |= 0x00000100;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1551281292: {
+            if (input.isAtField(FieldNames.techTree)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(techTree);
+                bitField0_ |= 0x00000200;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -2082324045: {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000400;
               }
             } else {
               input.skipUnknownField();
@@ -41588,7 +60745,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.newbies)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(newbies);
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000800;
               }
             } else {
               input.skipUnknownField();
@@ -41659,6 +60816,14 @@ public final class PublicSoldier {
       static final FieldName curGradeExp = FieldName.forField("CurGradeExp");
 
       static final FieldName curRewardLv = FieldName.forField("CurRewardLv");
+
+      static final FieldName endingPlanHandbook = FieldName.forField("EndingPlanHandbook");
+
+      static final FieldName equipmentHandbook = FieldName.forField("EquipmentHandbook");
+
+      static final FieldName specialItemHandbook = FieldName.forField("SpecialItemHandbook");
+
+      static final FieldName techTree = FieldName.forField("TechTree");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
@@ -42997,6 +62162,810 @@ public final class PublicSoldier {
   }
 
   /**
+   * Protobuf type {@code SoldierEventEquipmentRewards}
+   */
+  public static final class SoldierEventEquipmentRewards extends ProtoMessage<SoldierEventEquipmentRewards> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .SoldierEquip EquipmentRewards = 1;</code>
+     */
+    private final RepeatedMessage<SoldierEquip> equipmentRewards = RepeatedMessage.newEmptyInstance(SoldierEquip.getFactory());
+
+    private SoldierEventEquipmentRewards() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEventEquipmentRewards}
+     */
+    public static SoldierEventEquipmentRewards newInstance() {
+      return new SoldierEventEquipmentRewards();
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEventEquipmentRewards clearNextPackage() {
+      bitField0_ &= ~0x00000001;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000001;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEventEquipmentRewards addNextPackage(final byte value) {
+      bitField0_ |= 0x00000001;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEventEquipmentRewards addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEventEquipmentRewards setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipmentRewards = 1;</code>
+     * @return whether the equipmentRewards field is set
+     */
+    public boolean hasEquipmentRewards() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipmentRewards = 1;</code>
+     * @return this
+     */
+    public SoldierEventEquipmentRewards clearEquipmentRewards() {
+      bitField0_ &= ~0x00000002;
+      equipmentRewards.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipmentRewards = 1;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipmentRewards()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierEquip> getEquipmentRewards() {
+      return equipmentRewards;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipmentRewards = 1;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierEquip> getMutableEquipmentRewards() {
+      bitField0_ |= 0x00000002;
+      return equipmentRewards;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipmentRewards = 1;</code>
+     * @param value the equipmentRewards to add
+     * @return this
+     */
+    public SoldierEventEquipmentRewards addEquipmentRewards(final SoldierEquip value) {
+      bitField0_ |= 0x00000002;
+      equipmentRewards.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierEquip EquipmentRewards = 1;</code>
+     * @param values the equipmentRewards to add
+     * @return this
+     */
+    public SoldierEventEquipmentRewards addAllEquipmentRewards(final SoldierEquip... values) {
+      bitField0_ |= 0x00000002;
+      equipmentRewards.addAll(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEventEquipmentRewards copyFrom(final SoldierEventEquipmentRewards other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        nextPackage.copyFrom(other.nextPackage);
+        equipmentRewards.copyFrom(other.equipmentRewards);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEventEquipmentRewards mergeFrom(final SoldierEventEquipmentRewards other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasEquipmentRewards()) {
+        getMutableEquipmentRewards().addAll(other.equipmentRewards);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEventEquipmentRewards clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      equipmentRewards.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEventEquipmentRewards clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      equipmentRewards.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEventEquipmentRewards)) {
+        return false;
+      }
+      SoldierEventEquipmentRewards other = (SoldierEventEquipmentRewards) o;
+      return bitField0_ == other.bitField0_
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasEquipmentRewards() || equipmentRewards.equals(other.equipmentRewards));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        for (int i = 0; i < equipmentRewards.length(); i++) {
+          output.writeRawByte((byte) 10);
+          output.writeMessageNoTag(equipmentRewards.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += (1 * equipmentRewards.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipmentRewards);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEventEquipmentRewards mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 10) {
+              break;
+            }
+          }
+          case 10: {
+            // equipmentRewards
+            tag = input.readRepeatedMessage(equipmentRewards, tag);
+            bitField0_ |= 0x00000002;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRepeatedMessage(FieldNames.equipmentRewards, equipmentRewards);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEventEquipmentRewards mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 345690582: {
+            if (input.isAtField(FieldNames.equipmentRewards)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(equipmentRewards);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEventEquipmentRewards clone() {
+      return new SoldierEventEquipmentRewards().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEventEquipmentRewards parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEventEquipmentRewards(), data).checkInitialized();
+    }
+
+    public static SoldierEventEquipmentRewards parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEventEquipmentRewards(), input).checkInitialized();
+    }
+
+    public static SoldierEventEquipmentRewards parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierEventEquipmentRewards(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEventEquipmentRewards messages
+     */
+    public static MessageFactory<SoldierEventEquipmentRewards> getFactory() {
+      return SoldierEventEquipmentRewardsFactory.INSTANCE;
+    }
+
+    private enum SoldierEventEquipmentRewardsFactory implements MessageFactory<SoldierEventEquipmentRewards> {
+      INSTANCE;
+
+      @Override
+      public SoldierEventEquipmentRewards create() {
+        return SoldierEventEquipmentRewards.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName equipmentRewards = FieldName.forField("EquipmentRewards");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierEventItemsRewards}
+   */
+  public static final class SoldierEventItemsRewards extends ProtoMessage<SoldierEventItemsRewards> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .SoldierItem ItemRewards = 1;</code>
+     */
+    private final RepeatedMessage<SoldierItem> itemRewards = RepeatedMessage.newEmptyInstance(SoldierItem.getFactory());
+
+    private SoldierEventItemsRewards() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierEventItemsRewards}
+     */
+    public static SoldierEventItemsRewards newInstance() {
+      return new SoldierEventItemsRewards();
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierEventItemsRewards clearNextPackage() {
+      bitField0_ &= ~0x00000001;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000001;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierEventItemsRewards addNextPackage(final byte value) {
+      bitField0_ |= 0x00000001;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierEventItemsRewards addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierEventItemsRewards setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierItem ItemRewards = 1;</code>
+     * @return whether the itemRewards field is set
+     */
+    public boolean hasItemRewards() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierItem ItemRewards = 1;</code>
+     * @return this
+     */
+    public SoldierEventItemsRewards clearItemRewards() {
+      bitField0_ &= ~0x00000002;
+      itemRewards.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierItem ItemRewards = 1;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableItemRewards()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierItem> getItemRewards() {
+      return itemRewards;
+    }
+
+    /**
+     * <code>repeated .SoldierItem ItemRewards = 1;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierItem> getMutableItemRewards() {
+      bitField0_ |= 0x00000002;
+      return itemRewards;
+    }
+
+    /**
+     * <code>repeated .SoldierItem ItemRewards = 1;</code>
+     * @param value the itemRewards to add
+     * @return this
+     */
+    public SoldierEventItemsRewards addItemRewards(final SoldierItem value) {
+      bitField0_ |= 0x00000002;
+      itemRewards.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierItem ItemRewards = 1;</code>
+     * @param values the itemRewards to add
+     * @return this
+     */
+    public SoldierEventItemsRewards addAllItemRewards(final SoldierItem... values) {
+      bitField0_ |= 0x00000002;
+      itemRewards.addAll(values);
+      return this;
+    }
+
+    @Override
+    public SoldierEventItemsRewards copyFrom(final SoldierEventItemsRewards other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        nextPackage.copyFrom(other.nextPackage);
+        itemRewards.copyFrom(other.itemRewards);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEventItemsRewards mergeFrom(final SoldierEventItemsRewards other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasItemRewards()) {
+        getMutableItemRewards().addAll(other.itemRewards);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierEventItemsRewards clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      itemRewards.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierEventItemsRewards clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      itemRewards.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierEventItemsRewards)) {
+        return false;
+      }
+      SoldierEventItemsRewards other = (SoldierEventItemsRewards) o;
+      return bitField0_ == other.bitField0_
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasItemRewards() || itemRewards.equals(other.itemRewards));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        for (int i = 0; i < itemRewards.length(); i++) {
+          output.writeRawByte((byte) 10);
+          output.writeMessageNoTag(itemRewards.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += (1 * itemRewards.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(itemRewards);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierEventItemsRewards mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 10) {
+              break;
+            }
+          }
+          case 10: {
+            // itemRewards
+            tag = input.readRepeatedMessage(itemRewards, tag);
+            bitField0_ |= 0x00000002;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRepeatedMessage(FieldNames.itemRewards, itemRewards);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierEventItemsRewards mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2060365711: {
+            if (input.isAtField(FieldNames.itemRewards)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(itemRewards);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierEventItemsRewards clone() {
+      return new SoldierEventItemsRewards().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierEventItemsRewards parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierEventItemsRewards(), data).checkInitialized();
+    }
+
+    public static SoldierEventItemsRewards parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEventItemsRewards(), input).checkInitialized();
+    }
+
+    public static SoldierEventItemsRewards parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierEventItemsRewards(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierEventItemsRewards messages
+     */
+    public static MessageFactory<SoldierEventItemsRewards> getFactory() {
+      return SoldierEventItemsRewardsFactory.INSTANCE;
+    }
+
+    private enum SoldierEventItemsRewardsFactory implements MessageFactory<SoldierEventItemsRewards> {
+      INSTANCE;
+
+      @Override
+      public SoldierEventItemsRewards create() {
+        return SoldierEventItemsRewards.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName itemRewards = FieldName.forField("ItemRewards");
+    }
+  }
+
+  /**
    * Protobuf type {@code SoldierStoryEventRewardShow}
    */
   public static final class SoldierStoryEventRewardShow extends ProtoMessage<SoldierStoryEventRewardShow> implements Cloneable {
@@ -43006,6 +62975,16 @@ public final class PublicSoldier {
      * <code>optional int32 Hp = 4;</code>
      */
     private int hp;
+
+    /**
+     * <code>optional uint32 Exp = 9;</code>
+     */
+    private int exp;
+
+    /**
+     * <code>optional uint32 FreeRefreshCnt = 10;</code>
+     */
+    private int freeRefreshCnt;
 
     /**
      * <code>optional .SoldierEventEffectRewardType RewardType = 1;</code>
@@ -43023,14 +63002,24 @@ public final class PublicSoldier {
     private final SoldierEventChessRewards chess = SoldierEventChessRewards.newInstance();
 
     /**
-     * <code>optional .UI32s Ids = 5;</code>
+     * <code>optional .UI32S Ids = 5;</code>
      */
-    private final Public.UI32s ids = Public.UI32s.newInstance();
+    private final Public.UI32S ids = Public.UI32S.newInstance();
 
     /**
      * <code>optional .Nil Nil = 6;</code>
      */
     private final Public.Nil nil = Public.Nil.newInstance();
+
+    /**
+     * <code>optional .SoldierEventEquipmentRewards Equipments = 7;</code>
+     */
+    private final SoldierEventEquipmentRewards equipments = SoldierEventEquipmentRewards.newInstance();
+
+    /**
+     * <code>optional .SoldierEventItemsRewards Items = 8;</code>
+     */
+    private final SoldierEventItemsRewards items = SoldierEventItemsRewards.newInstance();
 
     /**
      * <code>optional bytes NextPackage = 2047;</code>
@@ -43085,11 +63074,85 @@ public final class PublicSoldier {
     }
 
     /**
+     * <code>optional uint32 Exp = 9;</code>
+     * @return whether the exp field is set
+     */
+    public boolean hasExp() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Exp = 9;</code>
+     * @return this
+     */
+    public SoldierStoryEventRewardShow clearExp() {
+      bitField0_ &= ~0x00000002;
+      exp = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Exp = 9;</code>
+     * @return the exp
+     */
+    public int getExp() {
+      return exp;
+    }
+
+    /**
+     * <code>optional uint32 Exp = 9;</code>
+     * @param value the exp to set
+     * @return this
+     */
+    public SoldierStoryEventRewardShow setExp(final int value) {
+      bitField0_ |= 0x00000002;
+      exp = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 FreeRefreshCnt = 10;</code>
+     * @return whether the freeRefreshCnt field is set
+     */
+    public boolean hasFreeRefreshCnt() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 FreeRefreshCnt = 10;</code>
+     * @return this
+     */
+    public SoldierStoryEventRewardShow clearFreeRefreshCnt() {
+      bitField0_ &= ~0x00000004;
+      freeRefreshCnt = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 FreeRefreshCnt = 10;</code>
+     * @return the freeRefreshCnt
+     */
+    public int getFreeRefreshCnt() {
+      return freeRefreshCnt;
+    }
+
+    /**
+     * <code>optional uint32 FreeRefreshCnt = 10;</code>
+     * @param value the freeRefreshCnt to set
+     * @return this
+     */
+    public SoldierStoryEventRewardShow setFreeRefreshCnt(final int value) {
+      bitField0_ |= 0x00000004;
+      freeRefreshCnt = value;
+      return this;
+    }
+
+    /**
      * <code>optional .SoldierEventEffectRewardType RewardType = 1;</code>
      * @return whether the rewardType field is set
      */
     public boolean hasRewardType() {
-      return (bitField0_ & 0x00000002) != 0;
+      return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
@@ -43097,7 +63160,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow clearRewardType() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000008;
       rewardType = 0;
       return this;
     }
@@ -43130,7 +63193,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow setRewardTypeValue(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000008;
       rewardType = value;
       return this;
     }
@@ -43141,7 +63204,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow setRewardType(final SoldierEventEffectRewardType value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000008;
       rewardType = value.getNumber();
       return this;
     }
@@ -43151,7 +63214,7 @@ public final class PublicSoldier {
      * @return whether the resource field is set
      */
     public boolean hasResource() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000010) != 0;
     }
 
     /**
@@ -43159,7 +63222,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow clearResource() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000010;
       resource.clear();
       return this;
     }
@@ -43188,7 +63251,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public SoldierEventResRewards getMutableResource() {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000010;
       return resource;
     }
 
@@ -43198,7 +63261,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow setResource(final SoldierEventResRewards value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000010;
       resource.copyFrom(value);
       return this;
     }
@@ -43208,7 +63271,7 @@ public final class PublicSoldier {
      * @return whether the chess field is set
      */
     public boolean hasChess() {
-      return (bitField0_ & 0x00000008) != 0;
+      return (bitField0_ & 0x00000020) != 0;
     }
 
     /**
@@ -43216,7 +63279,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow clearChess() {
-      bitField0_ &= ~0x00000008;
+      bitField0_ &= ~0x00000020;
       chess.clear();
       return this;
     }
@@ -43245,7 +63308,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public SoldierEventChessRewards getMutableChess() {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000020;
       return chess;
     }
 
@@ -43255,31 +63318,31 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow setChess(final SoldierEventChessRewards value) {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000020;
       chess.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>optional .UI32s Ids = 5;</code>
+     * <code>optional .UI32S Ids = 5;</code>
      * @return whether the ids field is set
      */
     public boolean hasIds() {
-      return (bitField0_ & 0x00000010) != 0;
+      return (bitField0_ & 0x00000040) != 0;
     }
 
     /**
-     * <code>optional .UI32s Ids = 5;</code>
+     * <code>optional .UI32S Ids = 5;</code>
      * @return this
      */
     public SoldierStoryEventRewardShow clearIds() {
-      bitField0_ &= ~0x00000010;
+      bitField0_ &= ~0x00000040;
       ids.clear();
       return this;
     }
 
     /**
-     * <code>optional .UI32s Ids = 5;</code>
+     * <code>optional .UI32S Ids = 5;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -43288,12 +63351,12 @@ public final class PublicSoldier {
      *
      * @return internal storage object for reading
      */
-    public Public.UI32s getIds() {
+    public Public.UI32S getIds() {
       return ids;
     }
 
     /**
-     * <code>optional .UI32s Ids = 5;</code>
+     * <code>optional .UI32S Ids = 5;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -43301,18 +63364,18 @@ public final class PublicSoldier {
      *
      * @return internal storage object for modifications
      */
-    public Public.UI32s getMutableIds() {
-      bitField0_ |= 0x00000010;
+    public Public.UI32S getMutableIds() {
+      bitField0_ |= 0x00000040;
       return ids;
     }
 
     /**
-     * <code>optional .UI32s Ids = 5;</code>
+     * <code>optional .UI32S Ids = 5;</code>
      * @param value the ids to set
      * @return this
      */
-    public SoldierStoryEventRewardShow setIds(final Public.UI32s value) {
-      bitField0_ |= 0x00000010;
+    public SoldierStoryEventRewardShow setIds(final Public.UI32S value) {
+      bitField0_ |= 0x00000040;
       ids.copyFrom(value);
       return this;
     }
@@ -43322,7 +63385,7 @@ public final class PublicSoldier {
      * @return whether the nil field is set
      */
     public boolean hasNil() {
-      return (bitField0_ & 0x00000020) != 0;
+      return (bitField0_ & 0x00000080) != 0;
     }
 
     /**
@@ -43330,7 +63393,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow clearNil() {
-      bitField0_ &= ~0x00000020;
+      bitField0_ &= ~0x00000080;
       nil.clear();
       return this;
     }
@@ -43359,7 +63422,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public Public.Nil getMutableNil() {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000080;
       return nil;
     }
 
@@ -43369,8 +63432,122 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow setNil(final Public.Nil value) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000080;
       nil.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEventEquipmentRewards Equipments = 7;</code>
+     * @return whether the equipments field is set
+     */
+    public boolean hasEquipments() {
+      return (bitField0_ & 0x00000100) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEventEquipmentRewards Equipments = 7;</code>
+     * @return this
+     */
+    public SoldierStoryEventRewardShow clearEquipments() {
+      bitField0_ &= ~0x00000100;
+      equipments.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEventEquipmentRewards Equipments = 7;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipments()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEventEquipmentRewards getEquipments() {
+      return equipments;
+    }
+
+    /**
+     * <code>optional .SoldierEventEquipmentRewards Equipments = 7;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEventEquipmentRewards getMutableEquipments() {
+      bitField0_ |= 0x00000100;
+      return equipments;
+    }
+
+    /**
+     * <code>optional .SoldierEventEquipmentRewards Equipments = 7;</code>
+     * @param value the equipments to set
+     * @return this
+     */
+    public SoldierStoryEventRewardShow setEquipments(final SoldierEventEquipmentRewards value) {
+      bitField0_ |= 0x00000100;
+      equipments.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEventItemsRewards Items = 8;</code>
+     * @return whether the items field is set
+     */
+    public boolean hasItems() {
+      return (bitField0_ & 0x00000200) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEventItemsRewards Items = 8;</code>
+     * @return this
+     */
+    public SoldierStoryEventRewardShow clearItems() {
+      bitField0_ &= ~0x00000200;
+      items.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEventItemsRewards Items = 8;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableItems()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEventItemsRewards getItems() {
+      return items;
+    }
+
+    /**
+     * <code>optional .SoldierEventItemsRewards Items = 8;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEventItemsRewards getMutableItems() {
+      bitField0_ |= 0x00000200;
+      return items;
+    }
+
+    /**
+     * <code>optional .SoldierEventItemsRewards Items = 8;</code>
+     * @param value the items to set
+     * @return this
+     */
+    public SoldierStoryEventRewardShow setItems(final SoldierEventItemsRewards value) {
+      bitField0_ |= 0x00000200;
+      items.copyFrom(value);
       return this;
     }
 
@@ -43379,7 +63556,7 @@ public final class PublicSoldier {
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000040) != 0;
+      return (bitField0_ & 0x00000400) != 0;
     }
 
     /**
@@ -43387,7 +63564,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow clearNextPackage() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000400;
       nextPackage.clear();
       return this;
     }
@@ -43416,7 +63593,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000400;
       return nextPackage;
     }
 
@@ -43426,7 +63603,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow addNextPackage(final byte value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000400;
       nextPackage.add(value);
       return this;
     }
@@ -43437,7 +63614,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000400;
       nextPackage.addAll(values);
       return this;
     }
@@ -43448,7 +63625,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventRewardShow setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000400;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -43459,11 +63636,15 @@ public final class PublicSoldier {
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         hp = other.hp;
+        exp = other.exp;
+        freeRefreshCnt = other.freeRefreshCnt;
         rewardType = other.rewardType;
         resource.copyFrom(other.resource);
         chess.copyFrom(other.chess);
         ids.copyFrom(other.ids);
         nil.copyFrom(other.nil);
+        equipments.copyFrom(other.equipments);
+        items.copyFrom(other.items);
         nextPackage.copyFrom(other.nextPackage);
       }
       return this;
@@ -43477,6 +63658,12 @@ public final class PublicSoldier {
       cachedSize = -1;
       if (other.hasHp()) {
         setHp(other.hp);
+      }
+      if (other.hasExp()) {
+        setExp(other.exp);
+      }
+      if (other.hasFreeRefreshCnt()) {
+        setFreeRefreshCnt(other.freeRefreshCnt);
       }
       if (other.hasRewardType()) {
         setRewardTypeValue(other.rewardType);
@@ -43493,6 +63680,12 @@ public final class PublicSoldier {
       if (other.hasNil()) {
         getMutableNil().mergeFrom(other.nil);
       }
+      if (other.hasEquipments()) {
+        getMutableEquipments().mergeFrom(other.equipments);
+      }
+      if (other.hasItems()) {
+        getMutableItems().mergeFrom(other.items);
+      }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
@@ -43507,11 +63700,15 @@ public final class PublicSoldier {
       cachedSize = -1;
       bitField0_ = 0;
       hp = 0;
+      exp = 0;
+      freeRefreshCnt = 0;
       rewardType = 0;
       resource.clear();
       chess.clear();
       ids.clear();
       nil.clear();
+      equipments.clear();
+      items.clear();
       nextPackage.clear();
       return this;
     }
@@ -43527,6 +63724,8 @@ public final class PublicSoldier {
       chess.clearQuick();
       ids.clearQuick();
       nil.clearQuick();
+      equipments.clearQuick();
+      items.clearQuick();
       nextPackage.clear();
       return this;
     }
@@ -43542,11 +63741,15 @@ public final class PublicSoldier {
       SoldierStoryEventRewardShow other = (SoldierStoryEventRewardShow) o;
       return bitField0_ == other.bitField0_
         && (!hasHp() || hp == other.hp)
+        && (!hasExp() || exp == other.exp)
+        && (!hasFreeRefreshCnt() || freeRefreshCnt == other.freeRefreshCnt)
         && (!hasRewardType() || rewardType == other.rewardType)
         && (!hasResource() || resource.equals(other.resource))
         && (!hasChess() || chess.equals(other.chess))
         && (!hasIds() || ids.equals(other.ids))
         && (!hasNil() || nil.equals(other.nil))
+        && (!hasEquipments() || equipments.equals(other.equipments))
+        && (!hasItems() || items.equals(other.items))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
     }
 
@@ -43557,26 +63760,42 @@ public final class PublicSoldier {
         output.writeInt32NoTag(hp);
       }
       if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 72);
+        output.writeUInt32NoTag(exp);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 80);
+        output.writeUInt32NoTag(freeRefreshCnt);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeRawByte((byte) 8);
         output.writeEnumNoTag(rewardType);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000010) != 0) {
         output.writeRawByte((byte) 18);
         output.writeMessageNoTag(resource);
       }
-      if ((bitField0_ & 0x00000008) != 0) {
+      if ((bitField0_ & 0x00000020) != 0) {
         output.writeRawByte((byte) 26);
         output.writeMessageNoTag(chess);
       }
-      if ((bitField0_ & 0x00000010) != 0) {
+      if ((bitField0_ & 0x00000040) != 0) {
         output.writeRawByte((byte) 42);
         output.writeMessageNoTag(ids);
       }
-      if ((bitField0_ & 0x00000020) != 0) {
+      if ((bitField0_ & 0x00000080) != 0) {
         output.writeRawByte((byte) 50);
         output.writeMessageNoTag(nil);
       }
-      if ((bitField0_ & 0x00000040) != 0) {
+      if ((bitField0_ & 0x00000100) != 0) {
+        output.writeRawByte((byte) 58);
+        output.writeMessageNoTag(equipments);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
+        output.writeRawByte((byte) 66);
+        output.writeMessageNoTag(items);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
@@ -43589,21 +63808,33 @@ public final class PublicSoldier {
         size += 1 + ProtoSink.computeInt32SizeNoTag(hp);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeEnumSizeNoTag(rewardType);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(exp);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(resource);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(freeRefreshCnt);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(chess);
+        size += 1 + ProtoSink.computeEnumSizeNoTag(rewardType);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(ids);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(resource);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(nil);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(chess);
       }
       if ((bitField0_ & 0x00000040) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(ids);
+      }
+      if ((bitField0_ & 0x00000080) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(nil);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(equipments);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(items);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       return size;
@@ -43621,6 +63852,24 @@ public final class PublicSoldier {
             hp = input.readInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
+            if (tag != 72) {
+              break;
+            }
+          }
+          case 72: {
+            // exp
+            exp = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 80) {
+              break;
+            }
+          }
+          case 80: {
+            // freeRefreshCnt
+            freeRefreshCnt = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
             if (tag != 8) {
               break;
             }
@@ -43630,7 +63879,7 @@ public final class PublicSoldier {
             final int value = input.readInt32();
             if (SoldierEventEffectRewardType.forNumber(value) != null) {
               rewardType = value;
-              bitField0_ |= 0x00000002;
+              bitField0_ |= 0x00000008;
             }
             tag = input.readTag();
             if (tag != 18) {
@@ -43640,7 +63889,7 @@ public final class PublicSoldier {
           case 18: {
             // resource
             input.readMessage(resource);
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000010;
             tag = input.readTag();
             if (tag != 26) {
               break;
@@ -43649,7 +63898,7 @@ public final class PublicSoldier {
           case 26: {
             // chess
             input.readMessage(chess);
-            bitField0_ |= 0x00000008;
+            bitField0_ |= 0x00000020;
             tag = input.readTag();
             if (tag != 42) {
               break;
@@ -43658,7 +63907,7 @@ public final class PublicSoldier {
           case 42: {
             // ids
             input.readMessage(ids);
-            bitField0_ |= 0x00000010;
+            bitField0_ |= 0x00000040;
             tag = input.readTag();
             if (tag != 50) {
               break;
@@ -43667,7 +63916,25 @@ public final class PublicSoldier {
           case 50: {
             // nil
             input.readMessage(nil);
-            bitField0_ |= 0x00000020;
+            bitField0_ |= 0x00000080;
+            tag = input.readTag();
+            if (tag != 58) {
+              break;
+            }
+          }
+          case 58: {
+            // equipments
+            input.readMessage(equipments);
+            bitField0_ |= 0x00000100;
+            tag = input.readTag();
+            if (tag != 66) {
+              break;
+            }
+          }
+          case 66: {
+            // items
+            input.readMessage(items);
+            bitField0_ |= 0x00000200;
             tag = input.readTag();
             if (tag != 16378) {
               break;
@@ -43676,7 +63943,7 @@ public final class PublicSoldier {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000040;
+            bitField0_ |= 0x00000400;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -43703,21 +63970,33 @@ public final class PublicSoldier {
         output.writeInt32(FieldNames.hp, hp);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeEnum(FieldNames.rewardType, rewardType, SoldierEventEffectRewardType.converter());
+        output.writeUInt32(FieldNames.exp, exp);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeMessage(FieldNames.resource, resource);
+        output.writeUInt32(FieldNames.freeRefreshCnt, freeRefreshCnt);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeMessage(FieldNames.chess, chess);
+        output.writeEnum(FieldNames.rewardType, rewardType, SoldierEventEffectRewardType.converter());
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeMessage(FieldNames.ids, ids);
+        output.writeMessage(FieldNames.resource, resource);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeMessage(FieldNames.nil, nil);
+        output.writeMessage(FieldNames.chess, chess);
       }
       if ((bitField0_ & 0x00000040) != 0) {
+        output.writeMessage(FieldNames.ids, ids);
+      }
+      if ((bitField0_ & 0x00000080) != 0) {
+        output.writeMessage(FieldNames.nil, nil);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        output.writeMessage(FieldNames.equipments, equipments);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
+        output.writeMessage(FieldNames.items, items);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       output.endObject();
@@ -43741,13 +64020,35 @@ public final class PublicSoldier {
             }
             break;
           }
+          case 70141: {
+            if (input.isAtField(FieldNames.exp)) {
+              if (!input.trySkipNullValue()) {
+                exp = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 603024442: {
+            if (input.isAtField(FieldNames.freeRefreshCnt)) {
+              if (!input.trySkipNullValue()) {
+                freeRefreshCnt = input.readUInt32();
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -610271447: {
             if (input.isAtField(FieldNames.rewardType)) {
               if (!input.trySkipNullValue()) {
                 final SoldierEventEffectRewardType value = input.readEnum(SoldierEventEffectRewardType.converter());
                 if (value != null) {
                   rewardType = value.getNumber();
-                  bitField0_ |= 0x00000002;
+                  bitField0_ |= 0x00000008;
                 } else {
                   input.skipUnknownEnumValue();
                 }
@@ -43761,7 +64062,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.resource)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(resource);
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000010;
               }
             } else {
               input.skipUnknownField();
@@ -43772,7 +64073,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.chess)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(chess);
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000020;
               }
             } else {
               input.skipUnknownField();
@@ -43783,7 +64084,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.ids)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(ids);
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000040;
               }
             } else {
               input.skipUnknownField();
@@ -43794,7 +64095,29 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.nil)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(nil);
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000080;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1000777925: {
+            if (input.isAtField(FieldNames.equipments)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(equipments);
+                bitField0_ |= 0x00000100;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 70973344: {
+            if (input.isAtField(FieldNames.items)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(items);
+                bitField0_ |= 0x00000200;
               }
             } else {
               input.skipUnknownField();
@@ -43805,7 +64128,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000400;
               }
             } else {
               input.skipUnknownField();
@@ -43868,6 +64191,10 @@ public final class PublicSoldier {
     static class FieldNames {
       static final FieldName hp = FieldName.forField("Hp");
 
+      static final FieldName exp = FieldName.forField("Exp");
+
+      static final FieldName freeRefreshCnt = FieldName.forField("FreeRefreshCnt");
+
       static final FieldName rewardType = FieldName.forField("RewardType");
 
       static final FieldName resource = FieldName.forField("Resource");
@@ -43877,6 +64204,10 @@ public final class PublicSoldier {
       static final FieldName ids = FieldName.forField("Ids");
 
       static final FieldName nil = FieldName.forField("Nil");
+
+      static final FieldName equipments = FieldName.forField("Equipments");
+
+      static final FieldName items = FieldName.forField("Items");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
     }
@@ -47147,6 +67478,11 @@ public final class PublicSoldier {
        */
       private final RepeatedMessage<SoldierStoryEventEffectReward> rewards = RepeatedMessage.newEmptyInstance(SoldierStoryEventEffectReward.getFactory());
 
+      /**
+       * <code>repeated .SoldierStoryEventEffectReward GreatSuccessRewards = 5;</code>
+       */
+      private final RepeatedMessage<SoldierStoryEventEffectReward> greatSuccessRewards = RepeatedMessage.newEmptyInstance(SoldierStoryEventEffectReward.getFactory());
+
       private OptionReward() {
       }
 
@@ -47367,6 +67703,74 @@ public final class PublicSoldier {
         return this;
       }
 
+      /**
+       * <code>repeated .SoldierStoryEventEffectReward GreatSuccessRewards = 5;</code>
+       * @return whether the greatSuccessRewards field is set
+       */
+      public boolean hasGreatSuccessRewards() {
+        return (bitField0_ & 0x00000010) != 0;
+      }
+
+      /**
+       * <code>repeated .SoldierStoryEventEffectReward GreatSuccessRewards = 5;</code>
+       * @return this
+       */
+      public OptionReward clearGreatSuccessRewards() {
+        bitField0_ &= ~0x00000010;
+        greatSuccessRewards.clear();
+        return this;
+      }
+
+      /**
+       * <code>repeated .SoldierStoryEventEffectReward GreatSuccessRewards = 5;</code>
+       *
+       * This method returns the internal storage object without modifying any has state.
+       * The returned object should not be modified and be treated as read-only.
+       *
+       * Use {@link #getMutableGreatSuccessRewards()} if you want to modify it.
+       *
+       * @return internal storage object for reading
+       */
+      public RepeatedMessage<SoldierStoryEventEffectReward> getGreatSuccessRewards() {
+        return greatSuccessRewards;
+      }
+
+      /**
+       * <code>repeated .SoldierStoryEventEffectReward GreatSuccessRewards = 5;</code>
+       *
+       * This method returns the internal storage object and sets the corresponding
+       * has state. The returned object will become part of this message and its
+       * contents may be modified as long as the has state is not cleared.
+       *
+       * @return internal storage object for modifications
+       */
+      public RepeatedMessage<SoldierStoryEventEffectReward> getMutableGreatSuccessRewards() {
+        bitField0_ |= 0x00000010;
+        return greatSuccessRewards;
+      }
+
+      /**
+       * <code>repeated .SoldierStoryEventEffectReward GreatSuccessRewards = 5;</code>
+       * @param value the greatSuccessRewards to add
+       * @return this
+       */
+      public OptionReward addGreatSuccessRewards(final SoldierStoryEventEffectReward value) {
+        bitField0_ |= 0x00000010;
+        greatSuccessRewards.add(value);
+        return this;
+      }
+
+      /**
+       * <code>repeated .SoldierStoryEventEffectReward GreatSuccessRewards = 5;</code>
+       * @param values the greatSuccessRewards to add
+       * @return this
+       */
+      public OptionReward addAllGreatSuccessRewards(final SoldierStoryEventEffectReward... values) {
+        bitField0_ |= 0x00000010;
+        greatSuccessRewards.addAll(values);
+        return this;
+      }
+
       @Override
       public OptionReward copyFrom(final OptionReward other) {
         cachedSize = other.cachedSize;
@@ -47376,6 +67780,7 @@ public final class PublicSoldier {
           result = other.result;
           twoDicePoint.copyFrom(other.twoDicePoint);
           rewards.copyFrom(other.rewards);
+          greatSuccessRewards.copyFrom(other.greatSuccessRewards);
         }
         return this;
       }
@@ -47398,6 +67803,9 @@ public final class PublicSoldier {
         if (other.hasRewards()) {
           getMutableRewards().addAll(other.rewards);
         }
+        if (other.hasGreatSuccessRewards()) {
+          getMutableGreatSuccessRewards().addAll(other.greatSuccessRewards);
+        }
         return this;
       }
 
@@ -47412,6 +67820,7 @@ public final class PublicSoldier {
         result = false;
         twoDicePoint.clear();
         rewards.clear();
+        greatSuccessRewards.clear();
         return this;
       }
 
@@ -47424,6 +67833,7 @@ public final class PublicSoldier {
         bitField0_ = 0;
         twoDicePoint.clear();
         rewards.clearQuick();
+        greatSuccessRewards.clearQuick();
         return this;
       }
 
@@ -47440,7 +67850,8 @@ public final class PublicSoldier {
           && (!hasPoint() || point == other.point)
           && (!hasResult() || result == other.result)
           && (!hasTwoDicePoint() || twoDicePoint.equals(other.twoDicePoint))
-          && (!hasRewards() || rewards.equals(other.rewards));
+          && (!hasRewards() || rewards.equals(other.rewards))
+          && (!hasGreatSuccessRewards() || greatSuccessRewards.equals(other.greatSuccessRewards));
       }
 
       @Override
@@ -47465,6 +67876,12 @@ public final class PublicSoldier {
             output.writeMessageNoTag(rewards.get(i));
           }
         }
+        if ((bitField0_ & 0x00000010) != 0) {
+          for (int i = 0; i < greatSuccessRewards.length(); i++) {
+            output.writeRawByte((byte) 42);
+            output.writeMessageNoTag(greatSuccessRewards.get(i));
+          }
+        }
       }
 
       @Override
@@ -47481,6 +67898,9 @@ public final class PublicSoldier {
         }
         if ((bitField0_ & 0x00000008) != 0) {
           size += (1 * rewards.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(rewards);
+        }
+        if ((bitField0_ & 0x00000010) != 0) {
+          size += (1 * greatSuccessRewards.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(greatSuccessRewards);
         }
         return size;
       }
@@ -47523,6 +67943,14 @@ public final class PublicSoldier {
               // rewards
               tag = input.readRepeatedMessage(rewards, tag);
               bitField0_ |= 0x00000008;
+              if (tag != 42) {
+                break;
+              }
+            }
+            case 42: {
+              // greatSuccessRewards
+              tag = input.readRepeatedMessage(greatSuccessRewards, tag);
+              bitField0_ |= 0x00000010;
               if (tag != 0) {
                 break;
               }
@@ -47561,6 +67989,9 @@ public final class PublicSoldier {
         }
         if ((bitField0_ & 0x00000008) != 0) {
           output.writeRepeatedMessage(FieldNames.rewards, rewards);
+        }
+        if ((bitField0_ & 0x00000010) != 0) {
+          output.writeRepeatedMessage(FieldNames.greatSuccessRewards, greatSuccessRewards);
         }
         output.endObject();
       }
@@ -47610,6 +68041,17 @@ public final class PublicSoldier {
                 if (!input.trySkipNullValue()) {
                   input.readRepeatedMessage(rewards);
                   bitField0_ |= 0x00000008;
+                }
+              } else {
+                input.skipUnknownField();
+              }
+              break;
+            }
+            case -1416766098: {
+              if (input.isAtField(FieldNames.greatSuccessRewards)) {
+                if (!input.trySkipNullValue()) {
+                  input.readRepeatedMessage(greatSuccessRewards);
+                  bitField0_ |= 0x00000010;
                 }
               } else {
                 input.skipUnknownField();
@@ -47676,6 +68118,8 @@ public final class PublicSoldier {
         static final FieldName twoDicePoint = FieldName.forField("TwoDicePoint");
 
         static final FieldName rewards = FieldName.forField("Rewards");
+
+        static final FieldName greatSuccessRewards = FieldName.forField("GreatSuccessRewards");
       }
     }
 
@@ -48121,6 +68565,16 @@ public final class PublicSoldier {
     private int hp;
 
     /**
+     * <code>optional uint32 Exp = 10;</code>
+     */
+    private int exp;
+
+    /**
+     * <code>optional uint32 FreeRefreshCnt = 11;</code>
+     */
+    private int freeRefreshCnt;
+
+    /**
      * <code>optional .SoldierEventEffectRewardType RewardType = 1;</code>
      */
     private int rewardType;
@@ -48136,19 +68590,29 @@ public final class PublicSoldier {
     private final SoldierChessList chessList = SoldierChessList.newInstance();
 
     /**
-     * <code>optional .UI32s CardIds = 5;</code>
+     * <code>optional .UI32S CardIds = 5;</code>
      */
-    private final Public.UI32s cardIds = Public.UI32s.newInstance();
+    private final Public.UI32S cardIds = Public.UI32S.newInstance();
 
     /**
-     * <code>optional .UI32s CardEffectIds = 6;</code>
+     * <code>optional .UI32S CardEffectIds = 6;</code>
      */
-    private final Public.UI32s cardEffectIds = Public.UI32s.newInstance();
+    private final Public.UI32S cardEffectIds = Public.UI32S.newInstance();
 
     /**
      * <code>optional .SoldierStoryEventOptions NextOptions = 7;</code>
      */
     private final SoldierStoryEventOptions nextOptions = SoldierStoryEventOptions.newInstance();
+
+    /**
+     * <code>optional .SoldierEventEquipmentRewards Equipments = 8;</code>
+     */
+    private final SoldierEventEquipmentRewards equipments = SoldierEventEquipmentRewards.newInstance();
+
+    /**
+     * <code>optional .SoldierEventItemsRewards Items = 9;</code>
+     */
+    private final SoldierEventItemsRewards items = SoldierEventItemsRewards.newInstance();
 
     /**
      * <code>optional bytes NextPackage = 2047;</code>
@@ -48203,11 +68667,85 @@ public final class PublicSoldier {
     }
 
     /**
+     * <code>optional uint32 Exp = 10;</code>
+     * @return whether the exp field is set
+     */
+    public boolean hasExp() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Exp = 10;</code>
+     * @return this
+     */
+    public SoldierStoryEventEffectReward clearExp() {
+      bitField0_ &= ~0x00000002;
+      exp = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Exp = 10;</code>
+     * @return the exp
+     */
+    public int getExp() {
+      return exp;
+    }
+
+    /**
+     * <code>optional uint32 Exp = 10;</code>
+     * @param value the exp to set
+     * @return this
+     */
+    public SoldierStoryEventEffectReward setExp(final int value) {
+      bitField0_ |= 0x00000002;
+      exp = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 FreeRefreshCnt = 11;</code>
+     * @return whether the freeRefreshCnt field is set
+     */
+    public boolean hasFreeRefreshCnt() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 FreeRefreshCnt = 11;</code>
+     * @return this
+     */
+    public SoldierStoryEventEffectReward clearFreeRefreshCnt() {
+      bitField0_ &= ~0x00000004;
+      freeRefreshCnt = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 FreeRefreshCnt = 11;</code>
+     * @return the freeRefreshCnt
+     */
+    public int getFreeRefreshCnt() {
+      return freeRefreshCnt;
+    }
+
+    /**
+     * <code>optional uint32 FreeRefreshCnt = 11;</code>
+     * @param value the freeRefreshCnt to set
+     * @return this
+     */
+    public SoldierStoryEventEffectReward setFreeRefreshCnt(final int value) {
+      bitField0_ |= 0x00000004;
+      freeRefreshCnt = value;
+      return this;
+    }
+
+    /**
      * <code>optional .SoldierEventEffectRewardType RewardType = 1;</code>
      * @return whether the rewardType field is set
      */
     public boolean hasRewardType() {
-      return (bitField0_ & 0x00000002) != 0;
+      return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
@@ -48215,7 +68753,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward clearRewardType() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000008;
       rewardType = 0;
       return this;
     }
@@ -48248,7 +68786,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward setRewardTypeValue(final int value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000008;
       rewardType = value;
       return this;
     }
@@ -48259,7 +68797,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward setRewardType(final SoldierEventEffectRewardType value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000008;
       rewardType = value.getNumber();
       return this;
     }
@@ -48269,7 +68807,7 @@ public final class PublicSoldier {
      * @return whether the res field is set
      */
     public boolean hasRes() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000010) != 0;
     }
 
     /**
@@ -48277,7 +68815,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward clearRes() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000010;
       res.clear();
       return this;
     }
@@ -48306,7 +68844,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public SoldierEventResRewards getMutableRes() {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000010;
       return res;
     }
 
@@ -48316,7 +68854,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward setRes(final SoldierEventResRewards value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000010;
       res.copyFrom(value);
       return this;
     }
@@ -48326,7 +68864,7 @@ public final class PublicSoldier {
      * @return whether the chessList field is set
      */
     public boolean hasChessList() {
-      return (bitField0_ & 0x00000008) != 0;
+      return (bitField0_ & 0x00000020) != 0;
     }
 
     /**
@@ -48334,7 +68872,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward clearChessList() {
-      bitField0_ &= ~0x00000008;
+      bitField0_ &= ~0x00000020;
       chessList.clear();
       return this;
     }
@@ -48363,7 +68901,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public SoldierChessList getMutableChessList() {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000020;
       return chessList;
     }
 
@@ -48373,31 +68911,31 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward setChessList(final SoldierChessList value) {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000020;
       chessList.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>optional .UI32s CardIds = 5;</code>
+     * <code>optional .UI32S CardIds = 5;</code>
      * @return whether the cardIds field is set
      */
     public boolean hasCardIds() {
-      return (bitField0_ & 0x00000010) != 0;
+      return (bitField0_ & 0x00000040) != 0;
     }
 
     /**
-     * <code>optional .UI32s CardIds = 5;</code>
+     * <code>optional .UI32S CardIds = 5;</code>
      * @return this
      */
     public SoldierStoryEventEffectReward clearCardIds() {
-      bitField0_ &= ~0x00000010;
+      bitField0_ &= ~0x00000040;
       cardIds.clear();
       return this;
     }
 
     /**
-     * <code>optional .UI32s CardIds = 5;</code>
+     * <code>optional .UI32S CardIds = 5;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -48406,12 +68944,12 @@ public final class PublicSoldier {
      *
      * @return internal storage object for reading
      */
-    public Public.UI32s getCardIds() {
+    public Public.UI32S getCardIds() {
       return cardIds;
     }
 
     /**
-     * <code>optional .UI32s CardIds = 5;</code>
+     * <code>optional .UI32S CardIds = 5;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -48419,42 +68957,42 @@ public final class PublicSoldier {
      *
      * @return internal storage object for modifications
      */
-    public Public.UI32s getMutableCardIds() {
-      bitField0_ |= 0x00000010;
+    public Public.UI32S getMutableCardIds() {
+      bitField0_ |= 0x00000040;
       return cardIds;
     }
 
     /**
-     * <code>optional .UI32s CardIds = 5;</code>
+     * <code>optional .UI32S CardIds = 5;</code>
      * @param value the cardIds to set
      * @return this
      */
-    public SoldierStoryEventEffectReward setCardIds(final Public.UI32s value) {
-      bitField0_ |= 0x00000010;
+    public SoldierStoryEventEffectReward setCardIds(final Public.UI32S value) {
+      bitField0_ |= 0x00000040;
       cardIds.copyFrom(value);
       return this;
     }
 
     /**
-     * <code>optional .UI32s CardEffectIds = 6;</code>
+     * <code>optional .UI32S CardEffectIds = 6;</code>
      * @return whether the cardEffectIds field is set
      */
     public boolean hasCardEffectIds() {
-      return (bitField0_ & 0x00000020) != 0;
+      return (bitField0_ & 0x00000080) != 0;
     }
 
     /**
-     * <code>optional .UI32s CardEffectIds = 6;</code>
+     * <code>optional .UI32S CardEffectIds = 6;</code>
      * @return this
      */
     public SoldierStoryEventEffectReward clearCardEffectIds() {
-      bitField0_ &= ~0x00000020;
+      bitField0_ &= ~0x00000080;
       cardEffectIds.clear();
       return this;
     }
 
     /**
-     * <code>optional .UI32s CardEffectIds = 6;</code>
+     * <code>optional .UI32S CardEffectIds = 6;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -48463,12 +69001,12 @@ public final class PublicSoldier {
      *
      * @return internal storage object for reading
      */
-    public Public.UI32s getCardEffectIds() {
+    public Public.UI32S getCardEffectIds() {
       return cardEffectIds;
     }
 
     /**
-     * <code>optional .UI32s CardEffectIds = 6;</code>
+     * <code>optional .UI32S CardEffectIds = 6;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -48476,18 +69014,18 @@ public final class PublicSoldier {
      *
      * @return internal storage object for modifications
      */
-    public Public.UI32s getMutableCardEffectIds() {
-      bitField0_ |= 0x00000020;
+    public Public.UI32S getMutableCardEffectIds() {
+      bitField0_ |= 0x00000080;
       return cardEffectIds;
     }
 
     /**
-     * <code>optional .UI32s CardEffectIds = 6;</code>
+     * <code>optional .UI32S CardEffectIds = 6;</code>
      * @param value the cardEffectIds to set
      * @return this
      */
-    public SoldierStoryEventEffectReward setCardEffectIds(final Public.UI32s value) {
-      bitField0_ |= 0x00000020;
+    public SoldierStoryEventEffectReward setCardEffectIds(final Public.UI32S value) {
+      bitField0_ |= 0x00000080;
       cardEffectIds.copyFrom(value);
       return this;
     }
@@ -48497,7 +69035,7 @@ public final class PublicSoldier {
      * @return whether the nextOptions field is set
      */
     public boolean hasNextOptions() {
-      return (bitField0_ & 0x00000040) != 0;
+      return (bitField0_ & 0x00000100) != 0;
     }
 
     /**
@@ -48505,7 +69043,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward clearNextOptions() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000100;
       nextOptions.clear();
       return this;
     }
@@ -48534,7 +69072,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public SoldierStoryEventOptions getMutableNextOptions() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000100;
       return nextOptions;
     }
 
@@ -48544,8 +69082,122 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward setNextOptions(final SoldierStoryEventOptions value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000100;
       nextOptions.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEventEquipmentRewards Equipments = 8;</code>
+     * @return whether the equipments field is set
+     */
+    public boolean hasEquipments() {
+      return (bitField0_ & 0x00000200) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEventEquipmentRewards Equipments = 8;</code>
+     * @return this
+     */
+    public SoldierStoryEventEffectReward clearEquipments() {
+      bitField0_ &= ~0x00000200;
+      equipments.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEventEquipmentRewards Equipments = 8;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipments()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEventEquipmentRewards getEquipments() {
+      return equipments;
+    }
+
+    /**
+     * <code>optional .SoldierEventEquipmentRewards Equipments = 8;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEventEquipmentRewards getMutableEquipments() {
+      bitField0_ |= 0x00000200;
+      return equipments;
+    }
+
+    /**
+     * <code>optional .SoldierEventEquipmentRewards Equipments = 8;</code>
+     * @param value the equipments to set
+     * @return this
+     */
+    public SoldierStoryEventEffectReward setEquipments(final SoldierEventEquipmentRewards value) {
+      bitField0_ |= 0x00000200;
+      equipments.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEventItemsRewards Items = 9;</code>
+     * @return whether the items field is set
+     */
+    public boolean hasItems() {
+      return (bitField0_ & 0x00000400) != 0;
+    }
+
+    /**
+     * <code>optional .SoldierEventItemsRewards Items = 9;</code>
+     * @return this
+     */
+    public SoldierStoryEventEffectReward clearItems() {
+      bitField0_ &= ~0x00000400;
+      items.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .SoldierEventItemsRewards Items = 9;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableItems()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public SoldierEventItemsRewards getItems() {
+      return items;
+    }
+
+    /**
+     * <code>optional .SoldierEventItemsRewards Items = 9;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public SoldierEventItemsRewards getMutableItems() {
+      bitField0_ |= 0x00000400;
+      return items;
+    }
+
+    /**
+     * <code>optional .SoldierEventItemsRewards Items = 9;</code>
+     * @param value the items to set
+     * @return this
+     */
+    public SoldierStoryEventEffectReward setItems(final SoldierEventItemsRewards value) {
+      bitField0_ |= 0x00000400;
+      items.copyFrom(value);
       return this;
     }
 
@@ -48554,7 +69206,7 @@ public final class PublicSoldier {
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000080) != 0;
+      return (bitField0_ & 0x00000800) != 0;
     }
 
     /**
@@ -48562,7 +69214,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward clearNextPackage() {
-      bitField0_ &= ~0x00000080;
+      bitField0_ &= ~0x00000800;
       nextPackage.clear();
       return this;
     }
@@ -48591,7 +69243,7 @@ public final class PublicSoldier {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000800;
       return nextPackage;
     }
 
@@ -48601,7 +69253,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward addNextPackage(final byte value) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000800;
       nextPackage.add(value);
       return this;
     }
@@ -48612,7 +69264,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000800;
       nextPackage.addAll(values);
       return this;
     }
@@ -48623,7 +69275,7 @@ public final class PublicSoldier {
      * @return this
      */
     public SoldierStoryEventEffectReward setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000800;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -48634,12 +69286,16 @@ public final class PublicSoldier {
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         hp = other.hp;
+        exp = other.exp;
+        freeRefreshCnt = other.freeRefreshCnt;
         rewardType = other.rewardType;
         res.copyFrom(other.res);
         chessList.copyFrom(other.chessList);
         cardIds.copyFrom(other.cardIds);
         cardEffectIds.copyFrom(other.cardEffectIds);
         nextOptions.copyFrom(other.nextOptions);
+        equipments.copyFrom(other.equipments);
+        items.copyFrom(other.items);
         nextPackage.copyFrom(other.nextPackage);
       }
       return this;
@@ -48653,6 +69309,12 @@ public final class PublicSoldier {
       cachedSize = -1;
       if (other.hasHp()) {
         setHp(other.hp);
+      }
+      if (other.hasExp()) {
+        setExp(other.exp);
+      }
+      if (other.hasFreeRefreshCnt()) {
+        setFreeRefreshCnt(other.freeRefreshCnt);
       }
       if (other.hasRewardType()) {
         setRewardTypeValue(other.rewardType);
@@ -48672,6 +69334,12 @@ public final class PublicSoldier {
       if (other.hasNextOptions()) {
         getMutableNextOptions().mergeFrom(other.nextOptions);
       }
+      if (other.hasEquipments()) {
+        getMutableEquipments().mergeFrom(other.equipments);
+      }
+      if (other.hasItems()) {
+        getMutableItems().mergeFrom(other.items);
+      }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
@@ -48686,12 +69354,16 @@ public final class PublicSoldier {
       cachedSize = -1;
       bitField0_ = 0;
       hp = 0;
+      exp = 0;
+      freeRefreshCnt = 0;
       rewardType = 0;
       res.clear();
       chessList.clear();
       cardIds.clear();
       cardEffectIds.clear();
       nextOptions.clear();
+      equipments.clear();
+      items.clear();
       nextPackage.clear();
       return this;
     }
@@ -48708,6 +69380,8 @@ public final class PublicSoldier {
       cardIds.clearQuick();
       cardEffectIds.clearQuick();
       nextOptions.clearQuick();
+      equipments.clearQuick();
+      items.clearQuick();
       nextPackage.clear();
       return this;
     }
@@ -48723,12 +69397,16 @@ public final class PublicSoldier {
       SoldierStoryEventEffectReward other = (SoldierStoryEventEffectReward) o;
       return bitField0_ == other.bitField0_
         && (!hasHp() || hp == other.hp)
+        && (!hasExp() || exp == other.exp)
+        && (!hasFreeRefreshCnt() || freeRefreshCnt == other.freeRefreshCnt)
         && (!hasRewardType() || rewardType == other.rewardType)
         && (!hasRes() || res.equals(other.res))
         && (!hasChessList() || chessList.equals(other.chessList))
         && (!hasCardIds() || cardIds.equals(other.cardIds))
         && (!hasCardEffectIds() || cardEffectIds.equals(other.cardEffectIds))
         && (!hasNextOptions() || nextOptions.equals(other.nextOptions))
+        && (!hasEquipments() || equipments.equals(other.equipments))
+        && (!hasItems() || items.equals(other.items))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
     }
 
@@ -48739,30 +69417,46 @@ public final class PublicSoldier {
         output.writeInt32NoTag(hp);
       }
       if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 80);
+        output.writeUInt32NoTag(exp);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 88);
+        output.writeUInt32NoTag(freeRefreshCnt);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeRawByte((byte) 8);
         output.writeEnumNoTag(rewardType);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000010) != 0) {
         output.writeRawByte((byte) 26);
         output.writeMessageNoTag(res);
       }
-      if ((bitField0_ & 0x00000008) != 0) {
+      if ((bitField0_ & 0x00000020) != 0) {
         output.writeRawByte((byte) 34);
         output.writeMessageNoTag(chessList);
       }
-      if ((bitField0_ & 0x00000010) != 0) {
+      if ((bitField0_ & 0x00000040) != 0) {
         output.writeRawByte((byte) 42);
         output.writeMessageNoTag(cardIds);
       }
-      if ((bitField0_ & 0x00000020) != 0) {
+      if ((bitField0_ & 0x00000080) != 0) {
         output.writeRawByte((byte) 50);
         output.writeMessageNoTag(cardEffectIds);
       }
-      if ((bitField0_ & 0x00000040) != 0) {
+      if ((bitField0_ & 0x00000100) != 0) {
         output.writeRawByte((byte) 58);
         output.writeMessageNoTag(nextOptions);
       }
-      if ((bitField0_ & 0x00000080) != 0) {
+      if ((bitField0_ & 0x00000200) != 0) {
+        output.writeRawByte((byte) 66);
+        output.writeMessageNoTag(equipments);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        output.writeRawByte((byte) 74);
+        output.writeMessageNoTag(items);
+      }
+      if ((bitField0_ & 0x00000800) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
@@ -48775,24 +69469,36 @@ public final class PublicSoldier {
         size += 1 + ProtoSink.computeInt32SizeNoTag(hp);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 1 + ProtoSink.computeEnumSizeNoTag(rewardType);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(exp);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(res);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(freeRefreshCnt);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(chessList);
+        size += 1 + ProtoSink.computeEnumSizeNoTag(rewardType);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(cardIds);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(res);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(cardEffectIds);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(chessList);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(nextOptions);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(cardIds);
       }
       if ((bitField0_ & 0x00000080) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(cardEffectIds);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(nextOptions);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(equipments);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(items);
+      }
+      if ((bitField0_ & 0x00000800) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       return size;
@@ -48810,6 +69516,24 @@ public final class PublicSoldier {
             hp = input.readInt32();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
+            if (tag != 80) {
+              break;
+            }
+          }
+          case 80: {
+            // exp
+            exp = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 88) {
+              break;
+            }
+          }
+          case 88: {
+            // freeRefreshCnt
+            freeRefreshCnt = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
             if (tag != 8) {
               break;
             }
@@ -48819,7 +69543,7 @@ public final class PublicSoldier {
             final int value = input.readInt32();
             if (SoldierEventEffectRewardType.forNumber(value) != null) {
               rewardType = value;
-              bitField0_ |= 0x00000002;
+              bitField0_ |= 0x00000008;
             }
             tag = input.readTag();
             if (tag != 26) {
@@ -48829,7 +69553,7 @@ public final class PublicSoldier {
           case 26: {
             // res
             input.readMessage(res);
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000010;
             tag = input.readTag();
             if (tag != 34) {
               break;
@@ -48838,7 +69562,7 @@ public final class PublicSoldier {
           case 34: {
             // chessList
             input.readMessage(chessList);
-            bitField0_ |= 0x00000008;
+            bitField0_ |= 0x00000020;
             tag = input.readTag();
             if (tag != 42) {
               break;
@@ -48847,7 +69571,7 @@ public final class PublicSoldier {
           case 42: {
             // cardIds
             input.readMessage(cardIds);
-            bitField0_ |= 0x00000010;
+            bitField0_ |= 0x00000040;
             tag = input.readTag();
             if (tag != 50) {
               break;
@@ -48856,7 +69580,7 @@ public final class PublicSoldier {
           case 50: {
             // cardEffectIds
             input.readMessage(cardEffectIds);
-            bitField0_ |= 0x00000020;
+            bitField0_ |= 0x00000080;
             tag = input.readTag();
             if (tag != 58) {
               break;
@@ -48865,7 +69589,25 @@ public final class PublicSoldier {
           case 58: {
             // nextOptions
             input.readMessage(nextOptions);
-            bitField0_ |= 0x00000040;
+            bitField0_ |= 0x00000100;
+            tag = input.readTag();
+            if (tag != 66) {
+              break;
+            }
+          }
+          case 66: {
+            // equipments
+            input.readMessage(equipments);
+            bitField0_ |= 0x00000200;
+            tag = input.readTag();
+            if (tag != 74) {
+              break;
+            }
+          }
+          case 74: {
+            // items
+            input.readMessage(items);
+            bitField0_ |= 0x00000400;
             tag = input.readTag();
             if (tag != 16378) {
               break;
@@ -48874,7 +69616,7 @@ public final class PublicSoldier {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000080;
+            bitField0_ |= 0x00000800;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -48901,24 +69643,36 @@ public final class PublicSoldier {
         output.writeInt32(FieldNames.hp, hp);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeEnum(FieldNames.rewardType, rewardType, SoldierEventEffectRewardType.converter());
+        output.writeUInt32(FieldNames.exp, exp);
       }
       if ((bitField0_ & 0x00000004) != 0) {
-        output.writeMessage(FieldNames.res, res);
+        output.writeUInt32(FieldNames.freeRefreshCnt, freeRefreshCnt);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeMessage(FieldNames.chessList, chessList);
+        output.writeEnum(FieldNames.rewardType, rewardType, SoldierEventEffectRewardType.converter());
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeMessage(FieldNames.cardIds, cardIds);
+        output.writeMessage(FieldNames.res, res);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeMessage(FieldNames.cardEffectIds, cardEffectIds);
+        output.writeMessage(FieldNames.chessList, chessList);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeMessage(FieldNames.nextOptions, nextOptions);
+        output.writeMessage(FieldNames.cardIds, cardIds);
       }
       if ((bitField0_ & 0x00000080) != 0) {
+        output.writeMessage(FieldNames.cardEffectIds, cardEffectIds);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        output.writeMessage(FieldNames.nextOptions, nextOptions);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
+        output.writeMessage(FieldNames.equipments, equipments);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        output.writeMessage(FieldNames.items, items);
+      }
+      if ((bitField0_ & 0x00000800) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       output.endObject();
@@ -48942,13 +69696,35 @@ public final class PublicSoldier {
             }
             break;
           }
+          case 70141: {
+            if (input.isAtField(FieldNames.exp)) {
+              if (!input.trySkipNullValue()) {
+                exp = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 603024442: {
+            if (input.isAtField(FieldNames.freeRefreshCnt)) {
+              if (!input.trySkipNullValue()) {
+                freeRefreshCnt = input.readUInt32();
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -610271447: {
             if (input.isAtField(FieldNames.rewardType)) {
               if (!input.trySkipNullValue()) {
                 final SoldierEventEffectRewardType value = input.readEnum(SoldierEventEffectRewardType.converter());
                 if (value != null) {
                   rewardType = value.getNumber();
-                  bitField0_ |= 0x00000002;
+                  bitField0_ |= 0x00000008;
                 } else {
                   input.skipUnknownEnumValue();
                 }
@@ -48962,7 +69738,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.res)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(res);
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000010;
               }
             } else {
               input.skipUnknownField();
@@ -48973,7 +69749,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.chessList)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(chessList);
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000020;
               }
             } else {
               input.skipUnknownField();
@@ -48984,7 +69760,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.cardIds)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(cardIds);
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000040;
               }
             } else {
               input.skipUnknownField();
@@ -48995,7 +69771,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.cardEffectIds)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(cardEffectIds);
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000080;
               }
             } else {
               input.skipUnknownField();
@@ -49006,7 +69782,29 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.nextOptions)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(nextOptions);
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000100;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1000777925: {
+            if (input.isAtField(FieldNames.equipments)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(equipments);
+                bitField0_ |= 0x00000200;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 70973344: {
+            if (input.isAtField(FieldNames.items)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(items);
+                bitField0_ |= 0x00000400;
               }
             } else {
               input.skipUnknownField();
@@ -49017,7 +69815,7 @@ public final class PublicSoldier {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000800;
               }
             } else {
               input.skipUnknownField();
@@ -49081,6 +69879,10 @@ public final class PublicSoldier {
     static class FieldNames {
       static final FieldName hp = FieldName.forField("Hp");
 
+      static final FieldName exp = FieldName.forField("Exp");
+
+      static final FieldName freeRefreshCnt = FieldName.forField("FreeRefreshCnt");
+
       static final FieldName rewardType = FieldName.forField("RewardType");
 
       static final FieldName res = FieldName.forField("Res");
@@ -49092,6 +69894,10 @@ public final class PublicSoldier {
       static final FieldName cardEffectIds = FieldName.forField("CardEffectIds");
 
       static final FieldName nextOptions = FieldName.forField("NextOptions");
+
+      static final FieldName equipments = FieldName.forField("Equipments");
+
+      static final FieldName items = FieldName.forField("Items");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
     }

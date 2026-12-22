@@ -13171,4 +13171,1443 @@ public final class NotifyGm {
       static final FieldName handbook = FieldName.forField("Handbook");
     }
   }
+
+  /**
+   * Protobuf type {@code GmActivityGingerBreadBookCompleteNotify}
+   */
+  public static final class GmActivityGingerBreadBookCompleteNotify extends ProtoMessage<GmActivityGingerBreadBookCompleteNotify> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .GingerBreadBook Book = 1;</code>
+     */
+    private final RepeatedMessage<Public.GingerBreadBook> book = RepeatedMessage.newEmptyInstance(Public.GingerBreadBook.getFactory());
+
+    private GmActivityGingerBreadBookCompleteNotify() {
+    }
+
+    /**
+     * @return a new empty instance of {@code GmActivityGingerBreadBookCompleteNotify}
+     */
+    public static GmActivityGingerBreadBookCompleteNotify newInstance() {
+      return new GmActivityGingerBreadBookCompleteNotify();
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public GmActivityGingerBreadBookCompleteNotify clearNextPackage() {
+      bitField0_ &= ~0x00000001;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000001;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public GmActivityGingerBreadBookCompleteNotify addNextPackage(final byte value) {
+      bitField0_ |= 0x00000001;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public GmActivityGingerBreadBookCompleteNotify addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public GmActivityGingerBreadBookCompleteNotify setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .GingerBreadBook Book = 1;</code>
+     * @return whether the book field is set
+     */
+    public boolean hasBook() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>repeated .GingerBreadBook Book = 1;</code>
+     * @return this
+     */
+    public GmActivityGingerBreadBookCompleteNotify clearBook() {
+      bitField0_ &= ~0x00000002;
+      book.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .GingerBreadBook Book = 1;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableBook()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<Public.GingerBreadBook> getBook() {
+      return book;
+    }
+
+    /**
+     * <code>repeated .GingerBreadBook Book = 1;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<Public.GingerBreadBook> getMutableBook() {
+      bitField0_ |= 0x00000002;
+      return book;
+    }
+
+    /**
+     * <code>repeated .GingerBreadBook Book = 1;</code>
+     * @param value the book to add
+     * @return this
+     */
+    public GmActivityGingerBreadBookCompleteNotify addBook(final Public.GingerBreadBook value) {
+      bitField0_ |= 0x00000002;
+      book.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .GingerBreadBook Book = 1;</code>
+     * @param values the book to add
+     * @return this
+     */
+    public GmActivityGingerBreadBookCompleteNotify addAllBook(
+        final Public.GingerBreadBook... values) {
+      bitField0_ |= 0x00000002;
+      book.addAll(values);
+      return this;
+    }
+
+    @Override
+    public GmActivityGingerBreadBookCompleteNotify copyFrom(
+        final GmActivityGingerBreadBookCompleteNotify other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        nextPackage.copyFrom(other.nextPackage);
+        book.copyFrom(other.book);
+      }
+      return this;
+    }
+
+    @Override
+    public GmActivityGingerBreadBookCompleteNotify mergeFrom(
+        final GmActivityGingerBreadBookCompleteNotify other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasBook()) {
+        getMutableBook().addAll(other.book);
+      }
+      return this;
+    }
+
+    @Override
+    public GmActivityGingerBreadBookCompleteNotify clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      book.clear();
+      return this;
+    }
+
+    @Override
+    public GmActivityGingerBreadBookCompleteNotify clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      book.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof GmActivityGingerBreadBookCompleteNotify)) {
+        return false;
+      }
+      GmActivityGingerBreadBookCompleteNotify other = (GmActivityGingerBreadBookCompleteNotify) o;
+      return bitField0_ == other.bitField0_
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasBook() || book.equals(other.book));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        for (int i = 0; i < book.length(); i++) {
+          output.writeRawByte((byte) 10);
+          output.writeMessageNoTag(book.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += (1 * book.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(book);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public GmActivityGingerBreadBookCompleteNotify mergeFrom(final ProtoSource input) throws
+        IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 10) {
+              break;
+            }
+          }
+          case 10: {
+            // book
+            tag = input.readRepeatedMessage(book, tag);
+            bitField0_ |= 0x00000002;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRepeatedMessage(FieldNames.book, book);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public GmActivityGingerBreadBookCompleteNotify mergeFrom(final JsonSource input) throws
+        IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2076425: {
+            if (input.isAtField(FieldNames.book)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(book);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public GmActivityGingerBreadBookCompleteNotify clone() {
+      return new GmActivityGingerBreadBookCompleteNotify().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static GmActivityGingerBreadBookCompleteNotify parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new GmActivityGingerBreadBookCompleteNotify(), data).checkInitialized();
+    }
+
+    public static GmActivityGingerBreadBookCompleteNotify parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new GmActivityGingerBreadBookCompleteNotify(), input).checkInitialized();
+    }
+
+    public static GmActivityGingerBreadBookCompleteNotify parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new GmActivityGingerBreadBookCompleteNotify(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating GmActivityGingerBreadBookCompleteNotify messages
+     */
+    public static MessageFactory<GmActivityGingerBreadBookCompleteNotify> getFactory() {
+      return GmActivityGingerBreadBookCompleteNotifyFactory.INSTANCE;
+    }
+
+    private enum GmActivityGingerBreadBookCompleteNotifyFactory implements MessageFactory<GmActivityGingerBreadBookCompleteNotify> {
+      INSTANCE;
+
+      @Override
+      public GmActivityGingerBreadBookCompleteNotify create() {
+        return GmActivityGingerBreadBookCompleteNotify.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName book = FieldName.forField("Book");
+    }
+  }
+
+  /**
+   * Protobuf type {@code GmActivityGingerBreadAddScoreNotify}
+   */
+  public static final class GmActivityGingerBreadAddScoreNotify extends ProtoMessage<GmActivityGingerBreadAddScoreNotify> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Score = 1;</code>
+     */
+    private int score;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private GmActivityGingerBreadAddScoreNotify() {
+    }
+
+    /**
+     * @return a new empty instance of {@code GmActivityGingerBreadAddScoreNotify}
+     */
+    public static GmActivityGingerBreadAddScoreNotify newInstance() {
+      return new GmActivityGingerBreadAddScoreNotify();
+    }
+
+    /**
+     * <code>optional uint32 Score = 1;</code>
+     * @return whether the score field is set
+     */
+    public boolean hasScore() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Score = 1;</code>
+     * @return this
+     */
+    public GmActivityGingerBreadAddScoreNotify clearScore() {
+      bitField0_ &= ~0x00000001;
+      score = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Score = 1;</code>
+     * @return the score
+     */
+    public int getScore() {
+      return score;
+    }
+
+    /**
+     * <code>optional uint32 Score = 1;</code>
+     * @param value the score to set
+     * @return this
+     */
+    public GmActivityGingerBreadAddScoreNotify setScore(final int value) {
+      bitField0_ |= 0x00000001;
+      score = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public GmActivityGingerBreadAddScoreNotify clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public GmActivityGingerBreadAddScoreNotify addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public GmActivityGingerBreadAddScoreNotify addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public GmActivityGingerBreadAddScoreNotify setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public GmActivityGingerBreadAddScoreNotify copyFrom(
+        final GmActivityGingerBreadAddScoreNotify other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        score = other.score;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public GmActivityGingerBreadAddScoreNotify mergeFrom(
+        final GmActivityGingerBreadAddScoreNotify other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasScore()) {
+        setScore(other.score);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public GmActivityGingerBreadAddScoreNotify clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      score = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public GmActivityGingerBreadAddScoreNotify clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof GmActivityGingerBreadAddScoreNotify)) {
+        return false;
+      }
+      GmActivityGingerBreadAddScoreNotify other = (GmActivityGingerBreadAddScoreNotify) o;
+      return bitField0_ == other.bitField0_
+        && (!hasScore() || score == other.score)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(score);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(score);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public GmActivityGingerBreadAddScoreNotify mergeFrom(final ProtoSource input) throws
+        IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // score
+            score = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.score, score);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public GmActivityGingerBreadAddScoreNotify mergeFrom(final JsonSource input) throws
+        IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 79711858: {
+            if (input.isAtField(FieldNames.score)) {
+              if (!input.trySkipNullValue()) {
+                score = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public GmActivityGingerBreadAddScoreNotify clone() {
+      return new GmActivityGingerBreadAddScoreNotify().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static GmActivityGingerBreadAddScoreNotify parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new GmActivityGingerBreadAddScoreNotify(), data).checkInitialized();
+    }
+
+    public static GmActivityGingerBreadAddScoreNotify parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new GmActivityGingerBreadAddScoreNotify(), input).checkInitialized();
+    }
+
+    public static GmActivityGingerBreadAddScoreNotify parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new GmActivityGingerBreadAddScoreNotify(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating GmActivityGingerBreadAddScoreNotify messages
+     */
+    public static MessageFactory<GmActivityGingerBreadAddScoreNotify> getFactory() {
+      return GmActivityGingerBreadAddScoreNotifyFactory.INSTANCE;
+    }
+
+    private enum GmActivityGingerBreadAddScoreNotifyFactory implements MessageFactory<GmActivityGingerBreadAddScoreNotify> {
+      INSTANCE;
+
+      @Override
+      public GmActivityGingerBreadAddScoreNotify create() {
+        return GmActivityGingerBreadAddScoreNotify.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName score = FieldName.forField("Score");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code GmSoldierHandbookData}
+   */
+  public static final class GmSoldierHandbookData extends ProtoMessage<GmSoldierHandbookData> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 1;</code>
+     */
+    private final RepeatedByte endingPlanHandbook = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 2;</code>
+     */
+    private final RepeatedByte equipmentHandbook = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 3;</code>
+     */
+    private final RepeatedByte specialItemHandbook = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private GmSoldierHandbookData() {
+    }
+
+    /**
+     * @return a new empty instance of {@code GmSoldierHandbookData}
+     */
+    public static GmSoldierHandbookData newInstance() {
+      return new GmSoldierHandbookData();
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 1;</code>
+     * @return whether the endingPlanHandbook field is set
+     */
+    public boolean hasEndingPlanHandbook() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 1;</code>
+     * @return this
+     */
+    public GmSoldierHandbookData clearEndingPlanHandbook() {
+      bitField0_ &= ~0x00000001;
+      endingPlanHandbook.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 1;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEndingPlanHandbook()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getEndingPlanHandbook() {
+      return endingPlanHandbook;
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 1;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableEndingPlanHandbook() {
+      bitField0_ |= 0x00000001;
+      return endingPlanHandbook;
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 1;</code>
+     * @param value the endingPlanHandbook to add
+     * @return this
+     */
+    public GmSoldierHandbookData addEndingPlanHandbook(final byte value) {
+      bitField0_ |= 0x00000001;
+      endingPlanHandbook.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 1;</code>
+     * @param values the endingPlanHandbook to add
+     * @return this
+     */
+    public GmSoldierHandbookData addAllEndingPlanHandbook(final byte... values) {
+      bitField0_ |= 0x00000001;
+      endingPlanHandbook.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EndingPlanHandbook = 1;</code>
+     * @param values the endingPlanHandbook to set
+     * @return this
+     */
+    public GmSoldierHandbookData setEndingPlanHandbook(final byte... values) {
+      bitField0_ |= 0x00000001;
+      endingPlanHandbook.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 2;</code>
+     * @return whether the equipmentHandbook field is set
+     */
+    public boolean hasEquipmentHandbook() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 2;</code>
+     * @return this
+     */
+    public GmSoldierHandbookData clearEquipmentHandbook() {
+      bitField0_ &= ~0x00000002;
+      equipmentHandbook.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 2;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipmentHandbook()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getEquipmentHandbook() {
+      return equipmentHandbook;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 2;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableEquipmentHandbook() {
+      bitField0_ |= 0x00000002;
+      return equipmentHandbook;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 2;</code>
+     * @param value the equipmentHandbook to add
+     * @return this
+     */
+    public GmSoldierHandbookData addEquipmentHandbook(final byte value) {
+      bitField0_ |= 0x00000002;
+      equipmentHandbook.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 2;</code>
+     * @param values the equipmentHandbook to add
+     * @return this
+     */
+    public GmSoldierHandbookData addAllEquipmentHandbook(final byte... values) {
+      bitField0_ |= 0x00000002;
+      equipmentHandbook.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes EquipmentHandbook = 2;</code>
+     * @param values the equipmentHandbook to set
+     * @return this
+     */
+    public GmSoldierHandbookData setEquipmentHandbook(final byte... values) {
+      bitField0_ |= 0x00000002;
+      equipmentHandbook.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 3;</code>
+     * @return whether the specialItemHandbook field is set
+     */
+    public boolean hasSpecialItemHandbook() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 3;</code>
+     * @return this
+     */
+    public GmSoldierHandbookData clearSpecialItemHandbook() {
+      bitField0_ &= ~0x00000004;
+      specialItemHandbook.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 3;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableSpecialItemHandbook()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getSpecialItemHandbook() {
+      return specialItemHandbook;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 3;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableSpecialItemHandbook() {
+      bitField0_ |= 0x00000004;
+      return specialItemHandbook;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 3;</code>
+     * @param value the specialItemHandbook to add
+     * @return this
+     */
+    public GmSoldierHandbookData addSpecialItemHandbook(final byte value) {
+      bitField0_ |= 0x00000004;
+      specialItemHandbook.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 3;</code>
+     * @param values the specialItemHandbook to add
+     * @return this
+     */
+    public GmSoldierHandbookData addAllSpecialItemHandbook(final byte... values) {
+      bitField0_ |= 0x00000004;
+      specialItemHandbook.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes SpecialItemHandbook = 3;</code>
+     * @param values the specialItemHandbook to set
+     * @return this
+     */
+    public GmSoldierHandbookData setSpecialItemHandbook(final byte... values) {
+      bitField0_ |= 0x00000004;
+      specialItemHandbook.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public GmSoldierHandbookData clearNextPackage() {
+      bitField0_ &= ~0x00000008;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000008;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public GmSoldierHandbookData addNextPackage(final byte value) {
+      bitField0_ |= 0x00000008;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public GmSoldierHandbookData addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000008;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public GmSoldierHandbookData setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000008;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public GmSoldierHandbookData copyFrom(final GmSoldierHandbookData other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        endingPlanHandbook.copyFrom(other.endingPlanHandbook);
+        equipmentHandbook.copyFrom(other.equipmentHandbook);
+        specialItemHandbook.copyFrom(other.specialItemHandbook);
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public GmSoldierHandbookData mergeFrom(final GmSoldierHandbookData other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasEndingPlanHandbook()) {
+        getMutableEndingPlanHandbook().copyFrom(other.endingPlanHandbook);
+      }
+      if (other.hasEquipmentHandbook()) {
+        getMutableEquipmentHandbook().copyFrom(other.equipmentHandbook);
+      }
+      if (other.hasSpecialItemHandbook()) {
+        getMutableSpecialItemHandbook().copyFrom(other.specialItemHandbook);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public GmSoldierHandbookData clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      endingPlanHandbook.clear();
+      equipmentHandbook.clear();
+      specialItemHandbook.clear();
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public GmSoldierHandbookData clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      endingPlanHandbook.clear();
+      equipmentHandbook.clear();
+      specialItemHandbook.clear();
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof GmSoldierHandbookData)) {
+        return false;
+      }
+      GmSoldierHandbookData other = (GmSoldierHandbookData) o;
+      return bitField0_ == other.bitField0_
+        && (!hasEndingPlanHandbook() || endingPlanHandbook.equals(other.endingPlanHandbook))
+        && (!hasEquipmentHandbook() || equipmentHandbook.equals(other.equipmentHandbook))
+        && (!hasSpecialItemHandbook() || specialItemHandbook.equals(other.specialItemHandbook))
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 10);
+        output.writeBytesNoTag(endingPlanHandbook);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 18);
+        output.writeBytesNoTag(equipmentHandbook);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 26);
+        output.writeBytesNoTag(specialItemHandbook);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeBytesSizeNoTag(endingPlanHandbook);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeBytesSizeNoTag(equipmentHandbook);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeBytesSizeNoTag(specialItemHandbook);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public GmSoldierHandbookData mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 10: {
+            // endingPlanHandbook
+            input.readBytes(endingPlanHandbook);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // equipmentHandbook
+            input.readBytes(equipmentHandbook);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 26) {
+              break;
+            }
+          }
+          case 26: {
+            // specialItemHandbook
+            input.readBytes(specialItemHandbook);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBytes(FieldNames.endingPlanHandbook, endingPlanHandbook);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.equipmentHandbook, equipmentHandbook);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.specialItemHandbook, specialItemHandbook);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public GmSoldierHandbookData mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 561843464: {
+            if (input.isAtField(FieldNames.endingPlanHandbook)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(endingPlanHandbook);
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1927133338: {
+            if (input.isAtField(FieldNames.equipmentHandbook)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(equipmentHandbook);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -81242300: {
+            if (input.isAtField(FieldNames.specialItemHandbook)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(specialItemHandbook);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public GmSoldierHandbookData clone() {
+      return new GmSoldierHandbookData().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static GmSoldierHandbookData parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new GmSoldierHandbookData(), data).checkInitialized();
+    }
+
+    public static GmSoldierHandbookData parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new GmSoldierHandbookData(), input).checkInitialized();
+    }
+
+    public static GmSoldierHandbookData parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new GmSoldierHandbookData(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating GmSoldierHandbookData messages
+     */
+    public static MessageFactory<GmSoldierHandbookData> getFactory() {
+      return GmSoldierHandbookDataFactory.INSTANCE;
+    }
+
+    private enum GmSoldierHandbookDataFactory implements MessageFactory<GmSoldierHandbookData> {
+      INSTANCE;
+
+      @Override
+      public GmSoldierHandbookData create() {
+        return GmSoldierHandbookData.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName endingPlanHandbook = FieldName.forField("EndingPlanHandbook");
+
+      static final FieldName equipmentHandbook = FieldName.forField("EquipmentHandbook");
+
+      static final FieldName specialItemHandbook = FieldName.forField("SpecialItemHandbook");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
 }

@@ -3,6 +3,10 @@ package emu.nebula.net;
 public class NetMsgId {
     public static final int none = 0;
 
+    public static final int sd_soldier_handbook_data_notify = -10065;
+    public static final int sd_soldier_show_items_notify = -10064;
+    public static final int activity_ginger_bread_add_score_notify = -10063;
+    public static final int activity_ginger_bread_book_complete_notify = -10062;
     public static final int infinity_tower_season_reset_notify = -10061;
     public static final int infinity_tower_season_complete_notify = -10060;
     public static final int handbook_complete_notify = -10059;
@@ -130,6 +134,9 @@ public class NetMsgId {
     public static final int player_head_icon_info_req = 1057;
     public static final int player_head_icon_info_succeed_ack = 1058;
     public static final int player_head_icon_info_failed_ack = 1059;
+    public static final int player_avatar_frame_info_req = 1060;
+    public static final int player_avatar_frame_info_succeed_ack = 1061;
+    public static final int player_avatar_frame_info_failed_ack = 1062;
     public static final int item_use_req = 1101;
     public static final int item_use_succeed_ack = 1102;
     public static final int item_use_failed_ack = 1103;
@@ -1076,6 +1083,15 @@ public class NetMsgId {
     public static final int dorm_get_furniture_num_req = 9574;
     public static final int dorm_get_furniture_num_succeed_ack = 9575;
     public static final int dorm_get_furniture_num_failed_ack = 9576;
+    public static final int dorm_furniture_build_dec_req = 9577;
+    public static final int dorm_furniture_build_dec_succeed_ack = 9578;
+    public static final int dorm_furniture_build_dec_failed_ack = 9579;
+    public static final int dorm_role_skin_wear_req = 9580;
+    public static final int dorm_role_skin_wear_succeed_ack = 9581;
+    public static final int dorm_role_skin_wear_failed_ack = 9582;
+    public static final int dorm_set_default_room_req = 9583;
+    public static final int dorm_set_default_room_succeed_ack = 9584;
+    public static final int dorm_set_default_room_failed_ack = 9585;
     public static final int activity_levels_apply_req = 9601;
     public static final int activity_levels_apply_succeed_ack = 9602;
     public static final int activity_levels_apply_failed_ack = 9603;
@@ -1085,6 +1101,18 @@ public class NetMsgId {
     public static final int activity_levels_sweep_req = 9607;
     public static final int activity_levels_sweep_succeed_ack = 9608;
     public static final int activity_levels_sweep_failed_ack = 9609;
+    public static final int activity_ginger_bread_info_req = 9650;
+    public static final int activity_ginger_bread_info_succeed_ack = 9651;
+    public static final int activity_ginger_bread_info_failed_ack = 9652;
+    public static final int activity_ginger_bread_make_req = 9653;
+    public static final int activity_ginger_bread_make_succeed_ack = 9654;
+    public static final int activity_ginger_bread_make_failed_ack = 9655;
+    public static final int activity_ginger_bread_take_req = 9656;
+    public static final int activity_ginger_bread_take_succeed_ack = 9657;
+    public static final int activity_ginger_bread_take_failed_ack = 9658;
+    public static final int activity_ginger_bread_quest_reward_receive_req = 9659;
+    public static final int activity_ginger_bread_quest_reward_receive_succeed_ack = 9660;
+    public static final int activity_ginger_bread_quest_reward_receive_failed_ack = 9661;
     public static final int activity_avg_reward_receive_req = 9701;
     public static final int activity_avg_reward_receive_succeed_ack = 9702;
     public static final int activity_avg_reward_receive_failed_ack = 9703;
@@ -1179,6 +1207,8 @@ public class NetMsgId {
     public static final int guide_mission_state_notify = 10065;
     public static final int activity_malllogin_rewards_notify = 10066;
     public static final int achievement_complete_notify = 10067;
+    public static final int activity_ginger_bread_energy_convert_notify = 10068;
+    public static final int gacha_end_item_change_notify = 10069;
     public static final int activity_mining_apply_req = 11001;
     public static final int activity_mining_apply_succeed_ack = 11002;
     public static final int activity_mining_apply_failed_ack = 11003;

@@ -2107,9 +2107,9 @@ public final class Public {
   }
 
   /**
-   * Protobuf type {@code UI32s}
+   * Protobuf type {@code UI32S}
    */
-  public static final class UI32s extends ProtoMessage<UI32s> implements Cloneable {
+  public static final class UI32S extends ProtoMessage<UI32S> implements Cloneable {
     private static final long serialVersionUID = 0L;
 
     /**
@@ -2122,14 +2122,14 @@ public final class Public {
      */
     private final RepeatedInt values_ = RepeatedInt.newEmptyInstance();
 
-    private UI32s() {
+    private UI32S() {
     }
 
     /**
-     * @return a new empty instance of {@code UI32s}
+     * @return a new empty instance of {@code UI32S}
      */
-    public static UI32s newInstance() {
-      return new UI32s();
+    public static UI32S newInstance() {
+      return new UI32S();
     }
 
     /**
@@ -2144,7 +2144,7 @@ public final class Public {
      * <code>optional bytes NextPackage = 2047;</code>
      * @return this
      */
-    public UI32s clearNextPackage() {
+    public UI32S clearNextPackage() {
       bitField0_ &= ~0x00000001;
       nextPackage.clear();
       return this;
@@ -2183,7 +2183,7 @@ public final class Public {
      * @param value the nextPackage to add
      * @return this
      */
-    public UI32s addNextPackage(final byte value) {
+    public UI32S addNextPackage(final byte value) {
       bitField0_ |= 0x00000001;
       nextPackage.add(value);
       return this;
@@ -2194,7 +2194,7 @@ public final class Public {
      * @param values the nextPackage to add
      * @return this
      */
-    public UI32s addAllNextPackage(final byte... values) {
+    public UI32S addAllNextPackage(final byte... values) {
       bitField0_ |= 0x00000001;
       nextPackage.addAll(values);
       return this;
@@ -2205,7 +2205,7 @@ public final class Public {
      * @param values the nextPackage to set
      * @return this
      */
-    public UI32s setNextPackage(final byte... values) {
+    public UI32S setNextPackage(final byte... values) {
       bitField0_ |= 0x00000001;
       nextPackage.copyFrom(values);
       return this;
@@ -2223,7 +2223,7 @@ public final class Public {
      * <code>repeated uint32 Values = 1;</code>
      * @return this
      */
-    public UI32s clearValues() {
+    public UI32S clearValues() {
       bitField0_ &= ~0x00000002;
       values_.clear();
       return this;
@@ -2262,7 +2262,7 @@ public final class Public {
      * @param value the values_ to add
      * @return this
      */
-    public UI32s addValues(final int value) {
+    public UI32S addValues(final int value) {
       bitField0_ |= 0x00000002;
       values_.add(value);
       return this;
@@ -2273,14 +2273,14 @@ public final class Public {
      * @param values the values_ to add
      * @return this
      */
-    public UI32s addAllValues(final int... values) {
+    public UI32S addAllValues(final int... values) {
       bitField0_ |= 0x00000002;
       values_.addAll(values);
       return this;
     }
 
     @Override
-    public UI32s copyFrom(final UI32s other) {
+    public UI32S copyFrom(final UI32S other) {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
@@ -2291,7 +2291,7 @@ public final class Public {
     }
 
     @Override
-    public UI32s mergeFrom(final UI32s other) {
+    public UI32S mergeFrom(final UI32S other) {
       if (other.isEmpty()) {
         return this;
       }
@@ -2306,7 +2306,7 @@ public final class Public {
     }
 
     @Override
-    public UI32s clear() {
+    public UI32S clear() {
       if (isEmpty()) {
         return this;
       }
@@ -2318,7 +2318,7 @@ public final class Public {
     }
 
     @Override
-    public UI32s clearQuick() {
+    public UI32S clearQuick() {
       if (isEmpty()) {
         return this;
       }
@@ -2334,10 +2334,10 @@ public final class Public {
       if (o == this) {
         return true;
       }
-      if (!(o instanceof UI32s)) {
+      if (!(o instanceof UI32S)) {
         return false;
       }
-      UI32s other = (UI32s) o;
+      UI32S other = (UI32S) o;
       return bitField0_ == other.bitField0_
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
         && (!hasValues() || values_.equals(other.values_));
@@ -2371,7 +2371,7 @@ public final class Public {
 
     @Override
     @SuppressWarnings("fallthrough")
-    public UI32s mergeFrom(final ProtoSource input) throws IOException {
+    public UI32S mergeFrom(final ProtoSource input) throws IOException {
       // Enabled Fall-Through Optimization (QuickBuffers)
       int tag = input.readTag();
       while (true) {
@@ -2427,7 +2427,7 @@ public final class Public {
     }
 
     @Override
-    public UI32s mergeFrom(final JsonSource input) throws IOException {
+    public UI32S mergeFrom(final JsonSource input) throws IOException {
       if (!input.beginObject()) {
         return this;
       }
@@ -2466,8 +2466,8 @@ public final class Public {
     }
 
     @Override
-    public UI32s clone() {
-      return new UI32s().copyFrom(this);
+    public UI32S clone() {
+      return new UI32S().copyFrom(this);
     }
 
     @Override
@@ -2475,31 +2475,31 @@ public final class Public {
       return ((bitField0_) == 0);
     }
 
-    public static UI32s parseFrom(final byte[] data) throws InvalidProtocolBufferException {
-      return ProtoMessage.mergeFrom(new UI32s(), data).checkInitialized();
+    public static UI32S parseFrom(final byte[] data) throws InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new UI32S(), data).checkInitialized();
     }
 
-    public static UI32s parseFrom(final ProtoSource input) throws IOException {
-      return ProtoMessage.mergeFrom(new UI32s(), input).checkInitialized();
+    public static UI32S parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new UI32S(), input).checkInitialized();
     }
 
-    public static UI32s parseFrom(final JsonSource input) throws IOException {
-      return ProtoMessage.mergeFrom(new UI32s(), input).checkInitialized();
+    public static UI32S parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new UI32S(), input).checkInitialized();
     }
 
     /**
-     * @return factory for creating UI32s messages
+     * @return factory for creating UI32S messages
      */
-    public static MessageFactory<UI32s> getFactory() {
-      return UI32sFactory.INSTANCE;
+    public static MessageFactory<UI32S> getFactory() {
+      return UI32SFactory.INSTANCE;
     }
 
-    private enum UI32sFactory implements MessageFactory<UI32s> {
+    private enum UI32SFactory implements MessageFactory<UI32S> {
       INSTANCE;
 
       @Override
-      public UI32s create() {
-        return UI32s.newInstance();
+      public UI32S create() {
+        return UI32S.newInstance();
       }
     }
 
@@ -7042,6 +7042,11 @@ public final class Public {
     private int skinId;
 
     /**
+     * <code>optional uint32 AvatorFrame = 11;</code>
+     */
+    private int avatorFrame;
+
+    /**
      * <code>optional bool Gender = 5;</code>
      */
     private boolean gender;
@@ -7341,11 +7346,48 @@ public final class Public {
     }
 
     /**
+     * <code>optional uint32 AvatorFrame = 11;</code>
+     * @return whether the avatorFrame field is set
+     */
+    public boolean hasAvatorFrame() {
+      return (bitField0_ & 0x00000080) != 0;
+    }
+
+    /**
+     * <code>optional uint32 AvatorFrame = 11;</code>
+     * @return this
+     */
+    public AccInfo clearAvatorFrame() {
+      bitField0_ &= ~0x00000080;
+      avatorFrame = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 AvatorFrame = 11;</code>
+     * @return the avatorFrame
+     */
+    public int getAvatorFrame() {
+      return avatorFrame;
+    }
+
+    /**
+     * <code>optional uint32 AvatorFrame = 11;</code>
+     * @param value the avatorFrame to set
+     * @return this
+     */
+    public AccInfo setAvatorFrame(final int value) {
+      bitField0_ |= 0x00000080;
+      avatorFrame = value;
+      return this;
+    }
+
+    /**
      * <code>optional bool Gender = 5;</code>
      * @return whether the gender field is set
      */
     public boolean hasGender() {
-      return (bitField0_ & 0x00000080) != 0;
+      return (bitField0_ & 0x00000100) != 0;
     }
 
     /**
@@ -7353,7 +7395,7 @@ public final class Public {
      * @return this
      */
     public AccInfo clearGender() {
-      bitField0_ &= ~0x00000080;
+      bitField0_ &= ~0x00000100;
       gender = false;
       return this;
     }
@@ -7372,7 +7414,7 @@ public final class Public {
      * @return this
      */
     public AccInfo setGender(final boolean value) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       gender = value;
       return this;
     }
@@ -7382,7 +7424,7 @@ public final class Public {
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000100) != 0;
+      return (bitField0_ & 0x00000200) != 0;
     }
 
     /**
@@ -7390,7 +7432,7 @@ public final class Public {
      * @return this
      */
     public AccInfo clearNextPackage() {
-      bitField0_ &= ~0x00000100;
+      bitField0_ &= ~0x00000200;
       nextPackage.clear();
       return this;
     }
@@ -7419,7 +7461,7 @@ public final class Public {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       return nextPackage;
     }
 
@@ -7429,7 +7471,7 @@ public final class Public {
      * @return this
      */
     public AccInfo addNextPackage(final byte value) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       nextPackage.add(value);
       return this;
     }
@@ -7440,7 +7482,7 @@ public final class Public {
      * @return this
      */
     public AccInfo addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       nextPackage.addAll(values);
       return this;
     }
@@ -7451,7 +7493,7 @@ public final class Public {
      * @return this
      */
     public AccInfo setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -7461,7 +7503,7 @@ public final class Public {
      * @return whether the nickName field is set
      */
     public boolean hasNickName() {
-      return (bitField0_ & 0x00000200) != 0;
+      return (bitField0_ & 0x00000400) != 0;
     }
 
     /**
@@ -7469,7 +7511,7 @@ public final class Public {
      * @return this
      */
     public AccInfo clearNickName() {
-      bitField0_ &= ~0x00000200;
+      bitField0_ &= ~0x00000400;
       nickName.clear();
       return this;
     }
@@ -7495,7 +7537,7 @@ public final class Public {
      * @return internal {@code Utf8String} representation of nickName for modifications
      */
     public Utf8String getMutableNickNameBytes() {
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       return this.nickName;
     }
 
@@ -7505,7 +7547,7 @@ public final class Public {
      * @return this
      */
     public AccInfo setNickName(final CharSequence value) {
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       nickName.copyFrom(value);
       return this;
     }
@@ -7516,7 +7558,7 @@ public final class Public {
      * @return this
      */
     public AccInfo setNickName(final Utf8String value) {
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       nickName.copyFrom(value);
       return this;
     }
@@ -7526,7 +7568,7 @@ public final class Public {
      * @return whether the signature field is set
      */
     public boolean hasSignature() {
-      return (bitField0_ & 0x00000400) != 0;
+      return (bitField0_ & 0x00000800) != 0;
     }
 
     /**
@@ -7534,7 +7576,7 @@ public final class Public {
      * @return this
      */
     public AccInfo clearSignature() {
-      bitField0_ &= ~0x00000400;
+      bitField0_ &= ~0x00000800;
       signature.clear();
       return this;
     }
@@ -7560,7 +7602,7 @@ public final class Public {
      * @return internal {@code Utf8String} representation of signature for modifications
      */
     public Utf8String getMutableSignatureBytes() {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       return this.signature;
     }
 
@@ -7570,7 +7612,7 @@ public final class Public {
      * @return this
      */
     public AccInfo setSignature(final CharSequence value) {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       signature.copyFrom(value);
       return this;
     }
@@ -7581,7 +7623,7 @@ public final class Public {
      * @return this
      */
     public AccInfo setSignature(final Utf8String value) {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       signature.copyFrom(value);
       return this;
     }
@@ -7591,7 +7633,7 @@ public final class Public {
      * @return whether the chars field is set
      */
     public boolean hasChars() {
-      return (bitField0_ & 0x00000800) != 0;
+      return (bitField0_ & 0x00001000) != 0;
     }
 
     /**
@@ -7599,7 +7641,7 @@ public final class Public {
      * @return this
      */
     public AccInfo clearChars() {
-      bitField0_ &= ~0x00000800;
+      bitField0_ &= ~0x00001000;
       chars.clear();
       return this;
     }
@@ -7628,7 +7670,7 @@ public final class Public {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<CharShow> getMutableChars() {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       return chars;
     }
 
@@ -7638,7 +7680,7 @@ public final class Public {
      * @return this
      */
     public AccInfo addChars(final CharShow value) {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       chars.add(value);
       return this;
     }
@@ -7649,7 +7691,7 @@ public final class Public {
      * @return this
      */
     public AccInfo addAllChars(final CharShow... values) {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       chars.addAll(values);
       return this;
     }
@@ -7659,7 +7701,7 @@ public final class Public {
      * @return whether the newbies field is set
      */
     public boolean hasNewbies() {
-      return (bitField0_ & 0x00001000) != 0;
+      return (bitField0_ & 0x00002000) != 0;
     }
 
     /**
@@ -7667,7 +7709,7 @@ public final class Public {
      * @return this
      */
     public AccInfo clearNewbies() {
-      bitField0_ &= ~0x00001000;
+      bitField0_ &= ~0x00002000;
       newbies.clear();
       return this;
     }
@@ -7696,7 +7738,7 @@ public final class Public {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<NewbieInfo> getMutableNewbies() {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       return newbies;
     }
 
@@ -7706,7 +7748,7 @@ public final class Public {
      * @return this
      */
     public AccInfo addNewbies(final NewbieInfo value) {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       newbies.add(value);
       return this;
     }
@@ -7717,7 +7759,7 @@ public final class Public {
      * @return this
      */
     public AccInfo addAllNewbies(final NewbieInfo... values) {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       newbies.addAll(values);
       return this;
     }
@@ -7734,6 +7776,7 @@ public final class Public {
         titlePrefix = other.titlePrefix;
         titleSuffix = other.titleSuffix;
         skinId = other.skinId;
+        avatorFrame = other.avatorFrame;
         gender = other.gender;
         nextPackage.copyFrom(other.nextPackage);
         nickName.copyFrom(other.nickName);
@@ -7771,6 +7814,9 @@ public final class Public {
       if (other.hasSkinId()) {
         setSkinId(other.skinId);
       }
+      if (other.hasAvatorFrame()) {
+        setAvatorFrame(other.avatorFrame);
+      }
       if (other.hasGender()) {
         setGender(other.gender);
       }
@@ -7806,6 +7852,7 @@ public final class Public {
       titlePrefix = 0;
       titleSuffix = 0;
       skinId = 0;
+      avatorFrame = 0;
       gender = false;
       nextPackage.clear();
       nickName.clear();
@@ -7847,6 +7894,7 @@ public final class Public {
         && (!hasTitlePrefix() || titlePrefix == other.titlePrefix)
         && (!hasTitleSuffix() || titleSuffix == other.titleSuffix)
         && (!hasSkinId() || skinId == other.skinId)
+        && (!hasAvatorFrame() || avatorFrame == other.avatorFrame)
         && (!hasGender() || gender == other.gender)
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
         && (!hasNickName() || nickName.equals(other.nickName))
@@ -7886,28 +7934,32 @@ public final class Public {
         output.writeUInt32NoTag(skinId);
       }
       if ((bitField0_ & 0x00000080) != 0) {
+        output.writeRawByte((byte) 88);
+        output.writeUInt32NoTag(avatorFrame);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
         output.writeRawByte((byte) 40);
         output.writeBoolNoTag(gender);
       }
-      if ((bitField0_ & 0x00000100) != 0) {
+      if ((bitField0_ & 0x00000200) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
-      if ((bitField0_ & 0x00000200) != 0) {
+      if ((bitField0_ & 0x00000400) != 0) {
         output.writeRawByte((byte) 18);
         output.writeStringNoTag(nickName);
       }
-      if ((bitField0_ & 0x00000400) != 0) {
+      if ((bitField0_ & 0x00000800) != 0) {
         output.writeRawByte((byte) 50);
         output.writeStringNoTag(signature);
       }
-      if ((bitField0_ & 0x00000800) != 0) {
+      if ((bitField0_ & 0x00001000) != 0) {
         for (int i = 0; i < chars.length(); i++) {
           output.writeRawByte((byte) 74);
           output.writeMessageNoTag(chars.get(i));
         }
       }
-      if ((bitField0_ & 0x00001000) != 0) {
+      if ((bitField0_ & 0x00002000) != 0) {
         for (int i = 0; i < newbies.length(); i++) {
           output.writeRawByte((byte) 114);
           output.writeMessageNoTag(newbies.get(i));
@@ -7940,21 +7992,24 @@ public final class Public {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(skinId);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        size += 2;
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(avatorFrame);
       }
       if ((bitField0_ & 0x00000100) != 0) {
-        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+        size += 2;
       }
       if ((bitField0_ & 0x00000200) != 0) {
-        size += 1 + ProtoSink.computeStringSizeNoTag(nickName);
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       if ((bitField0_ & 0x00000400) != 0) {
-        size += 1 + ProtoSink.computeStringSizeNoTag(signature);
+        size += 1 + ProtoSink.computeStringSizeNoTag(nickName);
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        size += (1 * chars.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chars);
+        size += 1 + ProtoSink.computeStringSizeNoTag(signature);
       }
       if ((bitField0_ & 0x00001000) != 0) {
+        size += (1 * chars.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chars);
+      }
+      if ((bitField0_ & 0x00002000) != 0) {
         size += (1 * newbies.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(newbies);
       }
       return size;
@@ -8026,6 +8081,15 @@ public final class Public {
             skinId = input.readUInt32();
             bitField0_ |= 0x00000040;
             tag = input.readTag();
+            if (tag != 88) {
+              break;
+            }
+          }
+          case 88: {
+            // avatorFrame
+            avatorFrame = input.readUInt32();
+            bitField0_ |= 0x00000080;
+            tag = input.readTag();
             if (tag != 40) {
               break;
             }
@@ -8033,7 +8097,7 @@ public final class Public {
           case 40: {
             // gender
             gender = input.readBool();
-            bitField0_ |= 0x00000080;
+            bitField0_ |= 0x00000100;
             tag = input.readTag();
             if (tag != 16378) {
               break;
@@ -8042,7 +8106,7 @@ public final class Public {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000100;
+            bitField0_ |= 0x00000200;
             tag = input.readTag();
             if (tag != 18) {
               break;
@@ -8051,7 +8115,7 @@ public final class Public {
           case 18: {
             // nickName
             input.readString(nickName);
-            bitField0_ |= 0x00000200;
+            bitField0_ |= 0x00000400;
             tag = input.readTag();
             if (tag != 50) {
               break;
@@ -8060,7 +8124,7 @@ public final class Public {
           case 50: {
             // signature
             input.readString(signature);
-            bitField0_ |= 0x00000400;
+            bitField0_ |= 0x00000800;
             tag = input.readTag();
             if (tag != 74) {
               break;
@@ -8069,7 +8133,7 @@ public final class Public {
           case 74: {
             // chars
             tag = input.readRepeatedMessage(chars, tag);
-            bitField0_ |= 0x00000800;
+            bitField0_ |= 0x00001000;
             if (tag != 114) {
               break;
             }
@@ -8077,7 +8141,7 @@ public final class Public {
           case 114: {
             // newbies
             tag = input.readRepeatedMessage(newbies, tag);
-            bitField0_ |= 0x00001000;
+            bitField0_ |= 0x00002000;
             if (tag != 0) {
               break;
             }
@@ -8121,21 +8185,24 @@ public final class Public {
         output.writeUInt32(FieldNames.skinId, skinId);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        output.writeBool(FieldNames.gender, gender);
+        output.writeUInt32(FieldNames.avatorFrame, avatorFrame);
       }
       if ((bitField0_ & 0x00000100) != 0) {
-        output.writeBytes(FieldNames.nextPackage, nextPackage);
+        output.writeBool(FieldNames.gender, gender);
       }
       if ((bitField0_ & 0x00000200) != 0) {
-        output.writeString(FieldNames.nickName, nickName);
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       if ((bitField0_ & 0x00000400) != 0) {
-        output.writeString(FieldNames.signature, signature);
+        output.writeString(FieldNames.nickName, nickName);
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        output.writeRepeatedMessage(FieldNames.chars, chars);
+        output.writeString(FieldNames.signature, signature);
       }
       if ((bitField0_ & 0x00001000) != 0) {
+        output.writeRepeatedMessage(FieldNames.chars, chars);
+      }
+      if ((bitField0_ & 0x00002000) != 0) {
         output.writeRepeatedMessage(FieldNames.newbies, newbies);
       }
       output.endObject();
@@ -8225,11 +8292,22 @@ public final class Public {
             }
             break;
           }
+          case 1582157058: {
+            if (input.isAtField(FieldNames.avatorFrame)) {
+              if (!input.trySkipNullValue()) {
+                avatorFrame = input.readUInt32();
+                bitField0_ |= 0x00000080;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case 2129321697: {
             if (input.isAtField(FieldNames.gender)) {
               if (!input.trySkipNullValue()) {
                 gender = input.readBool();
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000100;
               }
             } else {
               input.skipUnknownField();
@@ -8240,7 +8318,7 @@ public final class Public {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000200;
               }
             } else {
               input.skipUnknownField();
@@ -8251,7 +8329,7 @@ public final class Public {
             if (input.isAtField(FieldNames.nickName)) {
               if (!input.trySkipNullValue()) {
                 input.readString(nickName);
-                bitField0_ |= 0x00000200;
+                bitField0_ |= 0x00000400;
               }
             } else {
               input.skipUnknownField();
@@ -8262,7 +8340,7 @@ public final class Public {
             if (input.isAtField(FieldNames.signature)) {
               if (!input.trySkipNullValue()) {
                 input.readString(signature);
-                bitField0_ |= 0x00000400;
+                bitField0_ |= 0x00000800;
               }
             } else {
               input.skipUnknownField();
@@ -8273,7 +8351,7 @@ public final class Public {
             if (input.isAtField(FieldNames.chars)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(chars);
-                bitField0_ |= 0x00000800;
+                bitField0_ |= 0x00001000;
               }
             } else {
               input.skipUnknownField();
@@ -8284,7 +8362,7 @@ public final class Public {
             if (input.isAtField(FieldNames.newbies)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(newbies);
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00002000;
               }
             } else {
               input.skipUnknownField();
@@ -8356,6 +8434,8 @@ public final class Public {
       static final FieldName titleSuffix = FieldName.forField("TitleSuffix");
 
       static final FieldName skinId = FieldName.forField("SkinId");
+
+      static final FieldName avatorFrame = FieldName.forField("AvatorFrame");
 
       static final FieldName gender = FieldName.forField("Gender");
 
@@ -34828,6 +34908,453 @@ public final class Public {
   }
 
   /**
+   * Protobuf type {@code AvatarFrame}
+   */
+  public static final class AvatarFrame extends ProtoMessage<AvatarFrame> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     */
+    private int qty;
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     */
+    private int tid;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private AvatarFrame() {
+    }
+
+    /**
+     * @return a new empty instance of {@code AvatarFrame}
+     */
+    public static AvatarFrame newInstance() {
+      return new AvatarFrame();
+    }
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     * @return whether the qty field is set
+     */
+    public boolean hasQty() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     * @return this
+     */
+    public AvatarFrame clearQty() {
+      bitField0_ &= ~0x00000001;
+      qty = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     * @return the qty
+     */
+    public int getQty() {
+      return qty;
+    }
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     * @param value the qty to set
+     * @return this
+     */
+    public AvatarFrame setQty(final int value) {
+      bitField0_ |= 0x00000001;
+      qty = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return whether the tid field is set
+     */
+    public boolean hasTid() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return this
+     */
+    public AvatarFrame clearTid() {
+      bitField0_ &= ~0x00000002;
+      tid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return the tid
+     */
+    public int getTid() {
+      return tid;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @param value the tid to set
+     * @return this
+     */
+    public AvatarFrame setTid(final int value) {
+      bitField0_ |= 0x00000002;
+      tid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public AvatarFrame clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public AvatarFrame addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public AvatarFrame addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public AvatarFrame setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public AvatarFrame copyFrom(final AvatarFrame other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        qty = other.qty;
+        tid = other.tid;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public AvatarFrame mergeFrom(final AvatarFrame other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasQty()) {
+        setQty(other.qty);
+      }
+      if (other.hasTid()) {
+        setTid(other.tid);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public AvatarFrame clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      qty = 0;
+      tid = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public AvatarFrame clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof AvatarFrame)) {
+        return false;
+      }
+      AvatarFrame other = (AvatarFrame) o;
+      return bitField0_ == other.bitField0_
+        && (!hasQty() || qty == other.qty)
+        && (!hasTid() || tid == other.tid)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeInt32NoTag(qty);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeInt32SizeNoTag(qty);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public AvatarFrame mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16: {
+            // qty
+            qty = input.readInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 8) {
+              break;
+            }
+          }
+          case 8: {
+            // tid
+            tid = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeInt32(FieldNames.qty, qty);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.tid, tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public AvatarFrame mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 81558: {
+            if (input.isAtField(FieldNames.qty)) {
+              if (!input.trySkipNullValue()) {
+                qty = input.readInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 84079: {
+            if (input.isAtField(FieldNames.tid)) {
+              if (!input.trySkipNullValue()) {
+                tid = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public AvatarFrame clone() {
+      return new AvatarFrame().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static AvatarFrame parseFrom(final byte[] data) throws InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new AvatarFrame(), data).checkInitialized();
+    }
+
+    public static AvatarFrame parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new AvatarFrame(), input).checkInitialized();
+    }
+
+    public static AvatarFrame parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new AvatarFrame(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating AvatarFrame messages
+     */
+    public static MessageFactory<AvatarFrame> getFactory() {
+      return AvatarFrameFactory.INSTANCE;
+    }
+
+    private enum AvatarFrameFactory implements MessageFactory<AvatarFrame> {
+      INSTANCE;
+
+      @Override
+      public AvatarFrame create() {
+        return AvatarFrame.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName qty = FieldName.forField("Qty");
+
+      static final FieldName tid = FieldName.forField("Tid");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
    * Protobuf type {@code ChangeInfo}
    */
   public static final class ChangeInfo extends ProtoMessage<ChangeInfo> implements Cloneable {
@@ -41637,6 +42164,11 @@ public final class Public {
     private int dormLikeNum;
 
     /**
+     * <code>optional uint32 AvatarFrame = 18;</code>
+     */
+    private int avatarFrame;
+
+    /**
      * <code>optional .DormOutInfo DormOutInfo = 16;</code>
      */
     private final DormOutInfo dormOutInfo = DormOutInfo.newInstance();
@@ -41973,11 +42505,48 @@ public final class Public {
     }
 
     /**
+     * <code>optional uint32 AvatarFrame = 18;</code>
+     * @return whether the avatarFrame field is set
+     */
+    public boolean hasAvatarFrame() {
+      return (bitField0_ & 0x00000100) != 0;
+    }
+
+    /**
+     * <code>optional uint32 AvatarFrame = 18;</code>
+     * @return this
+     */
+    public Friend clearAvatarFrame() {
+      bitField0_ &= ~0x00000100;
+      avatarFrame = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 AvatarFrame = 18;</code>
+     * @return the avatarFrame
+     */
+    public int getAvatarFrame() {
+      return avatarFrame;
+    }
+
+    /**
+     * <code>optional uint32 AvatarFrame = 18;</code>
+     * @param value the avatarFrame to set
+     * @return this
+     */
+    public Friend setAvatarFrame(final int value) {
+      bitField0_ |= 0x00000100;
+      avatarFrame = value;
+      return this;
+    }
+
+    /**
      * <code>optional .DormOutInfo DormOutInfo = 16;</code>
      * @return whether the dormOutInfo field is set
      */
     public boolean hasDormOutInfo() {
-      return (bitField0_ & 0x00000100) != 0;
+      return (bitField0_ & 0x00000200) != 0;
     }
 
     /**
@@ -41985,7 +42554,7 @@ public final class Public {
      * @return this
      */
     public Friend clearDormOutInfo() {
-      bitField0_ &= ~0x00000100;
+      bitField0_ &= ~0x00000200;
       dormOutInfo.clear();
       return this;
     }
@@ -42014,7 +42583,7 @@ public final class Public {
      * @return internal storage object for modifications
      */
     public DormOutInfo getMutableDormOutInfo() {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       return dormOutInfo;
     }
 
@@ -42024,7 +42593,7 @@ public final class Public {
      * @return this
      */
     public Friend setDormOutInfo(final DormOutInfo value) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       dormOutInfo.copyFrom(value);
       return this;
     }
@@ -42034,7 +42603,7 @@ public final class Public {
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000200) != 0;
+      return (bitField0_ & 0x00000400) != 0;
     }
 
     /**
@@ -42042,7 +42611,7 @@ public final class Public {
      * @return this
      */
     public Friend clearNextPackage() {
-      bitField0_ &= ~0x00000200;
+      bitField0_ &= ~0x00000400;
       nextPackage.clear();
       return this;
     }
@@ -42071,7 +42640,7 @@ public final class Public {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       return nextPackage;
     }
 
@@ -42081,7 +42650,7 @@ public final class Public {
      * @return this
      */
     public Friend addNextPackage(final byte value) {
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       nextPackage.add(value);
       return this;
     }
@@ -42092,7 +42661,7 @@ public final class Public {
      * @return this
      */
     public Friend addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       nextPackage.addAll(values);
       return this;
     }
@@ -42103,7 +42672,7 @@ public final class Public {
      * @return this
      */
     public Friend setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -42113,7 +42682,7 @@ public final class Public {
      * @return whether the nickName field is set
      */
     public boolean hasNickName() {
-      return (bitField0_ & 0x00000400) != 0;
+      return (bitField0_ & 0x00000800) != 0;
     }
 
     /**
@@ -42121,7 +42690,7 @@ public final class Public {
      * @return this
      */
     public Friend clearNickName() {
-      bitField0_ &= ~0x00000400;
+      bitField0_ &= ~0x00000800;
       nickName.clear();
       return this;
     }
@@ -42147,7 +42716,7 @@ public final class Public {
      * @return internal {@code Utf8String} representation of nickName for modifications
      */
     public Utf8String getMutableNickNameBytes() {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       return this.nickName;
     }
 
@@ -42157,7 +42726,7 @@ public final class Public {
      * @return this
      */
     public Friend setNickName(final CharSequence value) {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       nickName.copyFrom(value);
       return this;
     }
@@ -42168,7 +42737,7 @@ public final class Public {
      * @return this
      */
     public Friend setNickName(final Utf8String value) {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       nickName.copyFrom(value);
       return this;
     }
@@ -42178,7 +42747,7 @@ public final class Public {
      * @return whether the signature field is set
      */
     public boolean hasSignature() {
-      return (bitField0_ & 0x00000800) != 0;
+      return (bitField0_ & 0x00001000) != 0;
     }
 
     /**
@@ -42186,7 +42755,7 @@ public final class Public {
      * @return this
      */
     public Friend clearSignature() {
-      bitField0_ &= ~0x00000800;
+      bitField0_ &= ~0x00001000;
       signature.clear();
       return this;
     }
@@ -42212,7 +42781,7 @@ public final class Public {
      * @return internal {@code Utf8String} representation of signature for modifications
      */
     public Utf8String getMutableSignatureBytes() {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       return this.signature;
     }
 
@@ -42222,7 +42791,7 @@ public final class Public {
      * @return this
      */
     public Friend setSignature(final CharSequence value) {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       signature.copyFrom(value);
       return this;
     }
@@ -42233,7 +42802,7 @@ public final class Public {
      * @return this
      */
     public Friend setSignature(final Utf8String value) {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       signature.copyFrom(value);
       return this;
     }
@@ -42243,7 +42812,7 @@ public final class Public {
      * @return whether the charShows field is set
      */
     public boolean hasCharShows() {
-      return (bitField0_ & 0x00001000) != 0;
+      return (bitField0_ & 0x00002000) != 0;
     }
 
     /**
@@ -42251,7 +42820,7 @@ public final class Public {
      * @return this
      */
     public Friend clearCharShows() {
-      bitField0_ &= ~0x00001000;
+      bitField0_ &= ~0x00002000;
       charShows.clear();
       return this;
     }
@@ -42280,7 +42849,7 @@ public final class Public {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<CharShow> getMutableCharShows() {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       return charShows;
     }
 
@@ -42290,7 +42859,7 @@ public final class Public {
      * @return this
      */
     public Friend addCharShows(final CharShow value) {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       charShows.add(value);
       return this;
     }
@@ -42301,7 +42870,7 @@ public final class Public {
      * @return this
      */
     public Friend addAllCharShows(final CharShow... values) {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       charShows.addAll(values);
       return this;
     }
@@ -42311,7 +42880,7 @@ public final class Public {
      * @return whether the honors field is set
      */
     public boolean hasHonors() {
-      return (bitField0_ & 0x00002000) != 0;
+      return (bitField0_ & 0x00004000) != 0;
     }
 
     /**
@@ -42319,7 +42888,7 @@ public final class Public {
      * @return this
      */
     public Friend clearHonors() {
-      bitField0_ &= ~0x00002000;
+      bitField0_ &= ~0x00004000;
       honors.clear();
       return this;
     }
@@ -42348,7 +42917,7 @@ public final class Public {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<HonorInfo> getMutableHonors() {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       return honors;
     }
 
@@ -42358,7 +42927,7 @@ public final class Public {
      * @return this
      */
     public Friend addHonors(final HonorInfo value) {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       honors.add(value);
       return this;
     }
@@ -42369,7 +42938,7 @@ public final class Public {
      * @return this
      */
     public Friend addAllHonors(final HonorInfo... values) {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       honors.addAll(values);
       return this;
     }
@@ -42387,6 +42956,7 @@ public final class Public {
         titlePrefix = other.titlePrefix;
         titleSuffix = other.titleSuffix;
         dormLikeNum = other.dormLikeNum;
+        avatarFrame = other.avatarFrame;
         dormOutInfo.copyFrom(other.dormOutInfo);
         nextPackage.copyFrom(other.nextPackage);
         nickName.copyFrom(other.nickName);
@@ -42427,6 +42997,9 @@ public final class Public {
       if (other.hasDormLikeNum()) {
         setDormLikeNum(other.dormLikeNum);
       }
+      if (other.hasAvatarFrame()) {
+        setAvatarFrame(other.avatarFrame);
+      }
       if (other.hasDormOutInfo()) {
         getMutableDormOutInfo().mergeFrom(other.dormOutInfo);
       }
@@ -42463,6 +43036,7 @@ public final class Public {
       titlePrefix = 0;
       titleSuffix = 0;
       dormLikeNum = 0;
+      avatarFrame = 0;
       dormOutInfo.clear();
       nextPackage.clear();
       nickName.clear();
@@ -42506,6 +43080,7 @@ public final class Public {
         && (!hasTitlePrefix() || titlePrefix == other.titlePrefix)
         && (!hasTitleSuffix() || titleSuffix == other.titleSuffix)
         && (!hasDormLikeNum() || dormLikeNum == other.dormLikeNum)
+        && (!hasAvatarFrame() || avatarFrame == other.avatarFrame)
         && (!hasDormOutInfo() || dormOutInfo.equals(other.dormOutInfo))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
         && (!hasNickName() || nickName.equals(other.nickName))
@@ -42549,28 +43124,32 @@ public final class Public {
         output.writeUInt32NoTag(dormLikeNum);
       }
       if ((bitField0_ & 0x00000100) != 0) {
+        output.writeRawLittleEndian16((short) 400);
+        output.writeUInt32NoTag(avatarFrame);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
         output.writeRawLittleEndian16((short) 386);
         output.writeMessageNoTag(dormOutInfo);
       }
-      if ((bitField0_ & 0x00000200) != 0) {
+      if ((bitField0_ & 0x00000400) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
-      if ((bitField0_ & 0x00000400) != 0) {
+      if ((bitField0_ & 0x00000800) != 0) {
         output.writeRawByte((byte) 18);
         output.writeStringNoTag(nickName);
       }
-      if ((bitField0_ & 0x00000800) != 0) {
+      if ((bitField0_ & 0x00001000) != 0) {
         output.writeRawByte((byte) 74);
         output.writeStringNoTag(signature);
       }
-      if ((bitField0_ & 0x00001000) != 0) {
+      if ((bitField0_ & 0x00002000) != 0) {
         for (int i = 0; i < charShows.length(); i++) {
           output.writeRawByte((byte) 82);
           output.writeMessageNoTag(charShows.get(i));
         }
       }
-      if ((bitField0_ & 0x00002000) != 0) {
+      if ((bitField0_ & 0x00004000) != 0) {
         for (int i = 0; i < honors.length(); i++) {
           output.writeRawByte((byte) 122);
           output.writeMessageNoTag(honors.get(i));
@@ -42606,21 +43185,24 @@ public final class Public {
         size += 2 + ProtoSink.computeUInt32SizeNoTag(dormLikeNum);
       }
       if ((bitField0_ & 0x00000100) != 0) {
-        size += 2 + ProtoSink.computeMessageSizeNoTag(dormOutInfo);
+        size += 2 + ProtoSink.computeUInt32SizeNoTag(avatarFrame);
       }
       if ((bitField0_ & 0x00000200) != 0) {
-        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+        size += 2 + ProtoSink.computeMessageSizeNoTag(dormOutInfo);
       }
       if ((bitField0_ & 0x00000400) != 0) {
-        size += 1 + ProtoSink.computeStringSizeNoTag(nickName);
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        size += 1 + ProtoSink.computeStringSizeNoTag(signature);
+        size += 1 + ProtoSink.computeStringSizeNoTag(nickName);
       }
       if ((bitField0_ & 0x00001000) != 0) {
-        size += (1 * charShows.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(charShows);
+        size += 1 + ProtoSink.computeStringSizeNoTag(signature);
       }
       if ((bitField0_ & 0x00002000) != 0) {
+        size += (1 * charShows.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(charShows);
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
         size += (1 * honors.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(honors);
       }
       return size;
@@ -42701,6 +43283,15 @@ public final class Public {
             dormLikeNum = input.readUInt32();
             bitField0_ |= 0x00000080;
             tag = input.readTag();
+            if (tag != 144) {
+              break;
+            }
+          }
+          case 144: {
+            // avatarFrame
+            avatarFrame = input.readUInt32();
+            bitField0_ |= 0x00000100;
+            tag = input.readTag();
             if (tag != 130) {
               break;
             }
@@ -42708,7 +43299,7 @@ public final class Public {
           case 130: {
             // dormOutInfo
             input.readMessage(dormOutInfo);
-            bitField0_ |= 0x00000100;
+            bitField0_ |= 0x00000200;
             tag = input.readTag();
             if (tag != 16378) {
               break;
@@ -42717,7 +43308,7 @@ public final class Public {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000200;
+            bitField0_ |= 0x00000400;
             tag = input.readTag();
             if (tag != 18) {
               break;
@@ -42726,7 +43317,7 @@ public final class Public {
           case 18: {
             // nickName
             input.readString(nickName);
-            bitField0_ |= 0x00000400;
+            bitField0_ |= 0x00000800;
             tag = input.readTag();
             if (tag != 74) {
               break;
@@ -42735,7 +43326,7 @@ public final class Public {
           case 74: {
             // signature
             input.readString(signature);
-            bitField0_ |= 0x00000800;
+            bitField0_ |= 0x00001000;
             tag = input.readTag();
             if (tag != 82) {
               break;
@@ -42744,7 +43335,7 @@ public final class Public {
           case 82: {
             // charShows
             tag = input.readRepeatedMessage(charShows, tag);
-            bitField0_ |= 0x00001000;
+            bitField0_ |= 0x00002000;
             if (tag != 122) {
               break;
             }
@@ -42752,7 +43343,7 @@ public final class Public {
           case 122: {
             // honors
             tag = input.readRepeatedMessage(honors, tag);
-            bitField0_ |= 0x00002000;
+            bitField0_ |= 0x00004000;
             if (tag != 0) {
               break;
             }
@@ -42799,21 +43390,24 @@ public final class Public {
         output.writeUInt32(FieldNames.dormLikeNum, dormLikeNum);
       }
       if ((bitField0_ & 0x00000100) != 0) {
-        output.writeMessage(FieldNames.dormOutInfo, dormOutInfo);
+        output.writeUInt32(FieldNames.avatarFrame, avatarFrame);
       }
       if ((bitField0_ & 0x00000200) != 0) {
-        output.writeBytes(FieldNames.nextPackage, nextPackage);
+        output.writeMessage(FieldNames.dormOutInfo, dormOutInfo);
       }
       if ((bitField0_ & 0x00000400) != 0) {
-        output.writeString(FieldNames.nickName, nickName);
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        output.writeString(FieldNames.signature, signature);
+        output.writeString(FieldNames.nickName, nickName);
       }
       if ((bitField0_ & 0x00001000) != 0) {
-        output.writeRepeatedMessage(FieldNames.charShows, charShows);
+        output.writeString(FieldNames.signature, signature);
       }
       if ((bitField0_ & 0x00002000) != 0) {
+        output.writeRepeatedMessage(FieldNames.charShows, charShows);
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
         output.writeRepeatedMessage(FieldNames.honors, honors);
       }
       output.endObject();
@@ -42914,11 +43508,22 @@ public final class Public {
             }
             break;
           }
+          case 2042007412: {
+            if (input.isAtField(FieldNames.avatarFrame)) {
+              if (!input.trySkipNullValue()) {
+                avatarFrame = input.readUInt32();
+                bitField0_ |= 0x00000100;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -618014186: {
             if (input.isAtField(FieldNames.dormOutInfo)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(dormOutInfo);
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000200;
               }
             } else {
               input.skipUnknownField();
@@ -42929,7 +43534,7 @@ public final class Public {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000200;
+                bitField0_ |= 0x00000400;
               }
             } else {
               input.skipUnknownField();
@@ -42940,7 +43545,7 @@ public final class Public {
             if (input.isAtField(FieldNames.nickName)) {
               if (!input.trySkipNullValue()) {
                 input.readString(nickName);
-                bitField0_ |= 0x00000400;
+                bitField0_ |= 0x00000800;
               }
             } else {
               input.skipUnknownField();
@@ -42951,7 +43556,7 @@ public final class Public {
             if (input.isAtField(FieldNames.signature)) {
               if (!input.trySkipNullValue()) {
                 input.readString(signature);
-                bitField0_ |= 0x00000800;
+                bitField0_ |= 0x00001000;
               }
             } else {
               input.skipUnknownField();
@@ -42962,7 +43567,7 @@ public final class Public {
             if (input.isAtField(FieldNames.charShows)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(charShows);
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00002000;
               }
             } else {
               input.skipUnknownField();
@@ -42973,7 +43578,7 @@ public final class Public {
             if (input.isAtField(FieldNames.honors)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(honors);
-                bitField0_ |= 0x00002000;
+                bitField0_ |= 0x00004000;
               }
             } else {
               input.skipUnknownField();
@@ -43047,6 +43652,8 @@ public final class Public {
       static final FieldName titleSuffix = FieldName.forField("TitleSuffix");
 
       static final FieldName dormLikeNum = FieldName.forField("DormLikeNum");
+
+      static final FieldName avatarFrame = FieldName.forField("AvatarFrame");
 
       static final FieldName dormOutInfo = FieldName.forField("DormOutInfo");
 
@@ -100506,9 +101113,9 @@ public final class Public {
     private boolean boolean_;
 
     /**
-     * <code>optional .UI32s List = 4;</code>
+     * <code>optional .UI32S List = 4;</code>
      */
-    private final UI32s list = UI32s.newInstance();
+    private final UI32S list = UI32S.newInstance();
 
     /**
      * <code>optional bytes NextPackage = 2047;</code>
@@ -100637,7 +101244,7 @@ public final class Public {
     }
 
     /**
-     * <code>optional .UI32s List = 4;</code>
+     * <code>optional .UI32S List = 4;</code>
      * @return whether the list field is set
      */
     public boolean hasList() {
@@ -100645,7 +101252,7 @@ public final class Public {
     }
 
     /**
-     * <code>optional .UI32s List = 4;</code>
+     * <code>optional .UI32S List = 4;</code>
      * @return this
      */
     public TowerVitaOption clearList() {
@@ -100655,7 +101262,7 @@ public final class Public {
     }
 
     /**
-     * <code>optional .UI32s List = 4;</code>
+     * <code>optional .UI32S List = 4;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -100664,12 +101271,12 @@ public final class Public {
      *
      * @return internal storage object for reading
      */
-    public UI32s getList() {
+    public UI32S getList() {
       return list;
     }
 
     /**
-     * <code>optional .UI32s List = 4;</code>
+     * <code>optional .UI32S List = 4;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -100677,17 +101284,17 @@ public final class Public {
      *
      * @return internal storage object for modifications
      */
-    public UI32s getMutableList() {
+    public UI32S getMutableList() {
       bitField0_ |= 0x00000008;
       return list;
     }
 
     /**
-     * <code>optional .UI32s List = 4;</code>
+     * <code>optional .UI32S List = 4;</code>
      * @param value the list to set
      * @return this
      */
-    public TowerVitaOption setList(final UI32s value) {
+    public TowerVitaOption setList(final UI32S value) {
       bitField0_ |= 0x00000008;
       list.copyFrom(value);
       return this;
@@ -101720,6 +102327,11 @@ public final class Public {
     private int star;
 
     /**
+     * <code>optional uint32 UID = 3;</code>
+     */
+    private int uID;
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      */
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
@@ -101809,11 +102421,48 @@ public final class Public {
     }
 
     /**
+     * <code>optional uint32 UID = 3;</code>
+     * @return whether the uID field is set
+     */
+    public boolean hasUID() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 UID = 3;</code>
+     * @return this
+     */
+    public SoldierBattleReportChess clearUID() {
+      bitField0_ &= ~0x00000004;
+      uID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 UID = 3;</code>
+     * @return the uID
+     */
+    public int getUID() {
+      return uID;
+    }
+
+    /**
+     * <code>optional uint32 UID = 3;</code>
+     * @param value the uID to set
+     * @return this
+     */
+    public SoldierBattleReportChess setUID(final int value) {
+      bitField0_ |= 0x00000004;
+      uID = value;
+      return this;
+    }
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
@@ -101821,7 +102470,7 @@ public final class Public {
      * @return this
      */
     public SoldierBattleReportChess clearNextPackage() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000008;
       nextPackage.clear();
       return this;
     }
@@ -101850,7 +102499,7 @@ public final class Public {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       return nextPackage;
     }
 
@@ -101860,7 +102509,7 @@ public final class Public {
      * @return this
      */
     public SoldierBattleReportChess addNextPackage(final byte value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       nextPackage.add(value);
       return this;
     }
@@ -101871,7 +102520,7 @@ public final class Public {
      * @return this
      */
     public SoldierBattleReportChess addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       nextPackage.addAll(values);
       return this;
     }
@@ -101882,7 +102531,7 @@ public final class Public {
      * @return this
      */
     public SoldierBattleReportChess setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -101894,6 +102543,7 @@ public final class Public {
         bitField0_ = other.bitField0_;
         id = other.id;
         star = other.star;
+        uID = other.uID;
         nextPackage.copyFrom(other.nextPackage);
       }
       return this;
@@ -101911,6 +102561,9 @@ public final class Public {
       if (other.hasStar()) {
         setStar(other.star);
       }
+      if (other.hasUID()) {
+        setUID(other.uID);
+      }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
@@ -101926,6 +102579,7 @@ public final class Public {
       bitField0_ = 0;
       id = 0;
       star = 0;
+      uID = 0;
       nextPackage.clear();
       return this;
     }
@@ -101953,6 +102607,7 @@ public final class Public {
       return bitField0_ == other.bitField0_
         && (!hasId() || id == other.id)
         && (!hasStar() || star == other.star)
+        && (!hasUID() || uID == other.uID)
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
     }
 
@@ -101967,6 +102622,10 @@ public final class Public {
         output.writeUInt32NoTag(star);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 24);
+        output.writeUInt32NoTag(uID);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
@@ -101982,6 +102641,9 @@ public final class Public {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(star);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(uID);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       return size;
@@ -102008,6 +102670,15 @@ public final class Public {
             star = input.readUInt32();
             bitField0_ |= 0x00000002;
             tag = input.readTag();
+            if (tag != 24) {
+              break;
+            }
+          }
+          case 24: {
+            // uID
+            uID = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
             if (tag != 16378) {
               break;
             }
@@ -102015,7 +102686,7 @@ public final class Public {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000008;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -102045,6 +102716,9 @@ public final class Public {
         output.writeUInt32(FieldNames.star, star);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.uID, uID);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       output.endObject();
@@ -102079,11 +102753,22 @@ public final class Public {
             }
             break;
           }
+          case 84016: {
+            if (input.isAtField(FieldNames.uID)) {
+              if (!input.trySkipNullValue()) {
+                uID = input.readUInt32();
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -2082324045: {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000008;
               }
             } else {
               input.skipUnknownField();
@@ -102146,6 +102831,986 @@ public final class Public {
       static final FieldName id = FieldName.forField("Id");
 
       static final FieldName star = FieldName.forField("Star");
+
+      static final FieldName uID = FieldName.forField("UID");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierBattleReportEquipment}
+   */
+  public static final class SoldierBattleReportEquipment extends ProtoMessage<SoldierBattleReportEquipment> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     */
+    private int tid;
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     */
+    private int chessUID;
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     */
+    private int slot;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierBattleReportEquipment() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierBattleReportEquipment}
+     */
+    public static SoldierBattleReportEquipment newInstance() {
+      return new SoldierBattleReportEquipment();
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return whether the tid field is set
+     */
+    public boolean hasTid() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return this
+     */
+    public SoldierBattleReportEquipment clearTid() {
+      bitField0_ &= ~0x00000001;
+      tid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return the tid
+     */
+    public int getTid() {
+      return tid;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @param value the tid to set
+     * @return this
+     */
+    public SoldierBattleReportEquipment setTid(final int value) {
+      bitField0_ |= 0x00000001;
+      tid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @return whether the chessUID field is set
+     */
+    public boolean hasChessUID() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @return this
+     */
+    public SoldierBattleReportEquipment clearChessUID() {
+      bitField0_ &= ~0x00000002;
+      chessUID = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @return the chessUID
+     */
+    public int getChessUID() {
+      return chessUID;
+    }
+
+    /**
+     * <code>optional uint32 ChessUID = 2;</code>
+     * @param value the chessUID to set
+     * @return this
+     */
+    public SoldierBattleReportEquipment setChessUID(final int value) {
+      bitField0_ |= 0x00000002;
+      chessUID = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     * @return whether the slot field is set
+     */
+    public boolean hasSlot() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     * @return this
+     */
+    public SoldierBattleReportEquipment clearSlot() {
+      bitField0_ &= ~0x00000004;
+      slot = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     * @return the slot
+     */
+    public int getSlot() {
+      return slot;
+    }
+
+    /**
+     * <code>optional uint32 Slot = 3;</code>
+     * @param value the slot to set
+     * @return this
+     */
+    public SoldierBattleReportEquipment setSlot(final int value) {
+      bitField0_ |= 0x00000004;
+      slot = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierBattleReportEquipment clearNextPackage() {
+      bitField0_ &= ~0x00000008;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000008;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierBattleReportEquipment addNextPackage(final byte value) {
+      bitField0_ |= 0x00000008;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierBattleReportEquipment addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000008;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierBattleReportEquipment setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000008;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierBattleReportEquipment copyFrom(final SoldierBattleReportEquipment other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        tid = other.tid;
+        chessUID = other.chessUID;
+        slot = other.slot;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierBattleReportEquipment mergeFrom(final SoldierBattleReportEquipment other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasTid()) {
+        setTid(other.tid);
+      }
+      if (other.hasChessUID()) {
+        setChessUID(other.chessUID);
+      }
+      if (other.hasSlot()) {
+        setSlot(other.slot);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierBattleReportEquipment clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      tid = 0;
+      chessUID = 0;
+      slot = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierBattleReportEquipment clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierBattleReportEquipment)) {
+        return false;
+      }
+      SoldierBattleReportEquipment other = (SoldierBattleReportEquipment) o;
+      return bitField0_ == other.bitField0_
+        && (!hasTid() || tid == other.tid)
+        && (!hasChessUID() || chessUID == other.chessUID)
+        && (!hasSlot() || slot == other.slot)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(tid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(chessUID);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawByte((byte) 24);
+        output.writeUInt32NoTag(slot);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(chessUID);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(slot);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierBattleReportEquipment mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // tid
+            tid = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // chessUID
+            chessUID = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 24) {
+              break;
+            }
+          }
+          case 24: {
+            // slot
+            slot = input.readUInt32();
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.tid, tid);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.chessUID, chessUID);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeUInt32(FieldNames.slot, slot);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierBattleReportEquipment mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 84079: {
+            if (input.isAtField(FieldNames.tid)) {
+              if (!input.trySkipNullValue()) {
+                tid = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1616536912: {
+            if (input.isAtField(FieldNames.chessUID)) {
+              if (!input.trySkipNullValue()) {
+                chessUID = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 2579998: {
+            if (input.isAtField(FieldNames.slot)) {
+              if (!input.trySkipNullValue()) {
+                slot = input.readUInt32();
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierBattleReportEquipment clone() {
+      return new SoldierBattleReportEquipment().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierBattleReportEquipment parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierBattleReportEquipment(), data).checkInitialized();
+    }
+
+    public static SoldierBattleReportEquipment parseFrom(final ProtoSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierBattleReportEquipment(), input).checkInitialized();
+    }
+
+    public static SoldierBattleReportEquipment parseFrom(final JsonSource input) throws
+        IOException {
+      return ProtoMessage.mergeFrom(new SoldierBattleReportEquipment(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierBattleReportEquipment messages
+     */
+    public static MessageFactory<SoldierBattleReportEquipment> getFactory() {
+      return SoldierBattleReportEquipmentFactory.INSTANCE;
+    }
+
+    private enum SoldierBattleReportEquipmentFactory implements MessageFactory<SoldierBattleReportEquipment> {
+      INSTANCE;
+
+      @Override
+      public SoldierBattleReportEquipment create() {
+        return SoldierBattleReportEquipment.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName tid = FieldName.forField("Tid");
+
+      static final FieldName chessUID = FieldName.forField("ChessUID");
+
+      static final FieldName slot = FieldName.forField("Slot");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code SoldierBattleReportItem}
+   */
+  public static final class SoldierBattleReportItem extends ProtoMessage<SoldierBattleReportItem> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     */
+    private int qty;
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     */
+    private int tid;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private SoldierBattleReportItem() {
+    }
+
+    /**
+     * @return a new empty instance of {@code SoldierBattleReportItem}
+     */
+    public static SoldierBattleReportItem newInstance() {
+      return new SoldierBattleReportItem();
+    }
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     * @return whether the qty field is set
+     */
+    public boolean hasQty() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     * @return this
+     */
+    public SoldierBattleReportItem clearQty() {
+      bitField0_ &= ~0x00000001;
+      qty = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     * @return the qty
+     */
+    public int getQty() {
+      return qty;
+    }
+
+    /**
+     * <code>optional int32 Qty = 2;</code>
+     * @param value the qty to set
+     * @return this
+     */
+    public SoldierBattleReportItem setQty(final int value) {
+      bitField0_ |= 0x00000001;
+      qty = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return whether the tid field is set
+     */
+    public boolean hasTid() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return this
+     */
+    public SoldierBattleReportItem clearTid() {
+      bitField0_ &= ~0x00000002;
+      tid = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @return the tid
+     */
+    public int getTid() {
+      return tid;
+    }
+
+    /**
+     * <code>optional uint32 Tid = 1;</code>
+     * @param value the tid to set
+     * @return this
+     */
+    public SoldierBattleReportItem setTid(final int value) {
+      bitField0_ |= 0x00000002;
+      tid = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public SoldierBattleReportItem clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public SoldierBattleReportItem addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public SoldierBattleReportItem addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public SoldierBattleReportItem setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public SoldierBattleReportItem copyFrom(final SoldierBattleReportItem other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        qty = other.qty;
+        tid = other.tid;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierBattleReportItem mergeFrom(final SoldierBattleReportItem other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasQty()) {
+        setQty(other.qty);
+      }
+      if (other.hasTid()) {
+        setTid(other.tid);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public SoldierBattleReportItem clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      qty = 0;
+      tid = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public SoldierBattleReportItem clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof SoldierBattleReportItem)) {
+        return false;
+      }
+      SoldierBattleReportItem other = (SoldierBattleReportItem) o;
+      return bitField0_ == other.bitField0_
+        && (!hasQty() || qty == other.qty)
+        && (!hasTid() || tid == other.tid)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeInt32NoTag(qty);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeInt32SizeNoTag(qty);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public SoldierBattleReportItem mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16: {
+            // qty
+            qty = input.readInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 8) {
+              break;
+            }
+          }
+          case 8: {
+            // tid
+            tid = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeInt32(FieldNames.qty, qty);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.tid, tid);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public SoldierBattleReportItem mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 81558: {
+            if (input.isAtField(FieldNames.qty)) {
+              if (!input.trySkipNullValue()) {
+                qty = input.readInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 84079: {
+            if (input.isAtField(FieldNames.tid)) {
+              if (!input.trySkipNullValue()) {
+                tid = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public SoldierBattleReportItem clone() {
+      return new SoldierBattleReportItem().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static SoldierBattleReportItem parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new SoldierBattleReportItem(), data).checkInitialized();
+    }
+
+    public static SoldierBattleReportItem parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierBattleReportItem(), input).checkInitialized();
+    }
+
+    public static SoldierBattleReportItem parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new SoldierBattleReportItem(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating SoldierBattleReportItem messages
+     */
+    public static MessageFactory<SoldierBattleReportItem> getFactory() {
+      return SoldierBattleReportItemFactory.INSTANCE;
+    }
+
+    private enum SoldierBattleReportItemFactory implements MessageFactory<SoldierBattleReportItem> {
+      INSTANCE;
+
+      @Override
+      public SoldierBattleReportItem create() {
+        return SoldierBattleReportItem.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName qty = FieldName.forField("Qty");
+
+      static final FieldName tid = FieldName.forField("Tid");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
     }
@@ -102221,6 +103886,16 @@ public final class Public {
      * <code>repeated .SoldierBattleReportChess Chess = 8;</code>
      */
     private final RepeatedMessage<SoldierBattleReportChess> chess = RepeatedMessage.newEmptyInstance(SoldierBattleReportChess.getFactory());
+
+    /**
+     * <code>repeated .SoldierBattleReportEquipment Equipments = 13;</code>
+     */
+    private final RepeatedMessage<SoldierBattleReportEquipment> equipments = RepeatedMessage.newEmptyInstance(SoldierBattleReportEquipment.getFactory());
+
+    /**
+     * <code>repeated .SoldierBattleReportItem Items = 14;</code>
+     */
+    private final RepeatedMessage<SoldierBattleReportItem> items = RepeatedMessage.newEmptyInstance(SoldierBattleReportItem.getFactory());
 
     private SoldierBattleReport() {
     }
@@ -102873,6 +104548,142 @@ public final class Public {
       return this;
     }
 
+    /**
+     * <code>repeated .SoldierBattleReportEquipment Equipments = 13;</code>
+     * @return whether the equipments field is set
+     */
+    public boolean hasEquipments() {
+      return (bitField0_ & 0x00002000) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierBattleReportEquipment Equipments = 13;</code>
+     * @return this
+     */
+    public SoldierBattleReport clearEquipments() {
+      bitField0_ &= ~0x00002000;
+      equipments.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierBattleReportEquipment Equipments = 13;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipments()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierBattleReportEquipment> getEquipments() {
+      return equipments;
+    }
+
+    /**
+     * <code>repeated .SoldierBattleReportEquipment Equipments = 13;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierBattleReportEquipment> getMutableEquipments() {
+      bitField0_ |= 0x00002000;
+      return equipments;
+    }
+
+    /**
+     * <code>repeated .SoldierBattleReportEquipment Equipments = 13;</code>
+     * @param value the equipments to add
+     * @return this
+     */
+    public SoldierBattleReport addEquipments(final SoldierBattleReportEquipment value) {
+      bitField0_ |= 0x00002000;
+      equipments.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierBattleReportEquipment Equipments = 13;</code>
+     * @param values the equipments to add
+     * @return this
+     */
+    public SoldierBattleReport addAllEquipments(final SoldierBattleReportEquipment... values) {
+      bitField0_ |= 0x00002000;
+      equipments.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierBattleReportItem Items = 14;</code>
+     * @return whether the items field is set
+     */
+    public boolean hasItems() {
+      return (bitField0_ & 0x00004000) != 0;
+    }
+
+    /**
+     * <code>repeated .SoldierBattleReportItem Items = 14;</code>
+     * @return this
+     */
+    public SoldierBattleReport clearItems() {
+      bitField0_ &= ~0x00004000;
+      items.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierBattleReportItem Items = 14;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableItems()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<SoldierBattleReportItem> getItems() {
+      return items;
+    }
+
+    /**
+     * <code>repeated .SoldierBattleReportItem Items = 14;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<SoldierBattleReportItem> getMutableItems() {
+      bitField0_ |= 0x00004000;
+      return items;
+    }
+
+    /**
+     * <code>repeated .SoldierBattleReportItem Items = 14;</code>
+     * @param value the items to add
+     * @return this
+     */
+    public SoldierBattleReport addItems(final SoldierBattleReportItem value) {
+      bitField0_ |= 0x00004000;
+      items.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .SoldierBattleReportItem Items = 14;</code>
+     * @param values the items to add
+     * @return this
+     */
+    public SoldierBattleReport addAllItems(final SoldierBattleReportItem... values) {
+      bitField0_ |= 0x00004000;
+      items.addAll(values);
+      return this;
+    }
+
     @Override
     public SoldierBattleReport copyFrom(final SoldierBattleReport other) {
       cachedSize = other.cachedSize;
@@ -102891,6 +104702,8 @@ public final class Public {
         version.copyFrom(other.version);
         cardIds.copyFrom(other.cardIds);
         chess.copyFrom(other.chess);
+        equipments.copyFrom(other.equipments);
+        items.copyFrom(other.items);
       }
       return this;
     }
@@ -102940,6 +104753,12 @@ public final class Public {
       if (other.hasChess()) {
         getMutableChess().addAll(other.chess);
       }
+      if (other.hasEquipments()) {
+        getMutableEquipments().addAll(other.equipments);
+      }
+      if (other.hasItems()) {
+        getMutableItems().addAll(other.items);
+      }
       return this;
     }
 
@@ -102963,6 +104782,8 @@ public final class Public {
       version.clear();
       cardIds.clear();
       chess.clear();
+      equipments.clear();
+      items.clear();
       return this;
     }
 
@@ -102978,6 +104799,8 @@ public final class Public {
       version.clear();
       cardIds.clear();
       chess.clearQuick();
+      equipments.clearQuick();
+      items.clearQuick();
       return this;
     }
 
@@ -103003,7 +104826,9 @@ public final class Public {
         && (!hasReportId() || reportId.equals(other.reportId))
         && (!hasVersion() || version.equals(other.version))
         && (!hasCardIds() || cardIds.equals(other.cardIds))
-        && (!hasChess() || chess.equals(other.chess));
+        && (!hasChess() || chess.equals(other.chess))
+        && (!hasEquipments() || equipments.equals(other.equipments))
+        && (!hasItems() || items.equals(other.items));
     }
 
     @Override
@@ -103064,6 +104889,18 @@ public final class Public {
           output.writeMessageNoTag(chess.get(i));
         }
       }
+      if ((bitField0_ & 0x00002000) != 0) {
+        for (int i = 0; i < equipments.length(); i++) {
+          output.writeRawByte((byte) 106);
+          output.writeMessageNoTag(equipments.get(i));
+        }
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
+        for (int i = 0; i < items.length(); i++) {
+          output.writeRawByte((byte) 114);
+          output.writeMessageNoTag(items.get(i));
+        }
+      }
     }
 
     @Override
@@ -103107,6 +104944,12 @@ public final class Public {
       }
       if ((bitField0_ & 0x00001000) != 0) {
         size += (1 * chess.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chess);
+      }
+      if ((bitField0_ & 0x00002000) != 0) {
+        size += (1 * equipments.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(equipments);
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
+        size += (1 * items.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(items);
       }
       return size;
     }
@@ -103230,6 +105073,22 @@ public final class Public {
             // chess
             tag = input.readRepeatedMessage(chess, tag);
             bitField0_ |= 0x00001000;
+            if (tag != 106) {
+              break;
+            }
+          }
+          case 106: {
+            // equipments
+            tag = input.readRepeatedMessage(equipments, tag);
+            bitField0_ |= 0x00002000;
+            if (tag != 114) {
+              break;
+            }
+          }
+          case 114: {
+            // items
+            tag = input.readRepeatedMessage(items, tag);
+            bitField0_ |= 0x00004000;
             if (tag != 0) {
               break;
             }
@@ -103295,6 +105154,12 @@ public final class Public {
       }
       if ((bitField0_ & 0x00001000) != 0) {
         output.writeRepeatedMessage(FieldNames.chess, chess);
+      }
+      if ((bitField0_ & 0x00002000) != 0) {
+        output.writeRepeatedMessage(FieldNames.equipments, equipments);
+      }
+      if ((bitField0_ & 0x00004000) != 0) {
+        output.writeRepeatedMessage(FieldNames.items, items);
       }
       output.endObject();
     }
@@ -103449,6 +105314,28 @@ public final class Public {
             }
             break;
           }
+          case 1000777925: {
+            if (input.isAtField(FieldNames.equipments)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(equipments);
+                bitField0_ |= 0x00002000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 70973344: {
+            if (input.isAtField(FieldNames.items)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(items);
+                bitField0_ |= 0x00004000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           default: {
             input.skipUnknownField();
             break;
@@ -103527,6 +105414,10 @@ public final class Public {
       static final FieldName cardIds = FieldName.forField("CardIds");
 
       static final FieldName chess = FieldName.forField("Chess");
+
+      static final FieldName equipments = FieldName.forField("Equipments");
+
+      static final FieldName items = FieldName.forField("Items");
     }
   }
 
@@ -104003,6 +105894,413 @@ public final class Public {
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
       static final FieldName dormName = FieldName.forField("DormName");
+    }
+  }
+
+  /**
+   * Protobuf type {@code MusicInfo}
+   */
+  public static final class MusicInfo extends ProtoMessage<MusicInfo> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated uint32 MusicList = 1;</code>
+     */
+    private final RepeatedInt musicList = RepeatedInt.newEmptyInstance();
+
+    private MusicInfo() {
+    }
+
+    /**
+     * @return a new empty instance of {@code MusicInfo}
+     */
+    public static MusicInfo newInstance() {
+      return new MusicInfo();
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public MusicInfo clearNextPackage() {
+      bitField0_ &= ~0x00000001;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000001;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public MusicInfo addNextPackage(final byte value) {
+      bitField0_ |= 0x00000001;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public MusicInfo addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public MusicInfo setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000001;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 MusicList = 1;</code>
+     * @return whether the musicList field is set
+     */
+    public boolean hasMusicList() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 MusicList = 1;</code>
+     * @return this
+     */
+    public MusicInfo clearMusicList() {
+      bitField0_ &= ~0x00000002;
+      musicList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 MusicList = 1;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableMusicList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getMusicList() {
+      return musicList;
+    }
+
+    /**
+     * <code>repeated uint32 MusicList = 1;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableMusicList() {
+      bitField0_ |= 0x00000002;
+      return musicList;
+    }
+
+    /**
+     * <code>repeated uint32 MusicList = 1;</code>
+     * @param value the musicList to add
+     * @return this
+     */
+    public MusicInfo addMusicList(final int value) {
+      bitField0_ |= 0x00000002;
+      musicList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 MusicList = 1;</code>
+     * @param values the musicList to add
+     * @return this
+     */
+    public MusicInfo addAllMusicList(final int... values) {
+      bitField0_ |= 0x00000002;
+      musicList.addAll(values);
+      return this;
+    }
+
+    @Override
+    public MusicInfo copyFrom(final MusicInfo other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        nextPackage.copyFrom(other.nextPackage);
+        musicList.copyFrom(other.musicList);
+      }
+      return this;
+    }
+
+    @Override
+    public MusicInfo mergeFrom(final MusicInfo other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasMusicList()) {
+        getMutableMusicList().addAll(other.musicList);
+      }
+      return this;
+    }
+
+    @Override
+    public MusicInfo clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      musicList.clear();
+      return this;
+    }
+
+    @Override
+    public MusicInfo clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      musicList.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof MusicInfo)) {
+        return false;
+      }
+      MusicInfo other = (MusicInfo) o;
+      return bitField0_ == other.bitField0_
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasMusicList() || musicList.equals(other.musicList));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        for (int i = 0; i < musicList.length(); i++) {
+          output.writeRawByte((byte) 8);
+          output.writeUInt32NoTag(musicList.array()[i]);
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += (1 * musicList.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(musicList);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public MusicInfo mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 10) {
+              break;
+            }
+          }
+          case 10: {
+            // musicList [packed=true]
+            input.readPackedUInt32(musicList, tag);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+          case 8: {
+            // musicList [packed=false]
+            tag = input.readRepeatedUInt32(musicList, tag);
+            bitField0_ |= 0x00000002;
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRepeatedUInt32(FieldNames.musicList, musicList);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public MusicInfo mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1901094845: {
+            if (input.isAtField(FieldNames.musicList)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(musicList);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public MusicInfo clone() {
+      return new MusicInfo().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static MusicInfo parseFrom(final byte[] data) throws InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new MusicInfo(), data).checkInitialized();
+    }
+
+    public static MusicInfo parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new MusicInfo(), input).checkInitialized();
+    }
+
+    public static MusicInfo parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new MusicInfo(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating MusicInfo messages
+     */
+    public static MessageFactory<MusicInfo> getFactory() {
+      return MusicInfoFactory.INSTANCE;
+    }
+
+    private enum MusicInfoFactory implements MessageFactory<MusicInfo> {
+      INSTANCE;
+
+      @Override
+      public MusicInfo create() {
+        return MusicInfo.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName musicList = FieldName.forField("MusicList");
     }
   }
 
@@ -106409,6 +108707,1871 @@ public final class Public {
       static final FieldName level = FieldName.forField("Level");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code GingerBreadPlate}
+   */
+  public static final class GingerBreadPlate extends ProtoMessage<GingerBreadPlate> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     */
+    private int id;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .GingerBreadItem BreadItem = 2;</code>
+     */
+    private final RepeatedMessage<GingerBreadItem> breadItem = RepeatedMessage.newEmptyInstance(GingerBreadItem.getFactory());
+
+    private GingerBreadPlate() {
+    }
+
+    /**
+     * @return a new empty instance of {@code GingerBreadPlate}
+     */
+    public static GingerBreadPlate newInstance() {
+      return new GingerBreadPlate();
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @return whether the id field is set
+     */
+    public boolean hasId() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @return this
+     */
+    public GingerBreadPlate clearId() {
+      bitField0_ &= ~0x00000001;
+      id = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @return the id
+     */
+    public int getId() {
+      return id;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @param value the id to set
+     * @return this
+     */
+    public GingerBreadPlate setId(final int value) {
+      bitField0_ |= 0x00000001;
+      id = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public GingerBreadPlate clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public GingerBreadPlate addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public GingerBreadPlate addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public GingerBreadPlate setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .GingerBreadItem BreadItem = 2;</code>
+     * @return whether the breadItem field is set
+     */
+    public boolean hasBreadItem() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>repeated .GingerBreadItem BreadItem = 2;</code>
+     * @return this
+     */
+    public GingerBreadPlate clearBreadItem() {
+      bitField0_ &= ~0x00000004;
+      breadItem.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .GingerBreadItem BreadItem = 2;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableBreadItem()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<GingerBreadItem> getBreadItem() {
+      return breadItem;
+    }
+
+    /**
+     * <code>repeated .GingerBreadItem BreadItem = 2;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<GingerBreadItem> getMutableBreadItem() {
+      bitField0_ |= 0x00000004;
+      return breadItem;
+    }
+
+    /**
+     * <code>repeated .GingerBreadItem BreadItem = 2;</code>
+     * @param value the breadItem to add
+     * @return this
+     */
+    public GingerBreadPlate addBreadItem(final GingerBreadItem value) {
+      bitField0_ |= 0x00000004;
+      breadItem.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .GingerBreadItem BreadItem = 2;</code>
+     * @param values the breadItem to add
+     * @return this
+     */
+    public GingerBreadPlate addAllBreadItem(final GingerBreadItem... values) {
+      bitField0_ |= 0x00000004;
+      breadItem.addAll(values);
+      return this;
+    }
+
+    @Override
+    public GingerBreadPlate copyFrom(final GingerBreadPlate other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        id = other.id;
+        nextPackage.copyFrom(other.nextPackage);
+        breadItem.copyFrom(other.breadItem);
+      }
+      return this;
+    }
+
+    @Override
+    public GingerBreadPlate mergeFrom(final GingerBreadPlate other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasId()) {
+        setId(other.id);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasBreadItem()) {
+        getMutableBreadItem().addAll(other.breadItem);
+      }
+      return this;
+    }
+
+    @Override
+    public GingerBreadPlate clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      id = 0;
+      nextPackage.clear();
+      breadItem.clear();
+      return this;
+    }
+
+    @Override
+    public GingerBreadPlate clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      breadItem.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof GingerBreadPlate)) {
+        return false;
+      }
+      GingerBreadPlate other = (GingerBreadPlate) o;
+      return bitField0_ == other.bitField0_
+        && (!hasId() || id == other.id)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasBreadItem() || breadItem.equals(other.breadItem));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(id);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        for (int i = 0; i < breadItem.length(); i++) {
+          output.writeRawByte((byte) 18);
+          output.writeMessageNoTag(breadItem.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(id);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += (1 * breadItem.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(breadItem);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public GingerBreadPlate mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // id
+            id = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // breadItem
+            tag = input.readRepeatedMessage(breadItem, tag);
+            bitField0_ |= 0x00000004;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.id, id);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRepeatedMessage(FieldNames.breadItem, breadItem);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public GingerBreadPlate mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 2363: {
+            if (input.isAtField(FieldNames.id)) {
+              if (!input.trySkipNullValue()) {
+                id = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 99232779: {
+            if (input.isAtField(FieldNames.breadItem)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(breadItem);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public GingerBreadPlate clone() {
+      return new GingerBreadPlate().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static GingerBreadPlate parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new GingerBreadPlate(), data).checkInitialized();
+    }
+
+    public static GingerBreadPlate parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new GingerBreadPlate(), input).checkInitialized();
+    }
+
+    public static GingerBreadPlate parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new GingerBreadPlate(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating GingerBreadPlate messages
+     */
+    public static MessageFactory<GingerBreadPlate> getFactory() {
+      return GingerBreadPlateFactory.INSTANCE;
+    }
+
+    private enum GingerBreadPlateFactory implements MessageFactory<GingerBreadPlate> {
+      INSTANCE;
+
+      @Override
+      public GingerBreadPlate create() {
+        return GingerBreadPlate.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName id = FieldName.forField("Id");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName breadItem = FieldName.forField("BreadItem");
+    }
+  }
+
+  /**
+   * Protobuf type {@code GingerBreadItem}
+   */
+  public static final class GingerBreadItem extends ProtoMessage<GingerBreadItem> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Idx = 1;</code>
+     */
+    private int idx;
+
+    /**
+     * <code>optional uint32 State = 2;</code>
+     */
+    private int state;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private GingerBreadItem() {
+    }
+
+    /**
+     * @return a new empty instance of {@code GingerBreadItem}
+     */
+    public static GingerBreadItem newInstance() {
+      return new GingerBreadItem();
+    }
+
+    /**
+     * <code>optional uint32 Idx = 1;</code>
+     * @return whether the idx field is set
+     */
+    public boolean hasIdx() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Idx = 1;</code>
+     * @return this
+     */
+    public GingerBreadItem clearIdx() {
+      bitField0_ &= ~0x00000001;
+      idx = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Idx = 1;</code>
+     * @return the idx
+     */
+    public int getIdx() {
+      return idx;
+    }
+
+    /**
+     * <code>optional uint32 Idx = 1;</code>
+     * @param value the idx to set
+     * @return this
+     */
+    public GingerBreadItem setIdx(final int value) {
+      bitField0_ |= 0x00000001;
+      idx = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 State = 2;</code>
+     * @return whether the state field is set
+     */
+    public boolean hasState() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 State = 2;</code>
+     * @return this
+     */
+    public GingerBreadItem clearState() {
+      bitField0_ &= ~0x00000002;
+      state = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 State = 2;</code>
+     * @return the state
+     */
+    public int getState() {
+      return state;
+    }
+
+    /**
+     * <code>optional uint32 State = 2;</code>
+     * @param value the state to set
+     * @return this
+     */
+    public GingerBreadItem setState(final int value) {
+      bitField0_ |= 0x00000002;
+      state = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public GingerBreadItem clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public GingerBreadItem addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public GingerBreadItem addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public GingerBreadItem setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public GingerBreadItem copyFrom(final GingerBreadItem other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        idx = other.idx;
+        state = other.state;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public GingerBreadItem mergeFrom(final GingerBreadItem other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasIdx()) {
+        setIdx(other.idx);
+      }
+      if (other.hasState()) {
+        setState(other.state);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public GingerBreadItem clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      idx = 0;
+      state = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public GingerBreadItem clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof GingerBreadItem)) {
+        return false;
+      }
+      GingerBreadItem other = (GingerBreadItem) o;
+      return bitField0_ == other.bitField0_
+        && (!hasIdx() || idx == other.idx)
+        && (!hasState() || state == other.state)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(idx);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(state);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(idx);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(state);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public GingerBreadItem mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // idx
+            idx = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // state
+            state = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.idx, idx);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.state, state);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public GingerBreadItem mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 73373: {
+            if (input.isAtField(FieldNames.idx)) {
+              if (!input.trySkipNullValue()) {
+                idx = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 80204913: {
+            if (input.isAtField(FieldNames.state)) {
+              if (!input.trySkipNullValue()) {
+                state = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public GingerBreadItem clone() {
+      return new GingerBreadItem().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static GingerBreadItem parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new GingerBreadItem(), data).checkInitialized();
+    }
+
+    public static GingerBreadItem parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new GingerBreadItem(), input).checkInitialized();
+    }
+
+    public static GingerBreadItem parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new GingerBreadItem(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating GingerBreadItem messages
+     */
+    public static MessageFactory<GingerBreadItem> getFactory() {
+      return GingerBreadItemFactory.INSTANCE;
+    }
+
+    private enum GingerBreadItemFactory implements MessageFactory<GingerBreadItem> {
+      INSTANCE;
+
+      @Override
+      public GingerBreadItem create() {
+        return GingerBreadItem.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName idx = FieldName.forField("Idx");
+
+      static final FieldName state = FieldName.forField("State");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code GingerBreadBook}
+   */
+  public static final class GingerBreadBook extends ProtoMessage<GingerBreadBook> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     */
+    private int id;
+
+    /**
+     * <code>optional uint32 Count = 2;</code>
+     */
+    private int count;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private GingerBreadBook() {
+    }
+
+    /**
+     * @return a new empty instance of {@code GingerBreadBook}
+     */
+    public static GingerBreadBook newInstance() {
+      return new GingerBreadBook();
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @return whether the id field is set
+     */
+    public boolean hasId() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @return this
+     */
+    public GingerBreadBook clearId() {
+      bitField0_ &= ~0x00000001;
+      id = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @return the id
+     */
+    public int getId() {
+      return id;
+    }
+
+    /**
+     * <code>optional uint32 Id = 1;</code>
+     * @param value the id to set
+     * @return this
+     */
+    public GingerBreadBook setId(final int value) {
+      bitField0_ |= 0x00000001;
+      id = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Count = 2;</code>
+     * @return whether the count field is set
+     */
+    public boolean hasCount() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Count = 2;</code>
+     * @return this
+     */
+    public GingerBreadBook clearCount() {
+      bitField0_ &= ~0x00000002;
+      count = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Count = 2;</code>
+     * @return the count
+     */
+    public int getCount() {
+      return count;
+    }
+
+    /**
+     * <code>optional uint32 Count = 2;</code>
+     * @param value the count to set
+     * @return this
+     */
+    public GingerBreadBook setCount(final int value) {
+      bitField0_ |= 0x00000002;
+      count = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public GingerBreadBook clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public GingerBreadBook addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public GingerBreadBook addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public GingerBreadBook setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public GingerBreadBook copyFrom(final GingerBreadBook other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        id = other.id;
+        count = other.count;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public GingerBreadBook mergeFrom(final GingerBreadBook other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasId()) {
+        setId(other.id);
+      }
+      if (other.hasCount()) {
+        setCount(other.count);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public GingerBreadBook clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      id = 0;
+      count = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public GingerBreadBook clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof GingerBreadBook)) {
+        return false;
+      }
+      GingerBreadBook other = (GingerBreadBook) o;
+      return bitField0_ == other.bitField0_
+        && (!hasId() || id == other.id)
+        && (!hasCount() || count == other.count)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(id);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(count);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(id);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(count);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public GingerBreadBook mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // id
+            id = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // count
+            count = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.id, id);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.count, count);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public GingerBreadBook mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 2363: {
+            if (input.isAtField(FieldNames.id)) {
+              if (!input.trySkipNullValue()) {
+                id = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 65298671: {
+            if (input.isAtField(FieldNames.count)) {
+              if (!input.trySkipNullValue()) {
+                count = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public GingerBreadBook clone() {
+      return new GingerBreadBook().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static GingerBreadBook parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new GingerBreadBook(), data).checkInitialized();
+    }
+
+    public static GingerBreadBook parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new GingerBreadBook(), input).checkInitialized();
+    }
+
+    public static GingerBreadBook parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new GingerBreadBook(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating GingerBreadBook messages
+     */
+    public static MessageFactory<GingerBreadBook> getFactory() {
+      return GingerBreadBookFactory.INSTANCE;
+    }
+
+    private enum GingerBreadBookFactory implements MessageFactory<GingerBreadBook> {
+      INSTANCE;
+
+      @Override
+      public GingerBreadBook create() {
+        return GingerBreadBook.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName id = FieldName.forField("Id");
+
+      static final FieldName count = FieldName.forField("Count");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code ActivityGingerBread}
+   */
+  public static final class ActivityGingerBread extends ProtoMessage<ActivityGingerBread> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Score = 1;</code>
+     */
+    private int score;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated int32 RewardReceived = 2;</code>
+     */
+    private final RepeatedInt rewardReceived = RepeatedInt.newEmptyInstance();
+
+    private ActivityGingerBread() {
+    }
+
+    /**
+     * @return a new empty instance of {@code ActivityGingerBread}
+     */
+    public static ActivityGingerBread newInstance() {
+      return new ActivityGingerBread();
+    }
+
+    /**
+     * <code>optional uint32 Score = 1;</code>
+     * @return whether the score field is set
+     */
+    public boolean hasScore() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Score = 1;</code>
+     * @return this
+     */
+    public ActivityGingerBread clearScore() {
+      bitField0_ &= ~0x00000001;
+      score = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Score = 1;</code>
+     * @return the score
+     */
+    public int getScore() {
+      return score;
+    }
+
+    /**
+     * <code>optional uint32 Score = 1;</code>
+     * @param value the score to set
+     * @return this
+     */
+    public ActivityGingerBread setScore(final int value) {
+      bitField0_ |= 0x00000001;
+      score = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public ActivityGingerBread clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public ActivityGingerBread addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public ActivityGingerBread addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public ActivityGingerBread setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated int32 RewardReceived = 2;</code>
+     * @return whether the rewardReceived field is set
+     */
+    public boolean hasRewardReceived() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>repeated int32 RewardReceived = 2;</code>
+     * @return this
+     */
+    public ActivityGingerBread clearRewardReceived() {
+      bitField0_ &= ~0x00000004;
+      rewardReceived.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated int32 RewardReceived = 2;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableRewardReceived()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getRewardReceived() {
+      return rewardReceived;
+    }
+
+    /**
+     * <code>repeated int32 RewardReceived = 2;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableRewardReceived() {
+      bitField0_ |= 0x00000004;
+      return rewardReceived;
+    }
+
+    /**
+     * <code>repeated int32 RewardReceived = 2;</code>
+     * @param value the rewardReceived to add
+     * @return this
+     */
+    public ActivityGingerBread addRewardReceived(final int value) {
+      bitField0_ |= 0x00000004;
+      rewardReceived.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated int32 RewardReceived = 2;</code>
+     * @param values the rewardReceived to add
+     * @return this
+     */
+    public ActivityGingerBread addAllRewardReceived(final int... values) {
+      bitField0_ |= 0x00000004;
+      rewardReceived.addAll(values);
+      return this;
+    }
+
+    @Override
+    public ActivityGingerBread copyFrom(final ActivityGingerBread other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        score = other.score;
+        nextPackage.copyFrom(other.nextPackage);
+        rewardReceived.copyFrom(other.rewardReceived);
+      }
+      return this;
+    }
+
+    @Override
+    public ActivityGingerBread mergeFrom(final ActivityGingerBread other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasScore()) {
+        setScore(other.score);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasRewardReceived()) {
+        getMutableRewardReceived().addAll(other.rewardReceived);
+      }
+      return this;
+    }
+
+    @Override
+    public ActivityGingerBread clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      score = 0;
+      nextPackage.clear();
+      rewardReceived.clear();
+      return this;
+    }
+
+    @Override
+    public ActivityGingerBread clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      rewardReceived.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof ActivityGingerBread)) {
+        return false;
+      }
+      ActivityGingerBread other = (ActivityGingerBread) o;
+      return bitField0_ == other.bitField0_
+        && (!hasScore() || score == other.score)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasRewardReceived() || rewardReceived.equals(other.rewardReceived));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(score);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        for (int i = 0; i < rewardReceived.length(); i++) {
+          output.writeRawByte((byte) 16);
+          output.writeInt32NoTag(rewardReceived.array()[i]);
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(score);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += (1 * rewardReceived.length()) + ProtoSink.computeRepeatedInt32SizeNoTag(rewardReceived);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public ActivityGingerBread mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // score
+            score = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // rewardReceived [packed=true]
+            input.readPackedInt32(rewardReceived, tag);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+          case 16: {
+            // rewardReceived [packed=false]
+            tag = input.readRepeatedInt32(rewardReceived, tag);
+            bitField0_ |= 0x00000004;
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.score, score);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRepeatedInt32(FieldNames.rewardReceived, rewardReceived);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public ActivityGingerBread mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 79711858: {
+            if (input.isAtField(FieldNames.score)) {
+              if (!input.trySkipNullValue()) {
+                score = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -133313968: {
+            if (input.isAtField(FieldNames.rewardReceived)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedInt32(rewardReceived);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public ActivityGingerBread clone() {
+      return new ActivityGingerBread().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static ActivityGingerBread parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new ActivityGingerBread(), data).checkInitialized();
+    }
+
+    public static ActivityGingerBread parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new ActivityGingerBread(), input).checkInitialized();
+    }
+
+    public static ActivityGingerBread parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new ActivityGingerBread(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating ActivityGingerBread messages
+     */
+    public static MessageFactory<ActivityGingerBread> getFactory() {
+      return ActivityGingerBreadFactory.INSTANCE;
+    }
+
+    private enum ActivityGingerBreadFactory implements MessageFactory<ActivityGingerBread> {
+      INSTANCE;
+
+      @Override
+      public ActivityGingerBread create() {
+        return ActivityGingerBread.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName score = FieldName.forField("Score");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName rewardReceived = FieldName.forField("RewardReceived");
     }
   }
 }

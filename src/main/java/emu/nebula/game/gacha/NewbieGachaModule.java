@@ -6,7 +6,7 @@ import emu.nebula.game.inventory.ItemAcquireMap;
 import emu.nebula.game.player.Player;
 import emu.nebula.game.player.PlayerChangeInfo;
 import emu.nebula.proto.GachaNewbieInfoOuterClass.GachaNewbieInfo;
-import emu.nebula.proto.Public.UI32s;
+import emu.nebula.proto.Public.UI32S;
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 
 import java.util.ArrayList;
@@ -38,7 +38,7 @@ public final class NewbieGachaModule {
 
                     for (var cards : state.getSavedResults()) {
                         if (cards != null && cards.length > 0) {
-                            info.addCards(UI32s.newInstance().addAllValues(cards));
+                            info.addCards(UI32S.newInstance().addAllValues(cards));
                         }
                     }
                 }

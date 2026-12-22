@@ -36,9 +36,9 @@ public final class GachaNewbieInfoOuterClass {
     private boolean receive;
 
     /**
-     * <code>optional .UI32s Temp = 15;</code>
+     * <code>optional .UI32S Temp = 15;</code>
      */
-    private final Public.UI32s temp = Public.UI32s.newInstance();
+    private final Public.UI32S temp = Public.UI32S.newInstance();
 
     /**
      * <code>optional bytes NextPackage = 2047;</code>
@@ -46,9 +46,9 @@ public final class GachaNewbieInfoOuterClass {
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
 
     /**
-     * <code>repeated .UI32s Cards = 14;</code>
+     * <code>repeated .UI32S Cards = 14;</code>
      */
-    private final RepeatedMessage<Public.UI32s> cards = RepeatedMessage.newEmptyInstance(Public.UI32s.getFactory());
+    private final RepeatedMessage<Public.UI32S> cards = RepeatedMessage.newEmptyInstance(Public.UI32S.getFactory());
 
     private GachaNewbieInfo() {
     }
@@ -172,7 +172,7 @@ public final class GachaNewbieInfoOuterClass {
     }
 
     /**
-     * <code>optional .UI32s Temp = 15;</code>
+     * <code>optional .UI32S Temp = 15;</code>
      * @return whether the temp field is set
      */
     public boolean hasTemp() {
@@ -180,7 +180,7 @@ public final class GachaNewbieInfoOuterClass {
     }
 
     /**
-     * <code>optional .UI32s Temp = 15;</code>
+     * <code>optional .UI32S Temp = 15;</code>
      * @return this
      */
     public GachaNewbieInfo clearTemp() {
@@ -190,7 +190,7 @@ public final class GachaNewbieInfoOuterClass {
     }
 
     /**
-     * <code>optional .UI32s Temp = 15;</code>
+     * <code>optional .UI32S Temp = 15;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -199,12 +199,12 @@ public final class GachaNewbieInfoOuterClass {
      *
      * @return internal storage object for reading
      */
-    public Public.UI32s getTemp() {
+    public Public.UI32S getTemp() {
       return temp;
     }
 
     /**
-     * <code>optional .UI32s Temp = 15;</code>
+     * <code>optional .UI32S Temp = 15;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -212,17 +212,17 @@ public final class GachaNewbieInfoOuterClass {
      *
      * @return internal storage object for modifications
      */
-    public Public.UI32s getMutableTemp() {
+    public Public.UI32S getMutableTemp() {
       bitField0_ |= 0x00000008;
       return temp;
     }
 
     /**
-     * <code>optional .UI32s Temp = 15;</code>
+     * <code>optional .UI32S Temp = 15;</code>
      * @param value the temp to set
      * @return this
      */
-    public GachaNewbieInfo setTemp(final Public.UI32s value) {
+    public GachaNewbieInfo setTemp(final Public.UI32S value) {
       bitField0_ |= 0x00000008;
       temp.copyFrom(value);
       return this;
@@ -308,7 +308,7 @@ public final class GachaNewbieInfoOuterClass {
     }
 
     /**
-     * <code>repeated .UI32s Cards = 14;</code>
+     * <code>repeated .UI32S Cards = 14;</code>
      * @return whether the cards field is set
      */
     public boolean hasCards() {
@@ -316,7 +316,7 @@ public final class GachaNewbieInfoOuterClass {
     }
 
     /**
-     * <code>repeated .UI32s Cards = 14;</code>
+     * <code>repeated .UI32S Cards = 14;</code>
      * @return this
      */
     public GachaNewbieInfo clearCards() {
@@ -326,7 +326,7 @@ public final class GachaNewbieInfoOuterClass {
     }
 
     /**
-     * <code>repeated .UI32s Cards = 14;</code>
+     * <code>repeated .UI32S Cards = 14;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
@@ -335,12 +335,12 @@ public final class GachaNewbieInfoOuterClass {
      *
      * @return internal storage object for reading
      */
-    public RepeatedMessage<Public.UI32s> getCards() {
+    public RepeatedMessage<Public.UI32S> getCards() {
       return cards;
     }
 
     /**
-     * <code>repeated .UI32s Cards = 14;</code>
+     * <code>repeated .UI32S Cards = 14;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -348,28 +348,28 @@ public final class GachaNewbieInfoOuterClass {
      *
      * @return internal storage object for modifications
      */
-    public RepeatedMessage<Public.UI32s> getMutableCards() {
+    public RepeatedMessage<Public.UI32S> getMutableCards() {
       bitField0_ |= 0x00000020;
       return cards;
     }
 
     /**
-     * <code>repeated .UI32s Cards = 14;</code>
+     * <code>repeated .UI32S Cards = 14;</code>
      * @param value the cards to add
      * @return this
      */
-    public GachaNewbieInfo addCards(final Public.UI32s value) {
+    public GachaNewbieInfo addCards(final Public.UI32S value) {
       bitField0_ |= 0x00000020;
       cards.add(value);
       return this;
     }
 
     /**
-     * <code>repeated .UI32s Cards = 14;</code>
+     * <code>repeated .UI32S Cards = 14;</code>
      * @param values the cards to add
      * @return this
      */
-    public GachaNewbieInfo addAllCards(final Public.UI32s... values) {
+    public GachaNewbieInfo addAllCards(final Public.UI32S... values) {
       bitField0_ |= 0x00000020;
       cards.addAll(values);
       return this;

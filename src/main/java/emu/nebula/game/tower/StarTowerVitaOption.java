@@ -3,7 +3,7 @@ package emu.nebula.game.tower;
 import dev.morphia.annotations.Entity;
 import emu.nebula.data.GameData;
 import emu.nebula.proto.Public.TowerVitaOption;
-import emu.nebula.proto.Public.UI32s;
+import emu.nebula.proto.Public.UI32S;
 import lombok.Getter;
 
 @Getter
@@ -83,7 +83,7 @@ public class StarTowerVitaOption {
                 return null;
             }
 
-            proto.setList(UI32s.newInstance().addAllValues(this.getListValues()));
+            proto.setList(UI32S.newInstance().addAllValues(this.getListValues()));
         } else {
             return null;
         }

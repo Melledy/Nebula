@@ -664,6 +664,11 @@ public final class PublicStarTower {
     private int dataVersion;
 
     /**
+     * <code>optional .PotentialRemain PotentialRemain = 18;</code>
+     */
+    private final PotentialRemain potentialRemain = PotentialRemain.newInstance();
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      */
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
@@ -1079,11 +1084,68 @@ public final class PublicStarTower {
     }
 
     /**
+     * <code>optional .PotentialRemain PotentialRemain = 18;</code>
+     * @return whether the potentialRemain field is set
+     */
+    public boolean hasPotentialRemain() {
+      return (bitField0_ & 0x00000400) != 0;
+    }
+
+    /**
+     * <code>optional .PotentialRemain PotentialRemain = 18;</code>
+     * @return this
+     */
+    public StarTowerMeta clearPotentialRemain() {
+      bitField0_ &= ~0x00000400;
+      potentialRemain.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .PotentialRemain PotentialRemain = 18;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutablePotentialRemain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public PotentialRemain getPotentialRemain() {
+      return potentialRemain;
+    }
+
+    /**
+     * <code>optional .PotentialRemain PotentialRemain = 18;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public PotentialRemain getMutablePotentialRemain() {
+      bitField0_ |= 0x00000400;
+      return potentialRemain;
+    }
+
+    /**
+     * <code>optional .PotentialRemain PotentialRemain = 18;</code>
+     * @param value the potentialRemain to set
+     * @return this
+     */
+    public StarTowerMeta setPotentialRemain(final PotentialRemain value) {
+      bitField0_ |= 0x00000400;
+      potentialRemain.copyFrom(value);
+      return this;
+    }
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000400) != 0;
+      return (bitField0_ & 0x00000800) != 0;
     }
 
     /**
@@ -1091,7 +1153,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta clearNextPackage() {
-      bitField0_ &= ~0x00000400;
+      bitField0_ &= ~0x00000800;
       nextPackage.clear();
       return this;
     }
@@ -1120,7 +1182,7 @@ public final class PublicStarTower {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       return nextPackage;
     }
 
@@ -1130,7 +1192,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta addNextPackage(final byte value) {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       nextPackage.add(value);
       return this;
     }
@@ -1141,7 +1203,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       nextPackage.addAll(values);
       return this;
     }
@@ -1152,7 +1214,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -1162,7 +1224,7 @@ public final class PublicStarTower {
      * @return whether the clientData field is set
      */
     public boolean hasClientData() {
-      return (bitField0_ & 0x00000800) != 0;
+      return (bitField0_ & 0x00001000) != 0;
     }
 
     /**
@@ -1170,7 +1232,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta clearClientData() {
-      bitField0_ &= ~0x00000800;
+      bitField0_ &= ~0x00001000;
       clientData.clear();
       return this;
     }
@@ -1196,7 +1258,7 @@ public final class PublicStarTower {
      * @return internal {@code Utf8String} representation of clientData for modifications
      */
     public Utf8String getMutableClientDataBytes() {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       return this.clientData;
     }
 
@@ -1206,7 +1268,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta setClientData(final CharSequence value) {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       clientData.copyFrom(value);
       return this;
     }
@@ -1217,7 +1279,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta setClientData(final Utf8String value) {
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       clientData.copyFrom(value);
       return this;
     }
@@ -1227,7 +1289,7 @@ public final class PublicStarTower {
      * @return whether the totalDamages field is set
      */
     public boolean hasTotalDamages() {
-      return (bitField0_ & 0x00001000) != 0;
+      return (bitField0_ & 0x00002000) != 0;
     }
 
     /**
@@ -1235,7 +1297,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta clearTotalDamages() {
-      bitField0_ &= ~0x00001000;
+      bitField0_ &= ~0x00002000;
       totalDamages.clear();
       return this;
     }
@@ -1264,7 +1326,7 @@ public final class PublicStarTower {
      * @return internal storage object for modifications
      */
     public RepeatedLong getMutableTotalDamages() {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       return totalDamages;
     }
 
@@ -1274,7 +1336,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta addTotalDamages(final long value) {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       totalDamages.add(value);
       return this;
     }
@@ -1285,7 +1347,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta addAllTotalDamages(final long... values) {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       totalDamages.addAll(values);
       return this;
     }
@@ -1295,7 +1357,7 @@ public final class PublicStarTower {
      * @return whether the activeSecondaryIds field is set
      */
     public boolean hasActiveSecondaryIds() {
-      return (bitField0_ & 0x00002000) != 0;
+      return (bitField0_ & 0x00004000) != 0;
     }
 
     /**
@@ -1303,7 +1365,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta clearActiveSecondaryIds() {
-      bitField0_ &= ~0x00002000;
+      bitField0_ &= ~0x00004000;
       activeSecondaryIds.clear();
       return this;
     }
@@ -1332,7 +1394,7 @@ public final class PublicStarTower {
      * @return internal storage object for modifications
      */
     public RepeatedInt getMutableActiveSecondaryIds() {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       return activeSecondaryIds;
     }
 
@@ -1342,7 +1404,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta addActiveSecondaryIds(final int value) {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       activeSecondaryIds.add(value);
       return this;
     }
@@ -1353,7 +1415,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta addAllActiveSecondaryIds(final int... values) {
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       activeSecondaryIds.addAll(values);
       return this;
     }
@@ -1363,7 +1425,7 @@ public final class PublicStarTower {
      * @return whether the towerGrowthNodes field is set
      */
     public boolean hasTowerGrowthNodes() {
-      return (bitField0_ & 0x00004000) != 0;
+      return (bitField0_ & 0x00008000) != 0;
     }
 
     /**
@@ -1371,7 +1433,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta clearTowerGrowthNodes() {
-      bitField0_ &= ~0x00004000;
+      bitField0_ &= ~0x00008000;
       towerGrowthNodes.clear();
       return this;
     }
@@ -1400,7 +1462,7 @@ public final class PublicStarTower {
      * @return internal storage object for modifications
      */
     public RepeatedInt getMutableTowerGrowthNodes() {
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       return towerGrowthNodes;
     }
 
@@ -1410,7 +1472,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta addTowerGrowthNodes(final int value) {
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       towerGrowthNodes.add(value);
       return this;
     }
@@ -1421,7 +1483,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta addAllTowerGrowthNodes(final int... values) {
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       towerGrowthNodes.addAll(values);
       return this;
     }
@@ -1431,7 +1493,7 @@ public final class PublicStarTower {
      * @return whether the chars field is set
      */
     public boolean hasChars() {
-      return (bitField0_ & 0x00008000) != 0;
+      return (bitField0_ & 0x00010000) != 0;
     }
 
     /**
@@ -1439,7 +1501,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta clearChars() {
-      bitField0_ &= ~0x00008000;
+      bitField0_ &= ~0x00010000;
       chars.clear();
       return this;
     }
@@ -1468,7 +1530,7 @@ public final class PublicStarTower {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<StarTowerChar> getMutableChars() {
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       return chars;
     }
 
@@ -1478,7 +1540,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta addChars(final StarTowerChar value) {
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       chars.add(value);
       return this;
     }
@@ -1489,7 +1551,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta addAllChars(final StarTowerChar... values) {
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       chars.addAll(values);
       return this;
     }
@@ -1499,7 +1561,7 @@ public final class PublicStarTower {
      * @return whether the discs field is set
      */
     public boolean hasDiscs() {
-      return (bitField0_ & 0x00010000) != 0;
+      return (bitField0_ & 0x00020000) != 0;
     }
 
     /**
@@ -1507,7 +1569,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta clearDiscs() {
-      bitField0_ &= ~0x00010000;
+      bitField0_ &= ~0x00020000;
       discs.clear();
       return this;
     }
@@ -1536,7 +1598,7 @@ public final class PublicStarTower {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<StarTowerDisc> getMutableDiscs() {
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       return discs;
     }
 
@@ -1546,7 +1608,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta addDiscs(final StarTowerDisc value) {
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       discs.add(value);
       return this;
     }
@@ -1557,7 +1619,7 @@ public final class PublicStarTower {
      * @return this
      */
     public StarTowerMeta addAllDiscs(final StarTowerDisc... values) {
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       discs.addAll(values);
       return this;
     }
@@ -1577,6 +1639,7 @@ public final class PublicStarTower {
         resurrectionCnt = other.resurrectionCnt;
         totalTime = other.totalTime;
         dataVersion = other.dataVersion;
+        potentialRemain.copyFrom(other.potentialRemain);
         nextPackage.copyFrom(other.nextPackage);
         clientData.copyFrom(other.clientData);
         totalDamages.copyFrom(other.totalDamages);
@@ -1624,6 +1687,9 @@ public final class PublicStarTower {
       if (other.hasDataVersion()) {
         setDataVersion(other.dataVersion);
       }
+      if (other.hasPotentialRemain()) {
+        getMutablePotentialRemain().mergeFrom(other.potentialRemain);
+      }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
@@ -1665,6 +1731,7 @@ public final class PublicStarTower {
       resurrectionCnt = 0;
       totalTime = 0;
       dataVersion = 0;
+      potentialRemain.clear();
       nextPackage.clear();
       clientData.clear();
       totalDamages.clear();
@@ -1682,6 +1749,7 @@ public final class PublicStarTower {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      potentialRemain.clearQuick();
       nextPackage.clear();
       clientData.clear();
       totalDamages.clear();
@@ -1712,6 +1780,7 @@ public final class PublicStarTower {
         && (!hasResurrectionCnt() || resurrectionCnt == other.resurrectionCnt)
         && (!hasTotalTime() || totalTime == other.totalTime)
         && (!hasDataVersion() || dataVersion == other.dataVersion)
+        && (!hasPotentialRemain() || potentialRemain.equals(other.potentialRemain))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
         && (!hasClientData() || clientData.equals(other.clientData))
         && (!hasTotalDamages() || totalDamages.equals(other.totalDamages))
@@ -1764,38 +1833,42 @@ public final class PublicStarTower {
         output.writeUInt32NoTag(dataVersion);
       }
       if ((bitField0_ & 0x00000400) != 0) {
+        output.writeRawLittleEndian16((short) 402);
+        output.writeMessageNoTag(potentialRemain);
+      }
+      if ((bitField0_ & 0x00000800) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
-      if ((bitField0_ & 0x00000800) != 0) {
+      if ((bitField0_ & 0x00001000) != 0) {
         output.writeRawByte((byte) 66);
         output.writeStringNoTag(clientData);
       }
-      if ((bitField0_ & 0x00001000) != 0) {
+      if ((bitField0_ & 0x00002000) != 0) {
         for (int i = 0; i < totalDamages.length(); i++) {
           output.writeRawByte((byte) 120);
           output.writeUInt64NoTag(totalDamages.array()[i]);
         }
       }
-      if ((bitField0_ & 0x00002000) != 0) {
+      if ((bitField0_ & 0x00004000) != 0) {
         for (int i = 0; i < activeSecondaryIds.length(); i++) {
           output.writeRawByte((byte) 72);
           output.writeUInt32NoTag(activeSecondaryIds.array()[i]);
         }
       }
-      if ((bitField0_ & 0x00004000) != 0) {
+      if ((bitField0_ & 0x00008000) != 0) {
         for (int i = 0; i < towerGrowthNodes.length(); i++) {
           output.writeRawByte((byte) 88);
           output.writeUInt32NoTag(towerGrowthNodes.array()[i]);
         }
       }
-      if ((bitField0_ & 0x00008000) != 0) {
+      if ((bitField0_ & 0x00010000) != 0) {
         for (int i = 0; i < chars.length(); i++) {
           output.writeRawByte((byte) 42);
           output.writeMessageNoTag(chars.get(i));
         }
       }
-      if ((bitField0_ & 0x00010000) != 0) {
+      if ((bitField0_ & 0x00020000) != 0) {
         for (int i = 0; i < discs.length(); i++) {
           output.writeRawByte((byte) 50);
           output.writeMessageNoTag(discs.get(i));
@@ -1837,24 +1910,27 @@ public final class PublicStarTower {
         size += 2 + ProtoSink.computeUInt32SizeNoTag(dataVersion);
       }
       if ((bitField0_ & 0x00000400) != 0) {
-        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+        size += 2 + ProtoSink.computeMessageSizeNoTag(potentialRemain);
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        size += 1 + ProtoSink.computeStringSizeNoTag(clientData);
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       if ((bitField0_ & 0x00001000) != 0) {
-        size += (1 * totalDamages.length()) + ProtoSink.computeRepeatedUInt64SizeNoTag(totalDamages);
+        size += 1 + ProtoSink.computeStringSizeNoTag(clientData);
       }
       if ((bitField0_ & 0x00002000) != 0) {
-        size += (1 * activeSecondaryIds.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(activeSecondaryIds);
+        size += (1 * totalDamages.length()) + ProtoSink.computeRepeatedUInt64SizeNoTag(totalDamages);
       }
       if ((bitField0_ & 0x00004000) != 0) {
-        size += (1 * towerGrowthNodes.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(towerGrowthNodes);
+        size += (1 * activeSecondaryIds.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(activeSecondaryIds);
       }
       if ((bitField0_ & 0x00008000) != 0) {
-        size += (1 * chars.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chars);
+        size += (1 * towerGrowthNodes.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(towerGrowthNodes);
       }
       if ((bitField0_ & 0x00010000) != 0) {
+        size += (1 * chars.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(chars);
+      }
+      if ((bitField0_ & 0x00020000) != 0) {
         size += (1 * discs.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(discs);
       }
       return size;
@@ -1953,6 +2029,15 @@ public final class PublicStarTower {
             dataVersion = input.readUInt32();
             bitField0_ |= 0x00000200;
             tag = input.readTag();
+            if (tag != 146) {
+              break;
+            }
+          }
+          case 146: {
+            // potentialRemain
+            input.readMessage(potentialRemain);
+            bitField0_ |= 0x00000400;
+            tag = input.readTag();
             if (tag != 16378) {
               break;
             }
@@ -1960,7 +2045,7 @@ public final class PublicStarTower {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000400;
+            bitField0_ |= 0x00000800;
             tag = input.readTag();
             if (tag != 66) {
               break;
@@ -1969,7 +2054,7 @@ public final class PublicStarTower {
           case 66: {
             // clientData
             input.readString(clientData);
-            bitField0_ |= 0x00000800;
+            bitField0_ |= 0x00001000;
             tag = input.readTag();
             if (tag != 122) {
               break;
@@ -1978,7 +2063,7 @@ public final class PublicStarTower {
           case 122: {
             // totalDamages [packed=true]
             input.readPackedUInt64(totalDamages, tag);
-            bitField0_ |= 0x00001000;
+            bitField0_ |= 0x00002000;
             tag = input.readTag();
             if (tag != 74) {
               break;
@@ -1987,7 +2072,7 @@ public final class PublicStarTower {
           case 74: {
             // activeSecondaryIds [packed=true]
             input.readPackedUInt32(activeSecondaryIds, tag);
-            bitField0_ |= 0x00002000;
+            bitField0_ |= 0x00004000;
             tag = input.readTag();
             if (tag != 90) {
               break;
@@ -1996,7 +2081,7 @@ public final class PublicStarTower {
           case 90: {
             // towerGrowthNodes [packed=true]
             input.readPackedUInt32(towerGrowthNodes, tag);
-            bitField0_ |= 0x00004000;
+            bitField0_ |= 0x00008000;
             tag = input.readTag();
             if (tag != 42) {
               break;
@@ -2005,7 +2090,7 @@ public final class PublicStarTower {
           case 42: {
             // chars
             tag = input.readRepeatedMessage(chars, tag);
-            bitField0_ |= 0x00008000;
+            bitField0_ |= 0x00010000;
             if (tag != 50) {
               break;
             }
@@ -2013,7 +2098,7 @@ public final class PublicStarTower {
           case 50: {
             // discs
             tag = input.readRepeatedMessage(discs, tag);
-            bitField0_ |= 0x00010000;
+            bitField0_ |= 0x00020000;
             if (tag != 0) {
               break;
             }
@@ -2031,19 +2116,19 @@ public final class PublicStarTower {
           case 120: {
             // totalDamages [packed=false]
             tag = input.readRepeatedUInt64(totalDamages, tag);
-            bitField0_ |= 0x00001000;
+            bitField0_ |= 0x00002000;
             break;
           }
           case 72: {
             // activeSecondaryIds [packed=false]
             tag = input.readRepeatedUInt32(activeSecondaryIds, tag);
-            bitField0_ |= 0x00002000;
+            bitField0_ |= 0x00004000;
             break;
           }
           case 88: {
             // towerGrowthNodes [packed=false]
             tag = input.readRepeatedUInt32(towerGrowthNodes, tag);
-            bitField0_ |= 0x00004000;
+            bitField0_ |= 0x00008000;
             break;
           }
         }
@@ -2084,24 +2169,27 @@ public final class PublicStarTower {
         output.writeUInt32(FieldNames.dataVersion, dataVersion);
       }
       if ((bitField0_ & 0x00000400) != 0) {
-        output.writeBytes(FieldNames.nextPackage, nextPackage);
+        output.writeMessage(FieldNames.potentialRemain, potentialRemain);
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        output.writeString(FieldNames.clientData, clientData);
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       if ((bitField0_ & 0x00001000) != 0) {
-        output.writeRepeatedUInt64(FieldNames.totalDamages, totalDamages);
+        output.writeString(FieldNames.clientData, clientData);
       }
       if ((bitField0_ & 0x00002000) != 0) {
-        output.writeRepeatedUInt32(FieldNames.activeSecondaryIds, activeSecondaryIds);
+        output.writeRepeatedUInt64(FieldNames.totalDamages, totalDamages);
       }
       if ((bitField0_ & 0x00004000) != 0) {
-        output.writeRepeatedUInt32(FieldNames.towerGrowthNodes, towerGrowthNodes);
+        output.writeRepeatedUInt32(FieldNames.activeSecondaryIds, activeSecondaryIds);
       }
       if ((bitField0_ & 0x00008000) != 0) {
-        output.writeRepeatedMessage(FieldNames.chars, chars);
+        output.writeRepeatedUInt32(FieldNames.towerGrowthNodes, towerGrowthNodes);
       }
       if ((bitField0_ & 0x00010000) != 0) {
+        output.writeRepeatedMessage(FieldNames.chars, chars);
+      }
+      if ((bitField0_ & 0x00020000) != 0) {
         output.writeRepeatedMessage(FieldNames.discs, discs);
       }
       output.endObject();
@@ -2224,11 +2312,22 @@ public final class PublicStarTower {
             }
             break;
           }
+          case -621733878: {
+            if (input.isAtField(FieldNames.potentialRemain)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(potentialRemain);
+                bitField0_ |= 0x00000400;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -2082324045: {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000400;
+                bitField0_ |= 0x00000800;
               }
             } else {
               input.skipUnknownField();
@@ -2239,7 +2338,7 @@ public final class PublicStarTower {
             if (input.isAtField(FieldNames.clientData)) {
               if (!input.trySkipNullValue()) {
                 input.readString(clientData);
-                bitField0_ |= 0x00000800;
+                bitField0_ |= 0x00001000;
               }
             } else {
               input.skipUnknownField();
@@ -2250,7 +2349,7 @@ public final class PublicStarTower {
             if (input.isAtField(FieldNames.totalDamages)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedUInt64(totalDamages);
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00002000;
               }
             } else {
               input.skipUnknownField();
@@ -2261,7 +2360,7 @@ public final class PublicStarTower {
             if (input.isAtField(FieldNames.activeSecondaryIds)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedUInt32(activeSecondaryIds);
-                bitField0_ |= 0x00002000;
+                bitField0_ |= 0x00004000;
               }
             } else {
               input.skipUnknownField();
@@ -2272,7 +2371,7 @@ public final class PublicStarTower {
             if (input.isAtField(FieldNames.towerGrowthNodes)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedUInt32(towerGrowthNodes);
-                bitField0_ |= 0x00004000;
+                bitField0_ |= 0x00008000;
               }
             } else {
               input.skipUnknownField();
@@ -2283,7 +2382,7 @@ public final class PublicStarTower {
             if (input.isAtField(FieldNames.chars)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(chars);
-                bitField0_ |= 0x00008000;
+                bitField0_ |= 0x00010000;
               }
             } else {
               input.skipUnknownField();
@@ -2294,7 +2393,7 @@ public final class PublicStarTower {
             if (input.isAtField(FieldNames.discs)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(discs);
-                bitField0_ |= 0x00010000;
+                bitField0_ |= 0x00020000;
               }
             } else {
               input.skipUnknownField();
@@ -2372,6 +2471,8 @@ public final class PublicStarTower {
       static final FieldName totalTime = FieldName.forField("TotalTime");
 
       static final FieldName dataVersion = FieldName.forField("DataVersion");
+
+      static final FieldName potentialRemain = FieldName.forField("PotentialRemain");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
@@ -32220,6 +32321,11 @@ public final class PublicStarTower {
     private static final long serialVersionUID = 0L;
 
     /**
+     * <code>optional .PotentialRemain PotentialRemain = 3;</code>
+     */
+    private final PotentialRemain potentialRemain = PotentialRemain.newInstance();
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      */
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
@@ -32245,11 +32351,68 @@ public final class PublicStarTower {
     }
 
     /**
+     * <code>optional .PotentialRemain PotentialRemain = 3;</code>
+     * @return whether the potentialRemain field is set
+     */
+    public boolean hasPotentialRemain() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional .PotentialRemain PotentialRemain = 3;</code>
+     * @return this
+     */
+    public TowerChangeData clearPotentialRemain() {
+      bitField0_ &= ~0x00000001;
+      potentialRemain.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .PotentialRemain PotentialRemain = 3;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutablePotentialRemain()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public PotentialRemain getPotentialRemain() {
+      return potentialRemain;
+    }
+
+    /**
+     * <code>optional .PotentialRemain PotentialRemain = 3;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public PotentialRemain getMutablePotentialRemain() {
+      bitField0_ |= 0x00000001;
+      return potentialRemain;
+    }
+
+    /**
+     * <code>optional .PotentialRemain PotentialRemain = 3;</code>
+     * @param value the potentialRemain to set
+     * @return this
+     */
+    public TowerChangeData setPotentialRemain(final PotentialRemain value) {
+      bitField0_ |= 0x00000001;
+      potentialRemain.copyFrom(value);
+      return this;
+    }
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000001) != 0;
+      return (bitField0_ & 0x00000002) != 0;
     }
 
     /**
@@ -32257,7 +32420,7 @@ public final class PublicStarTower {
      * @return this
      */
     public TowerChangeData clearNextPackage() {
-      bitField0_ &= ~0x00000001;
+      bitField0_ &= ~0x00000002;
       nextPackage.clear();
       return this;
     }
@@ -32286,7 +32449,7 @@ public final class PublicStarTower {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       return nextPackage;
     }
 
@@ -32296,7 +32459,7 @@ public final class PublicStarTower {
      * @return this
      */
     public TowerChangeData addNextPackage(final byte value) {
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       nextPackage.add(value);
       return this;
     }
@@ -32307,7 +32470,7 @@ public final class PublicStarTower {
      * @return this
      */
     public TowerChangeData addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       nextPackage.addAll(values);
       return this;
     }
@@ -32318,7 +32481,7 @@ public final class PublicStarTower {
      * @return this
      */
     public TowerChangeData setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000002;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -32328,7 +32491,7 @@ public final class PublicStarTower {
      * @return whether the infos field is set
      */
     public boolean hasInfos() {
-      return (bitField0_ & 0x00000002) != 0;
+      return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
@@ -32336,7 +32499,7 @@ public final class PublicStarTower {
      * @return this
      */
     public TowerChangeData clearInfos() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000004;
       infos.clear();
       return this;
     }
@@ -32365,7 +32528,7 @@ public final class PublicStarTower {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<SubNoteSkillInfo> getMutableInfos() {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       return infos;
     }
 
@@ -32375,7 +32538,7 @@ public final class PublicStarTower {
      * @return this
      */
     public TowerChangeData addInfos(final SubNoteSkillInfo value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       infos.add(value);
       return this;
     }
@@ -32386,7 +32549,7 @@ public final class PublicStarTower {
      * @return this
      */
     public TowerChangeData addAllInfos(final SubNoteSkillInfo... values) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       infos.addAll(values);
       return this;
     }
@@ -32396,7 +32559,7 @@ public final class PublicStarTower {
      * @return whether the secondaries field is set
      */
     public boolean hasSecondaries() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000008) != 0;
     }
 
     /**
@@ -32404,7 +32567,7 @@ public final class PublicStarTower {
      * @return this
      */
     public TowerChangeData clearSecondaries() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000008;
       secondaries.clear();
       return this;
     }
@@ -32433,7 +32596,7 @@ public final class PublicStarTower {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<ActiveSecondaryChange> getMutableSecondaries() {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       return secondaries;
     }
 
@@ -32443,7 +32606,7 @@ public final class PublicStarTower {
      * @return this
      */
     public TowerChangeData addSecondaries(final ActiveSecondaryChange value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       secondaries.add(value);
       return this;
     }
@@ -32454,7 +32617,7 @@ public final class PublicStarTower {
      * @return this
      */
     public TowerChangeData addAllSecondaries(final ActiveSecondaryChange... values) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000008;
       secondaries.addAll(values);
       return this;
     }
@@ -32464,6 +32627,7 @@ public final class PublicStarTower {
       cachedSize = other.cachedSize;
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
+        potentialRemain.copyFrom(other.potentialRemain);
         nextPackage.copyFrom(other.nextPackage);
         infos.copyFrom(other.infos);
         secondaries.copyFrom(other.secondaries);
@@ -32477,6 +32641,9 @@ public final class PublicStarTower {
         return this;
       }
       cachedSize = -1;
+      if (other.hasPotentialRemain()) {
+        getMutablePotentialRemain().mergeFrom(other.potentialRemain);
+      }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
@@ -32496,6 +32663,7 @@ public final class PublicStarTower {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      potentialRemain.clear();
       nextPackage.clear();
       infos.clear();
       secondaries.clear();
@@ -32509,6 +32677,7 @@ public final class PublicStarTower {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      potentialRemain.clearQuick();
       nextPackage.clear();
       infos.clearQuick();
       secondaries.clearQuick();
@@ -32525,6 +32694,7 @@ public final class PublicStarTower {
       }
       TowerChangeData other = (TowerChangeData) o;
       return bitField0_ == other.bitField0_
+        && (!hasPotentialRemain() || potentialRemain.equals(other.potentialRemain))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
         && (!hasInfos() || infos.equals(other.infos))
         && (!hasSecondaries() || secondaries.equals(other.secondaries));
@@ -32533,16 +32703,20 @@ public final class PublicStarTower {
     @Override
     public void writeTo(final ProtoSink output) throws IOException {
       if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 26);
+        output.writeMessageNoTag(potentialRemain);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
-      if ((bitField0_ & 0x00000002) != 0) {
+      if ((bitField0_ & 0x00000004) != 0) {
         for (int i = 0; i < infos.length(); i++) {
           output.writeRawByte((byte) 10);
           output.writeMessageNoTag(infos.get(i));
         }
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000008) != 0) {
         for (int i = 0; i < secondaries.length(); i++) {
           output.writeRawByte((byte) 18);
           output.writeMessageNoTag(secondaries.get(i));
@@ -32554,12 +32728,15 @@ public final class PublicStarTower {
     protected int computeSerializedSize() {
       int size = 0;
       if ((bitField0_ & 0x00000001) != 0) {
-        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(potentialRemain);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += (1 * infos.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(infos);
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        size += (1 * infos.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(infos);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         size += (1 * secondaries.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(secondaries);
       }
       return size;
@@ -32572,10 +32749,19 @@ public final class PublicStarTower {
       int tag = input.readTag();
       while (true) {
         switch (tag) {
+          case 26: {
+            // potentialRemain
+            input.readMessage(potentialRemain);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000001;
+            bitField0_ |= 0x00000002;
             tag = input.readTag();
             if (tag != 10) {
               break;
@@ -32584,7 +32770,7 @@ public final class PublicStarTower {
           case 10: {
             // infos
             tag = input.readRepeatedMessage(infos, tag);
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000004;
             if (tag != 18) {
               break;
             }
@@ -32592,7 +32778,7 @@ public final class PublicStarTower {
           case 18: {
             // secondaries
             tag = input.readRepeatedMessage(secondaries, tag);
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000008;
             if (tag != 0) {
               break;
             }
@@ -32615,12 +32801,15 @@ public final class PublicStarTower {
     public void writeTo(final JsonSink output) throws IOException {
       output.beginObject();
       if ((bitField0_ & 0x00000001) != 0) {
-        output.writeBytes(FieldNames.nextPackage, nextPackage);
+        output.writeMessage(FieldNames.potentialRemain, potentialRemain);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeRepeatedMessage(FieldNames.infos, infos);
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRepeatedMessage(FieldNames.infos, infos);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
         output.writeRepeatedMessage(FieldNames.secondaries, secondaries);
       }
       output.endObject();
@@ -32633,11 +32822,22 @@ public final class PublicStarTower {
       }
       while (!input.isAtEnd()) {
         switch (input.readFieldHash()) {
+          case -621733878: {
+            if (input.isAtField(FieldNames.potentialRemain)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(potentialRemain);
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -2082324045: {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000001;
+                bitField0_ |= 0x00000002;
               }
             } else {
               input.skipUnknownField();
@@ -32648,7 +32848,7 @@ public final class PublicStarTower {
             if (input.isAtField(FieldNames.infos)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(infos);
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000004;
               }
             } else {
               input.skipUnknownField();
@@ -32659,7 +32859,7 @@ public final class PublicStarTower {
             if (input.isAtField(FieldNames.secondaries)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(secondaries);
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000008;
               }
             } else {
               input.skipUnknownField();
@@ -32719,11 +32919,871 @@ public final class PublicStarTower {
      * Contains name constants used for serializing JSON
      */
     static class FieldNames {
+      static final FieldName potentialRemain = FieldName.forField("PotentialRemain");
+
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
       static final FieldName infos = FieldName.forField("Infos");
 
       static final FieldName secondaries = FieldName.forField("Secondaries");
+    }
+  }
+
+  /**
+   * Protobuf type {@code PotentialRemain}
+   */
+  public static final class PotentialRemain extends ProtoMessage<PotentialRemain> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional .PotentialRemainCount ExtraLvUp = 1;</code>
+     */
+    private final PotentialRemainCount extraLvUp = PotentialRemainCount.newInstance();
+
+    /**
+     * <code>optional .PotentialRemainCount Lucky = 2;</code>
+     */
+    private final PotentialRemainCount lucky = PotentialRemainCount.newInstance();
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private PotentialRemain() {
+    }
+
+    /**
+     * @return a new empty instance of {@code PotentialRemain}
+     */
+    public static PotentialRemain newInstance() {
+      return new PotentialRemain();
+    }
+
+    /**
+     * <code>optional .PotentialRemainCount ExtraLvUp = 1;</code>
+     * @return whether the extraLvUp field is set
+     */
+    public boolean hasExtraLvUp() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional .PotentialRemainCount ExtraLvUp = 1;</code>
+     * @return this
+     */
+    public PotentialRemain clearExtraLvUp() {
+      bitField0_ &= ~0x00000001;
+      extraLvUp.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .PotentialRemainCount ExtraLvUp = 1;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableExtraLvUp()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public PotentialRemainCount getExtraLvUp() {
+      return extraLvUp;
+    }
+
+    /**
+     * <code>optional .PotentialRemainCount ExtraLvUp = 1;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public PotentialRemainCount getMutableExtraLvUp() {
+      bitField0_ |= 0x00000001;
+      return extraLvUp;
+    }
+
+    /**
+     * <code>optional .PotentialRemainCount ExtraLvUp = 1;</code>
+     * @param value the extraLvUp to set
+     * @return this
+     */
+    public PotentialRemain setExtraLvUp(final PotentialRemainCount value) {
+      bitField0_ |= 0x00000001;
+      extraLvUp.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .PotentialRemainCount Lucky = 2;</code>
+     * @return whether the lucky field is set
+     */
+    public boolean hasLucky() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional .PotentialRemainCount Lucky = 2;</code>
+     * @return this
+     */
+    public PotentialRemain clearLucky() {
+      bitField0_ &= ~0x00000002;
+      lucky.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .PotentialRemainCount Lucky = 2;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableLucky()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public PotentialRemainCount getLucky() {
+      return lucky;
+    }
+
+    /**
+     * <code>optional .PotentialRemainCount Lucky = 2;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public PotentialRemainCount getMutableLucky() {
+      bitField0_ |= 0x00000002;
+      return lucky;
+    }
+
+    /**
+     * <code>optional .PotentialRemainCount Lucky = 2;</code>
+     * @param value the lucky to set
+     * @return this
+     */
+    public PotentialRemain setLucky(final PotentialRemainCount value) {
+      bitField0_ |= 0x00000002;
+      lucky.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public PotentialRemain clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public PotentialRemain addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public PotentialRemain addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public PotentialRemain setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public PotentialRemain copyFrom(final PotentialRemain other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        extraLvUp.copyFrom(other.extraLvUp);
+        lucky.copyFrom(other.lucky);
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public PotentialRemain mergeFrom(final PotentialRemain other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasExtraLvUp()) {
+        getMutableExtraLvUp().mergeFrom(other.extraLvUp);
+      }
+      if (other.hasLucky()) {
+        getMutableLucky().mergeFrom(other.lucky);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public PotentialRemain clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      extraLvUp.clear();
+      lucky.clear();
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public PotentialRemain clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      extraLvUp.clearQuick();
+      lucky.clearQuick();
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof PotentialRemain)) {
+        return false;
+      }
+      PotentialRemain other = (PotentialRemain) o;
+      return bitField0_ == other.bitField0_
+        && (!hasExtraLvUp() || extraLvUp.equals(other.extraLvUp))
+        && (!hasLucky() || lucky.equals(other.lucky))
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 10);
+        output.writeMessageNoTag(extraLvUp);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 18);
+        output.writeMessageNoTag(lucky);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(extraLvUp);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeMessageSizeNoTag(lucky);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public PotentialRemain mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 10: {
+            // extraLvUp
+            input.readMessage(extraLvUp);
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // lucky
+            input.readMessage(lucky);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeMessage(FieldNames.extraLvUp, extraLvUp);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeMessage(FieldNames.lucky, lucky);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public PotentialRemain mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 1750433237: {
+            if (input.isAtField(FieldNames.extraLvUp)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(extraLvUp);
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 73771720: {
+            if (input.isAtField(FieldNames.lucky)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(lucky);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public PotentialRemain clone() {
+      return new PotentialRemain().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static PotentialRemain parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new PotentialRemain(), data).checkInitialized();
+    }
+
+    public static PotentialRemain parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new PotentialRemain(), input).checkInitialized();
+    }
+
+    public static PotentialRemain parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new PotentialRemain(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating PotentialRemain messages
+     */
+    public static MessageFactory<PotentialRemain> getFactory() {
+      return PotentialRemainFactory.INSTANCE;
+    }
+
+    private enum PotentialRemainFactory implements MessageFactory<PotentialRemain> {
+      INSTANCE;
+
+      @Override
+      public PotentialRemain create() {
+        return PotentialRemain.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName extraLvUp = FieldName.forField("ExtraLvUp");
+
+      static final FieldName lucky = FieldName.forField("Lucky");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code PotentialRemainCount}
+   */
+  public static final class PotentialRemainCount extends ProtoMessage<PotentialRemainCount> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 Count = 1;</code>
+     */
+    private int count;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private PotentialRemainCount() {
+    }
+
+    /**
+     * @return a new empty instance of {@code PotentialRemainCount}
+     */
+    public static PotentialRemainCount newInstance() {
+      return new PotentialRemainCount();
+    }
+
+    /**
+     * <code>optional uint32 Count = 1;</code>
+     * @return whether the count field is set
+     */
+    public boolean hasCount() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 Count = 1;</code>
+     * @return this
+     */
+    public PotentialRemainCount clearCount() {
+      bitField0_ &= ~0x00000001;
+      count = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 Count = 1;</code>
+     * @return the count
+     */
+    public int getCount() {
+      return count;
+    }
+
+    /**
+     * <code>optional uint32 Count = 1;</code>
+     * @param value the count to set
+     * @return this
+     */
+    public PotentialRemainCount setCount(final int value) {
+      bitField0_ |= 0x00000001;
+      count = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public PotentialRemainCount clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public PotentialRemainCount addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public PotentialRemainCount addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public PotentialRemainCount setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public PotentialRemainCount copyFrom(final PotentialRemainCount other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        count = other.count;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public PotentialRemainCount mergeFrom(final PotentialRemainCount other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasCount()) {
+        setCount(other.count);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public PotentialRemainCount clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      count = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public PotentialRemainCount clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof PotentialRemainCount)) {
+        return false;
+      }
+      PotentialRemainCount other = (PotentialRemainCount) o;
+      return bitField0_ == other.bitField0_
+        && (!hasCount() || count == other.count)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(count);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(count);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public PotentialRemainCount mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // count
+            count = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.count, count);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public PotentialRemainCount mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 65298671: {
+            if (input.isAtField(FieldNames.count)) {
+              if (!input.trySkipNullValue()) {
+                count = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public PotentialRemainCount clone() {
+      return new PotentialRemainCount().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static PotentialRemainCount parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new PotentialRemainCount(), data).checkInitialized();
+    }
+
+    public static PotentialRemainCount parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new PotentialRemainCount(), input).checkInitialized();
+    }
+
+    public static PotentialRemainCount parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new PotentialRemainCount(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating PotentialRemainCount messages
+     */
+    public static MessageFactory<PotentialRemainCount> getFactory() {
+      return PotentialRemainCountFactory.INSTANCE;
+    }
+
+    private enum PotentialRemainCountFactory implements MessageFactory<PotentialRemainCount> {
+      INSTANCE;
+
+      @Override
+      public PotentialRemainCount create() {
+        return PotentialRemainCount.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName count = FieldName.forField("Count");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
     }
   }
 
@@ -34675,6 +35735,11 @@ public final class PublicStarTower {
     private boolean preference;
 
     /**
+     * <code>optional bytes PotentialPreference = 8;</code>
+     */
+    private final RepeatedByte potentialPreference = RepeatedByte.newEmptyInstance();
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      */
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
@@ -34685,9 +35750,19 @@ public final class PublicStarTower {
     private final Utf8String name = Utf8String.newEmptyInstance();
 
     /**
+     * <code>repeated uint32 DiscIds = 6;</code>
+     */
+    private final RepeatedInt discIds = RepeatedInt.newEmptyInstance();
+
+    /**
      * <code>repeated .StarTowerBookCharPotential CharPotentials = 4;</code>
      */
     private final RepeatedMessage<StarTowerBookCharPotential> charPotentials = RepeatedMessage.newEmptyInstance(StarTowerBookCharPotential.getFactory());
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 7;</code>
+     */
+    private final RepeatedMessage<Public.ItemTpl> subNoteSkills = RepeatedMessage.newEmptyInstance(Public.ItemTpl.getFactory());
 
     private PotentialPreselection() {
     }
@@ -34811,11 +35886,90 @@ public final class PublicStarTower {
     }
 
     /**
+     * <code>optional bytes PotentialPreference = 8;</code>
+     * @return whether the potentialPreference field is set
+     */
+    public boolean hasPotentialPreference() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>optional bytes PotentialPreference = 8;</code>
+     * @return this
+     */
+    public PotentialPreselection clearPotentialPreference() {
+      bitField0_ &= ~0x00000008;
+      potentialPreference.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes PotentialPreference = 8;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutablePotentialPreference()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getPotentialPreference() {
+      return potentialPreference;
+    }
+
+    /**
+     * <code>optional bytes PotentialPreference = 8;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutablePotentialPreference() {
+      bitField0_ |= 0x00000008;
+      return potentialPreference;
+    }
+
+    /**
+     * <code>optional bytes PotentialPreference = 8;</code>
+     * @param value the potentialPreference to add
+     * @return this
+     */
+    public PotentialPreselection addPotentialPreference(final byte value) {
+      bitField0_ |= 0x00000008;
+      potentialPreference.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes PotentialPreference = 8;</code>
+     * @param values the potentialPreference to add
+     * @return this
+     */
+    public PotentialPreselection addAllPotentialPreference(final byte... values) {
+      bitField0_ |= 0x00000008;
+      potentialPreference.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes PotentialPreference = 8;</code>
+     * @param values the potentialPreference to set
+     * @return this
+     */
+    public PotentialPreselection setPotentialPreference(final byte... values) {
+      bitField0_ |= 0x00000008;
+      potentialPreference.copyFrom(values);
+      return this;
+    }
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000008) != 0;
+      return (bitField0_ & 0x00000010) != 0;
     }
 
     /**
@@ -34823,7 +35977,7 @@ public final class PublicStarTower {
      * @return this
      */
     public PotentialPreselection clearNextPackage() {
-      bitField0_ &= ~0x00000008;
+      bitField0_ &= ~0x00000010;
       nextPackage.clear();
       return this;
     }
@@ -34852,7 +36006,7 @@ public final class PublicStarTower {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000010;
       return nextPackage;
     }
 
@@ -34862,7 +36016,7 @@ public final class PublicStarTower {
      * @return this
      */
     public PotentialPreselection addNextPackage(final byte value) {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000010;
       nextPackage.add(value);
       return this;
     }
@@ -34873,7 +36027,7 @@ public final class PublicStarTower {
      * @return this
      */
     public PotentialPreselection addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000010;
       nextPackage.addAll(values);
       return this;
     }
@@ -34884,7 +36038,7 @@ public final class PublicStarTower {
      * @return this
      */
     public PotentialPreselection setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000010;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -34894,7 +36048,7 @@ public final class PublicStarTower {
      * @return whether the name field is set
      */
     public boolean hasName() {
-      return (bitField0_ & 0x00000010) != 0;
+      return (bitField0_ & 0x00000020) != 0;
     }
 
     /**
@@ -34902,7 +36056,7 @@ public final class PublicStarTower {
      * @return this
      */
     public PotentialPreselection clearName() {
-      bitField0_ &= ~0x00000010;
+      bitField0_ &= ~0x00000020;
       name.clear();
       return this;
     }
@@ -34928,7 +36082,7 @@ public final class PublicStarTower {
      * @return internal {@code Utf8String} representation of name for modifications
      */
     public Utf8String getMutableNameBytes() {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000020;
       return this.name;
     }
 
@@ -34938,7 +36092,7 @@ public final class PublicStarTower {
      * @return this
      */
     public PotentialPreselection setName(final CharSequence value) {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000020;
       name.copyFrom(value);
       return this;
     }
@@ -34949,8 +36103,76 @@ public final class PublicStarTower {
      * @return this
      */
     public PotentialPreselection setName(final Utf8String value) {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000020;
       name.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 DiscIds = 6;</code>
+     * @return whether the discIds field is set
+     */
+    public boolean hasDiscIds() {
+      return (bitField0_ & 0x00000040) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 DiscIds = 6;</code>
+     * @return this
+     */
+    public PotentialPreselection clearDiscIds() {
+      bitField0_ &= ~0x00000040;
+      discIds.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 DiscIds = 6;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDiscIds()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getDiscIds() {
+      return discIds;
+    }
+
+    /**
+     * <code>repeated uint32 DiscIds = 6;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableDiscIds() {
+      bitField0_ |= 0x00000040;
+      return discIds;
+    }
+
+    /**
+     * <code>repeated uint32 DiscIds = 6;</code>
+     * @param value the discIds to add
+     * @return this
+     */
+    public PotentialPreselection addDiscIds(final int value) {
+      bitField0_ |= 0x00000040;
+      discIds.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 DiscIds = 6;</code>
+     * @param values the discIds to add
+     * @return this
+     */
+    public PotentialPreselection addAllDiscIds(final int... values) {
+      bitField0_ |= 0x00000040;
+      discIds.addAll(values);
       return this;
     }
 
@@ -34959,7 +36181,7 @@ public final class PublicStarTower {
      * @return whether the charPotentials field is set
      */
     public boolean hasCharPotentials() {
-      return (bitField0_ & 0x00000020) != 0;
+      return (bitField0_ & 0x00000080) != 0;
     }
 
     /**
@@ -34967,7 +36189,7 @@ public final class PublicStarTower {
      * @return this
      */
     public PotentialPreselection clearCharPotentials() {
-      bitField0_ &= ~0x00000020;
+      bitField0_ &= ~0x00000080;
       charPotentials.clear();
       return this;
     }
@@ -34996,7 +36218,7 @@ public final class PublicStarTower {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<StarTowerBookCharPotential> getMutableCharPotentials() {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000080;
       return charPotentials;
     }
 
@@ -35006,7 +36228,7 @@ public final class PublicStarTower {
      * @return this
      */
     public PotentialPreselection addCharPotentials(final StarTowerBookCharPotential value) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000080;
       charPotentials.add(value);
       return this;
     }
@@ -35017,8 +36239,76 @@ public final class PublicStarTower {
      * @return this
      */
     public PotentialPreselection addAllCharPotentials(final StarTowerBookCharPotential... values) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000080;
       charPotentials.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 7;</code>
+     * @return whether the subNoteSkills field is set
+     */
+    public boolean hasSubNoteSkills() {
+      return (bitField0_ & 0x00000100) != 0;
+    }
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 7;</code>
+     * @return this
+     */
+    public PotentialPreselection clearSubNoteSkills() {
+      bitField0_ &= ~0x00000100;
+      subNoteSkills.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 7;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableSubNoteSkills()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<Public.ItemTpl> getSubNoteSkills() {
+      return subNoteSkills;
+    }
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 7;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<Public.ItemTpl> getMutableSubNoteSkills() {
+      bitField0_ |= 0x00000100;
+      return subNoteSkills;
+    }
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 7;</code>
+     * @param value the subNoteSkills to add
+     * @return this
+     */
+    public PotentialPreselection addSubNoteSkills(final Public.ItemTpl value) {
+      bitField0_ |= 0x00000100;
+      subNoteSkills.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 7;</code>
+     * @param values the subNoteSkills to add
+     * @return this
+     */
+    public PotentialPreselection addAllSubNoteSkills(final Public.ItemTpl... values) {
+      bitField0_ |= 0x00000100;
+      subNoteSkills.addAll(values);
       return this;
     }
 
@@ -35030,9 +36320,12 @@ public final class PublicStarTower {
         id = other.id;
         timestamp = other.timestamp;
         preference = other.preference;
+        potentialPreference.copyFrom(other.potentialPreference);
         nextPackage.copyFrom(other.nextPackage);
         name.copyFrom(other.name);
+        discIds.copyFrom(other.discIds);
         charPotentials.copyFrom(other.charPotentials);
+        subNoteSkills.copyFrom(other.subNoteSkills);
       }
       return this;
     }
@@ -35052,14 +36345,23 @@ public final class PublicStarTower {
       if (other.hasPreference()) {
         setPreference(other.preference);
       }
+      if (other.hasPotentialPreference()) {
+        getMutablePotentialPreference().copyFrom(other.potentialPreference);
+      }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
       if (other.hasName()) {
         getMutableNameBytes().copyFrom(other.name);
       }
+      if (other.hasDiscIds()) {
+        getMutableDiscIds().addAll(other.discIds);
+      }
       if (other.hasCharPotentials()) {
         getMutableCharPotentials().addAll(other.charPotentials);
+      }
+      if (other.hasSubNoteSkills()) {
+        getMutableSubNoteSkills().addAll(other.subNoteSkills);
       }
       return this;
     }
@@ -35074,9 +36376,12 @@ public final class PublicStarTower {
       id = 0L;
       timestamp = 0L;
       preference = false;
+      potentialPreference.clear();
       nextPackage.clear();
       name.clear();
+      discIds.clear();
       charPotentials.clear();
+      subNoteSkills.clear();
       return this;
     }
 
@@ -35087,9 +36392,12 @@ public final class PublicStarTower {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      potentialPreference.clear();
       nextPackage.clear();
       name.clear();
+      discIds.clear();
       charPotentials.clearQuick();
+      subNoteSkills.clearQuick();
       return this;
     }
 
@@ -35106,9 +36414,12 @@ public final class PublicStarTower {
         && (!hasId() || id == other.id)
         && (!hasTimestamp() || timestamp == other.timestamp)
         && (!hasPreference() || preference == other.preference)
+        && (!hasPotentialPreference() || potentialPreference.equals(other.potentialPreference))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
         && (!hasName() || name.equals(other.name))
-        && (!hasCharPotentials() || charPotentials.equals(other.charPotentials));
+        && (!hasDiscIds() || discIds.equals(other.discIds))
+        && (!hasCharPotentials() || charPotentials.equals(other.charPotentials))
+        && (!hasSubNoteSkills() || subNoteSkills.equals(other.subNoteSkills));
     }
 
     @Override
@@ -35126,17 +36437,33 @@ public final class PublicStarTower {
         output.writeBoolNoTag(preference);
       }
       if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRawByte((byte) 66);
+        output.writeBytesNoTag(potentialPreference);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
-      if ((bitField0_ & 0x00000010) != 0) {
+      if ((bitField0_ & 0x00000020) != 0) {
         output.writeRawByte((byte) 18);
         output.writeStringNoTag(name);
       }
-      if ((bitField0_ & 0x00000020) != 0) {
+      if ((bitField0_ & 0x00000040) != 0) {
+        for (int i = 0; i < discIds.length(); i++) {
+          output.writeRawByte((byte) 48);
+          output.writeUInt32NoTag(discIds.array()[i]);
+        }
+      }
+      if ((bitField0_ & 0x00000080) != 0) {
         for (int i = 0; i < charPotentials.length(); i++) {
           output.writeRawByte((byte) 34);
           output.writeMessageNoTag(charPotentials.get(i));
+        }
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        for (int i = 0; i < subNoteSkills.length(); i++) {
+          output.writeRawByte((byte) 58);
+          output.writeMessageNoTag(subNoteSkills.get(i));
         }
       }
     }
@@ -35154,13 +36481,22 @@ public final class PublicStarTower {
         size += 2;
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+        size += 1 + ProtoSink.computeBytesSizeNoTag(potentialPreference);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        size += 1 + ProtoSink.computeStringSizeNoTag(name);
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       if ((bitField0_ & 0x00000020) != 0) {
+        size += 1 + ProtoSink.computeStringSizeNoTag(name);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        size += (1 * discIds.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(discIds);
+      }
+      if ((bitField0_ & 0x00000080) != 0) {
         size += (1 * charPotentials.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(charPotentials);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        size += (1 * subNoteSkills.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(subNoteSkills);
       }
       return size;
     }
@@ -35195,6 +36531,15 @@ public final class PublicStarTower {
             preference = input.readBool();
             bitField0_ |= 0x00000004;
             tag = input.readTag();
+            if (tag != 66) {
+              break;
+            }
+          }
+          case 66: {
+            // potentialPreference
+            input.readBytes(potentialPreference);
+            bitField0_ |= 0x00000008;
+            tag = input.readTag();
             if (tag != 16378) {
               break;
             }
@@ -35202,7 +36547,7 @@ public final class PublicStarTower {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000008;
+            bitField0_ |= 0x00000010;
             tag = input.readTag();
             if (tag != 18) {
               break;
@@ -35211,7 +36556,16 @@ public final class PublicStarTower {
           case 18: {
             // name
             input.readString(name);
-            bitField0_ |= 0x00000010;
+            bitField0_ |= 0x00000020;
+            tag = input.readTag();
+            if (tag != 50) {
+              break;
+            }
+          }
+          case 50: {
+            // discIds [packed=true]
+            input.readPackedUInt32(discIds, tag);
+            bitField0_ |= 0x00000040;
             tag = input.readTag();
             if (tag != 34) {
               break;
@@ -35220,7 +36574,15 @@ public final class PublicStarTower {
           case 34: {
             // charPotentials
             tag = input.readRepeatedMessage(charPotentials, tag);
-            bitField0_ |= 0x00000020;
+            bitField0_ |= 0x00000080;
+            if (tag != 58) {
+              break;
+            }
+          }
+          case 58: {
+            // subNoteSkills
+            tag = input.readRepeatedMessage(subNoteSkills, tag);
+            bitField0_ |= 0x00000100;
             if (tag != 0) {
               break;
             }
@@ -35233,6 +36595,12 @@ public final class PublicStarTower {
               return this;
             }
             tag = input.readTag();
+            break;
+          }
+          case 48: {
+            // discIds [packed=false]
+            tag = input.readRepeatedUInt32(discIds, tag);
+            bitField0_ |= 0x00000040;
             break;
           }
         }
@@ -35252,13 +36620,22 @@ public final class PublicStarTower {
         output.writeBool(FieldNames.preference, preference);
       }
       if ((bitField0_ & 0x00000008) != 0) {
-        output.writeBytes(FieldNames.nextPackage, nextPackage);
+        output.writeBytes(FieldNames.potentialPreference, potentialPreference);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeString(FieldNames.name, name);
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       if ((bitField0_ & 0x00000020) != 0) {
+        output.writeString(FieldNames.name, name);
+      }
+      if ((bitField0_ & 0x00000040) != 0) {
+        output.writeRepeatedUInt32(FieldNames.discIds, discIds);
+      }
+      if ((bitField0_ & 0x00000080) != 0) {
         output.writeRepeatedMessage(FieldNames.charPotentials, charPotentials);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
+        output.writeRepeatedMessage(FieldNames.subNoteSkills, subNoteSkills);
       }
       output.endObject();
     }
@@ -35303,11 +36680,22 @@ public final class PublicStarTower {
             }
             break;
           }
+          case -1356655751: {
+            if (input.isAtField(FieldNames.potentialPreference)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(potentialPreference);
+                bitField0_ |= 0x00000008;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -2082324045: {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000010;
               }
             } else {
               input.skipUnknownField();
@@ -35318,7 +36706,18 @@ public final class PublicStarTower {
             if (input.isAtField(FieldNames.name)) {
               if (!input.trySkipNullValue()) {
                 input.readString(name);
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000020;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -958970685: {
+            if (input.isAtField(FieldNames.discIds)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(discIds);
+                bitField0_ |= 0x00000040;
               }
             } else {
               input.skipUnknownField();
@@ -35329,7 +36728,18 @@ public final class PublicStarTower {
             if (input.isAtField(FieldNames.charPotentials)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(charPotentials);
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000080;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 349821204: {
+            if (input.isAtField(FieldNames.subNoteSkills)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(subNoteSkills);
+                bitField0_ |= 0x00000100;
               }
             } else {
               input.skipUnknownField();
@@ -35395,11 +36805,17 @@ public final class PublicStarTower {
 
       static final FieldName preference = FieldName.forField("Preference");
 
+      static final FieldName potentialPreference = FieldName.forField("PotentialPreference");
+
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
       static final FieldName name = FieldName.forField("Name");
 
+      static final FieldName discIds = FieldName.forField("DiscIds");
+
       static final FieldName charPotentials = FieldName.forField("CharPotentials");
+
+      static final FieldName subNoteSkills = FieldName.forField("SubNoteSkills");
     }
   }
 }

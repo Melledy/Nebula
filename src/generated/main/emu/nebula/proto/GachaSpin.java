@@ -630,6 +630,11 @@ public final class GachaSpin {
      */
     private final RepeatedMessage<GachaCard> cards = RepeatedMessage.newEmptyInstance(GachaCard.getFactory());
 
+    /**
+     * <code>repeated .ItemTpl ExtraRewards = 4;</code>
+     */
+    private final RepeatedMessage<Public.ItemTpl> extraRewards = RepeatedMessage.newEmptyInstance(Public.ItemTpl.getFactory());
+
     private GachaSpinResp() {
     }
 
@@ -1103,6 +1108,74 @@ public final class GachaSpin {
       return this;
     }
 
+    /**
+     * <code>repeated .ItemTpl ExtraRewards = 4;</code>
+     * @return whether the extraRewards field is set
+     */
+    public boolean hasExtraRewards() {
+      return (bitField0_ & 0x00000400) != 0;
+    }
+
+    /**
+     * <code>repeated .ItemTpl ExtraRewards = 4;</code>
+     * @return this
+     */
+    public GachaSpinResp clearExtraRewards() {
+      bitField0_ &= ~0x00000400;
+      extraRewards.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .ItemTpl ExtraRewards = 4;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableExtraRewards()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<Public.ItemTpl> getExtraRewards() {
+      return extraRewards;
+    }
+
+    /**
+     * <code>repeated .ItemTpl ExtraRewards = 4;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<Public.ItemTpl> getMutableExtraRewards() {
+      bitField0_ |= 0x00000400;
+      return extraRewards;
+    }
+
+    /**
+     * <code>repeated .ItemTpl ExtraRewards = 4;</code>
+     * @param value the extraRewards to add
+     * @return this
+     */
+    public GachaSpinResp addExtraRewards(final Public.ItemTpl value) {
+      bitField0_ |= 0x00000400;
+      extraRewards.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .ItemTpl ExtraRewards = 4;</code>
+     * @param values the extraRewards to add
+     * @return this
+     */
+    public GachaSpinResp addAllExtraRewards(final Public.ItemTpl... values) {
+      bitField0_ |= 0x00000400;
+      extraRewards.addAll(values);
+      return this;
+    }
+
     @Override
     public GachaSpinResp copyFrom(final GachaSpinResp other) {
       cachedSize = other.cachedSize;
@@ -1118,6 +1191,7 @@ public final class GachaSpin {
         change.copyFrom(other.change);
         nextPackage.copyFrom(other.nextPackage);
         cards.copyFrom(other.cards);
+        extraRewards.copyFrom(other.extraRewards);
       }
       return this;
     }
@@ -1158,6 +1232,9 @@ public final class GachaSpin {
       if (other.hasCards()) {
         getMutableCards().addAll(other.cards);
       }
+      if (other.hasExtraRewards()) {
+        getMutableExtraRewards().addAll(other.extraRewards);
+      }
       return this;
     }
 
@@ -1178,6 +1255,7 @@ public final class GachaSpin {
       change.clear();
       nextPackage.clear();
       cards.clear();
+      extraRewards.clear();
       return this;
     }
 
@@ -1191,6 +1269,7 @@ public final class GachaSpin {
       change.clearQuick();
       nextPackage.clear();
       cards.clearQuick();
+      extraRewards.clearQuick();
       return this;
     }
 
@@ -1213,7 +1292,8 @@ public final class GachaSpin {
         && (!hasDaysCount() || daysCount == other.daysCount)
         && (!hasChange() || change.equals(other.change))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
-        && (!hasCards() || cards.equals(other.cards));
+        && (!hasCards() || cards.equals(other.cards))
+        && (!hasExtraRewards() || extraRewards.equals(other.extraRewards));
     }
 
     @Override
@@ -1260,6 +1340,12 @@ public final class GachaSpin {
           output.writeMessageNoTag(cards.get(i));
         }
       }
+      if ((bitField0_ & 0x00000400) != 0) {
+        for (int i = 0; i < extraRewards.length(); i++) {
+          output.writeRawByte((byte) 34);
+          output.writeMessageNoTag(extraRewards.get(i));
+        }
+      }
     }
 
     @Override
@@ -1294,6 +1380,9 @@ public final class GachaSpin {
       }
       if ((bitField0_ & 0x00000200) != 0) {
         size += (1 * cards.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(cards);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        size += (1 * extraRewards.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(extraRewards);
       }
       return size;
     }
@@ -1390,6 +1479,14 @@ public final class GachaSpin {
             // cards
             tag = input.readRepeatedMessage(cards, tag);
             bitField0_ |= 0x00000200;
+            if (tag != 34) {
+              break;
+            }
+          }
+          case 34: {
+            // extraRewards
+            tag = input.readRepeatedMessage(extraRewards, tag);
+            bitField0_ |= 0x00000400;
             if (tag != 0) {
               break;
             }
@@ -1440,6 +1537,9 @@ public final class GachaSpin {
       }
       if ((bitField0_ & 0x00000200) != 0) {
         output.writeRepeatedMessage(FieldNames.cards, cards);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        output.writeRepeatedMessage(FieldNames.extraRewards, extraRewards);
       }
       output.endObject();
     }
@@ -1561,6 +1661,17 @@ public final class GachaSpin {
             }
             break;
           }
+          case -1761919724: {
+            if (input.isAtField(FieldNames.extraRewards)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(extraRewards);
+                bitField0_ |= 0x00000400;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           default: {
             input.skipUnknownField();
             break;
@@ -1632,6 +1743,8 @@ public final class GachaSpin {
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
       static final FieldName cards = FieldName.forField("Cards");
+
+      static final FieldName extraRewards = FieldName.forField("ExtraRewards");
     }
   }
 

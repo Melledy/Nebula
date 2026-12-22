@@ -105,10 +105,16 @@ public class ActivityModule extends GameContextModule {
         //this.activities.add(1011304);
         
         // A Riot of Blooms, A Scent of Sweetbrew
-        this.activities.add(1011401);
-        this.activities.add(1011402);
-        this.activities.add(1011403);
-        this.activities.add(1011404);
+        //this.activities.add(1011401);
+        //this.activities.add(1011402);
+        //this.activities.add(1011403);
+        //this.activities.add(1011404);
+        
+        // Snowy Night Duel: Suspect X on the Enchanted Stage
+        this.activities.add(2010501);
+        this.activities.add(2010502);
+        this.activities.add(2010503);
+        this.activities.add(2010504);
         
         // ===== Joint Drills (Finale Echoing) =====
         // Register one season at a time (configured or latest started) so the client does not

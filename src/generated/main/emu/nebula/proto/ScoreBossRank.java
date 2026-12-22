@@ -2476,6 +2476,11 @@ public final class ScoreBossRank {
     private int titleSuffix;
 
     /**
+     * <code>optional uint32 AvatarFrame = 10;</code>
+     */
+    private int avatarFrame;
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      */
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
@@ -2765,11 +2770,48 @@ public final class ScoreBossRank {
     }
 
     /**
+     * <code>optional uint32 AvatarFrame = 10;</code>
+     * @return whether the avatarFrame field is set
+     */
+    public boolean hasAvatarFrame() {
+      return (bitField0_ & 0x00000080) != 0;
+    }
+
+    /**
+     * <code>optional uint32 AvatarFrame = 10;</code>
+     * @return this
+     */
+    public ScoreBossRankData clearAvatarFrame() {
+      bitField0_ &= ~0x00000080;
+      avatarFrame = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 AvatarFrame = 10;</code>
+     * @return the avatarFrame
+     */
+    public int getAvatarFrame() {
+      return avatarFrame;
+    }
+
+    /**
+     * <code>optional uint32 AvatarFrame = 10;</code>
+     * @param value the avatarFrame to set
+     * @return this
+     */
+    public ScoreBossRankData setAvatarFrame(final int value) {
+      bitField0_ |= 0x00000080;
+      avatarFrame = value;
+      return this;
+    }
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000080) != 0;
+      return (bitField0_ & 0x00000100) != 0;
     }
 
     /**
@@ -2777,7 +2819,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData clearNextPackage() {
-      bitField0_ &= ~0x00000080;
+      bitField0_ &= ~0x00000100;
       nextPackage.clear();
       return this;
     }
@@ -2806,7 +2848,7 @@ public final class ScoreBossRank {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       return nextPackage;
     }
 
@@ -2816,7 +2858,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData addNextPackage(final byte value) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       nextPackage.add(value);
       return this;
     }
@@ -2827,7 +2869,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       nextPackage.addAll(values);
       return this;
     }
@@ -2838,7 +2880,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -2848,7 +2890,7 @@ public final class ScoreBossRank {
      * @return whether the nickName field is set
      */
     public boolean hasNickName() {
-      return (bitField0_ & 0x00000100) != 0;
+      return (bitField0_ & 0x00000200) != 0;
     }
 
     /**
@@ -2856,7 +2898,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData clearNickName() {
-      bitField0_ &= ~0x00000100;
+      bitField0_ &= ~0x00000200;
       nickName.clear();
       return this;
     }
@@ -2882,7 +2924,7 @@ public final class ScoreBossRank {
      * @return internal {@code Utf8String} representation of nickName for modifications
      */
     public Utf8String getMutableNickNameBytes() {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       return this.nickName;
     }
 
@@ -2892,7 +2934,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData setNickName(final CharSequence value) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       nickName.copyFrom(value);
       return this;
     }
@@ -2903,7 +2945,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData setNickName(final Utf8String value) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       nickName.copyFrom(value);
       return this;
     }
@@ -2913,7 +2955,7 @@ public final class ScoreBossRank {
      * @return whether the teams field is set
      */
     public boolean hasTeams() {
-      return (bitField0_ & 0x00000200) != 0;
+      return (bitField0_ & 0x00000400) != 0;
     }
 
     /**
@@ -2921,7 +2963,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData clearTeams() {
-      bitField0_ &= ~0x00000200;
+      bitField0_ &= ~0x00000400;
       teams.clear();
       return this;
     }
@@ -2950,7 +2992,7 @@ public final class ScoreBossRank {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<ScoreBossRankTeam> getMutableTeams() {
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       return teams;
     }
 
@@ -2960,7 +3002,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData addTeams(final ScoreBossRankTeam value) {
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       teams.add(value);
       return this;
     }
@@ -2971,7 +3013,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData addAllTeams(final ScoreBossRankTeam... values) {
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       teams.addAll(values);
       return this;
     }
@@ -2981,7 +3023,7 @@ public final class ScoreBossRank {
      * @return whether the honors field is set
      */
     public boolean hasHonors() {
-      return (bitField0_ & 0x00000400) != 0;
+      return (bitField0_ & 0x00000800) != 0;
     }
 
     /**
@@ -2989,7 +3031,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData clearHonors() {
-      bitField0_ &= ~0x00000400;
+      bitField0_ &= ~0x00000800;
       honors.clear();
       return this;
     }
@@ -3018,7 +3060,7 @@ public final class ScoreBossRank {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<Public.HonorInfo> getMutableHonors() {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       return honors;
     }
 
@@ -3028,7 +3070,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData addHonors(final Public.HonorInfo value) {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       honors.add(value);
       return this;
     }
@@ -3039,7 +3081,7 @@ public final class ScoreBossRank {
      * @return this
      */
     public ScoreBossRankData addAllHonors(final Public.HonorInfo... values) {
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       honors.addAll(values);
       return this;
     }
@@ -3056,6 +3098,7 @@ public final class ScoreBossRank {
         rank = other.rank;
         titlePrefix = other.titlePrefix;
         titleSuffix = other.titleSuffix;
+        avatarFrame = other.avatarFrame;
         nextPackage.copyFrom(other.nextPackage);
         nickName.copyFrom(other.nickName);
         teams.copyFrom(other.teams);
@@ -3091,6 +3134,9 @@ public final class ScoreBossRank {
       if (other.hasTitleSuffix()) {
         setTitleSuffix(other.titleSuffix);
       }
+      if (other.hasAvatarFrame()) {
+        setAvatarFrame(other.avatarFrame);
+      }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
@@ -3120,6 +3166,7 @@ public final class ScoreBossRank {
       rank = 0;
       titlePrefix = 0;
       titleSuffix = 0;
+      avatarFrame = 0;
       nextPackage.clear();
       nickName.clear();
       teams.clear();
@@ -3158,6 +3205,7 @@ public final class ScoreBossRank {
         && (!hasRank() || rank == other.rank)
         && (!hasTitlePrefix() || titlePrefix == other.titlePrefix)
         && (!hasTitleSuffix() || titleSuffix == other.titleSuffix)
+        && (!hasAvatarFrame() || avatarFrame == other.avatarFrame)
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
         && (!hasNickName() || nickName.equals(other.nickName))
         && (!hasTeams() || teams.equals(other.teams))
@@ -3195,20 +3243,24 @@ public final class ScoreBossRank {
         output.writeUInt32NoTag(titleSuffix);
       }
       if ((bitField0_ & 0x00000080) != 0) {
+        output.writeRawByte((byte) 80);
+        output.writeUInt32NoTag(avatarFrame);
+      }
+      if ((bitField0_ & 0x00000100) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
-      if ((bitField0_ & 0x00000100) != 0) {
+      if ((bitField0_ & 0x00000200) != 0) {
         output.writeRawByte((byte) 18);
         output.writeStringNoTag(nickName);
       }
-      if ((bitField0_ & 0x00000200) != 0) {
+      if ((bitField0_ & 0x00000400) != 0) {
         for (int i = 0; i < teams.length(); i++) {
           output.writeRawByte((byte) 74);
           output.writeMessageNoTag(teams.get(i));
         }
       }
-      if ((bitField0_ & 0x00000400) != 0) {
+      if ((bitField0_ & 0x00000800) != 0) {
         for (int i = 0; i < honors.length(); i++) {
           output.writeRawByte((byte) 122);
           output.writeMessageNoTag(honors.get(i));
@@ -3241,15 +3293,18 @@ public final class ScoreBossRank {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(titleSuffix);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(avatarFrame);
       }
       if ((bitField0_ & 0x00000100) != 0) {
-        size += 1 + ProtoSink.computeStringSizeNoTag(nickName);
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       if ((bitField0_ & 0x00000200) != 0) {
-        size += (1 * teams.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(teams);
+        size += 1 + ProtoSink.computeStringSizeNoTag(nickName);
       }
       if ((bitField0_ & 0x00000400) != 0) {
+        size += (1 * teams.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(teams);
+      }
+      if ((bitField0_ & 0x00000800) != 0) {
         size += (1 * honors.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(honors);
       }
       return size;
@@ -3321,6 +3376,15 @@ public final class ScoreBossRank {
             titleSuffix = input.readUInt32();
             bitField0_ |= 0x00000040;
             tag = input.readTag();
+            if (tag != 80) {
+              break;
+            }
+          }
+          case 80: {
+            // avatarFrame
+            avatarFrame = input.readUInt32();
+            bitField0_ |= 0x00000080;
+            tag = input.readTag();
             if (tag != 16378) {
               break;
             }
@@ -3328,7 +3392,7 @@ public final class ScoreBossRank {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000080;
+            bitField0_ |= 0x00000100;
             tag = input.readTag();
             if (tag != 18) {
               break;
@@ -3337,7 +3401,7 @@ public final class ScoreBossRank {
           case 18: {
             // nickName
             input.readString(nickName);
-            bitField0_ |= 0x00000100;
+            bitField0_ |= 0x00000200;
             tag = input.readTag();
             if (tag != 74) {
               break;
@@ -3346,7 +3410,7 @@ public final class ScoreBossRank {
           case 74: {
             // teams
             tag = input.readRepeatedMessage(teams, tag);
-            bitField0_ |= 0x00000200;
+            bitField0_ |= 0x00000400;
             if (tag != 122) {
               break;
             }
@@ -3354,7 +3418,7 @@ public final class ScoreBossRank {
           case 122: {
             // honors
             tag = input.readRepeatedMessage(honors, tag);
-            bitField0_ |= 0x00000400;
+            bitField0_ |= 0x00000800;
             if (tag != 0) {
               break;
             }
@@ -3398,15 +3462,18 @@ public final class ScoreBossRank {
         output.writeUInt32(FieldNames.titleSuffix, titleSuffix);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        output.writeBytes(FieldNames.nextPackage, nextPackage);
+        output.writeUInt32(FieldNames.avatarFrame, avatarFrame);
       }
       if ((bitField0_ & 0x00000100) != 0) {
-        output.writeString(FieldNames.nickName, nickName);
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       if ((bitField0_ & 0x00000200) != 0) {
-        output.writeRepeatedMessage(FieldNames.teams, teams);
+        output.writeString(FieldNames.nickName, nickName);
       }
       if ((bitField0_ & 0x00000400) != 0) {
+        output.writeRepeatedMessage(FieldNames.teams, teams);
+      }
+      if ((bitField0_ & 0x00000800) != 0) {
         output.writeRepeatedMessage(FieldNames.honors, honors);
       }
       output.endObject();
@@ -3496,11 +3563,22 @@ public final class ScoreBossRank {
             }
             break;
           }
+          case 2042007412: {
+            if (input.isAtField(FieldNames.avatarFrame)) {
+              if (!input.trySkipNullValue()) {
+                avatarFrame = input.readUInt32();
+                bitField0_ |= 0x00000080;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -2082324045: {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000100;
               }
             } else {
               input.skipUnknownField();
@@ -3511,7 +3589,7 @@ public final class ScoreBossRank {
             if (input.isAtField(FieldNames.nickName)) {
               if (!input.trySkipNullValue()) {
                 input.readString(nickName);
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000200;
               }
             } else {
               input.skipUnknownField();
@@ -3522,7 +3600,7 @@ public final class ScoreBossRank {
             if (input.isAtField(FieldNames.teams)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(teams);
-                bitField0_ |= 0x00000200;
+                bitField0_ |= 0x00000400;
               }
             } else {
               input.skipUnknownField();
@@ -3533,7 +3611,7 @@ public final class ScoreBossRank {
             if (input.isAtField(FieldNames.honors)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(honors);
-                bitField0_ |= 0x00000400;
+                bitField0_ |= 0x00000800;
               }
             } else {
               input.skipUnknownField();
@@ -3606,6 +3684,8 @@ public final class ScoreBossRank {
       static final FieldName titlePrefix = FieldName.forField("TitlePrefix");
 
       static final FieldName titleSuffix = FieldName.forField("TitleSuffix");
+
+      static final FieldName avatarFrame = FieldName.forField("AvatarFrame");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 

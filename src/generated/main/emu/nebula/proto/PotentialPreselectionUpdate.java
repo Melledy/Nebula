@@ -11,6 +11,7 @@ import us.hebi.quickbuf.ProtoMessage;
 import us.hebi.quickbuf.ProtoSink;
 import us.hebi.quickbuf.ProtoSource;
 import us.hebi.quickbuf.RepeatedByte;
+import us.hebi.quickbuf.RepeatedInt;
 import us.hebi.quickbuf.RepeatedMessage;
 
 public final class PotentialPreselectionUpdate {
@@ -26,14 +27,29 @@ public final class PotentialPreselectionUpdate {
     private long id;
 
     /**
+     * <code>optional bytes PotentialPreference = 5;</code>
+     */
+    private final RepeatedByte potentialPreference = RepeatedByte.newEmptyInstance();
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      */
     private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
 
     /**
+     * <code>repeated uint32 DiscIds = 3;</code>
+     */
+    private final RepeatedInt discIds = RepeatedInt.newEmptyInstance();
+
+    /**
      * <code>repeated .StarTowerBookCharPotential CharPotentials = 2;</code>
      */
     private final RepeatedMessage<PublicStarTower.StarTowerBookCharPotential> charPotentials = RepeatedMessage.newEmptyInstance(PublicStarTower.StarTowerBookCharPotential.getFactory());
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 4;</code>
+     */
+    private final RepeatedMessage<Public.ItemTpl> subNoteSkills = RepeatedMessage.newEmptyInstance(Public.ItemTpl.getFactory());
 
     private PotentialPreselectionUpdateReq() {
     }
@@ -83,11 +99,90 @@ public final class PotentialPreselectionUpdate {
     }
 
     /**
+     * <code>optional bytes PotentialPreference = 5;</code>
+     * @return whether the potentialPreference field is set
+     */
+    public boolean hasPotentialPreference() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes PotentialPreference = 5;</code>
+     * @return this
+     */
+    public PotentialPreselectionUpdateReq clearPotentialPreference() {
+      bitField0_ &= ~0x00000002;
+      potentialPreference.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes PotentialPreference = 5;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutablePotentialPreference()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getPotentialPreference() {
+      return potentialPreference;
+    }
+
+    /**
+     * <code>optional bytes PotentialPreference = 5;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutablePotentialPreference() {
+      bitField0_ |= 0x00000002;
+      return potentialPreference;
+    }
+
+    /**
+     * <code>optional bytes PotentialPreference = 5;</code>
+     * @param value the potentialPreference to add
+     * @return this
+     */
+    public PotentialPreselectionUpdateReq addPotentialPreference(final byte value) {
+      bitField0_ |= 0x00000002;
+      potentialPreference.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes PotentialPreference = 5;</code>
+     * @param values the potentialPreference to add
+     * @return this
+     */
+    public PotentialPreselectionUpdateReq addAllPotentialPreference(final byte... values) {
+      bitField0_ |= 0x00000002;
+      potentialPreference.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes PotentialPreference = 5;</code>
+     * @param values the potentialPreference to set
+     * @return this
+     */
+    public PotentialPreselectionUpdateReq setPotentialPreference(final byte... values) {
+      bitField0_ |= 0x00000002;
+      potentialPreference.copyFrom(values);
+      return this;
+    }
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000002) != 0;
+      return (bitField0_ & 0x00000004) != 0;
     }
 
     /**
@@ -95,7 +190,7 @@ public final class PotentialPreselectionUpdate {
      * @return this
      */
     public PotentialPreselectionUpdateReq clearNextPackage() {
-      bitField0_ &= ~0x00000002;
+      bitField0_ &= ~0x00000004;
       nextPackage.clear();
       return this;
     }
@@ -124,7 +219,7 @@ public final class PotentialPreselectionUpdate {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       return nextPackage;
     }
 
@@ -134,7 +229,7 @@ public final class PotentialPreselectionUpdate {
      * @return this
      */
     public PotentialPreselectionUpdateReq addNextPackage(final byte value) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       nextPackage.add(value);
       return this;
     }
@@ -145,7 +240,7 @@ public final class PotentialPreselectionUpdate {
      * @return this
      */
     public PotentialPreselectionUpdateReq addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       nextPackage.addAll(values);
       return this;
     }
@@ -156,8 +251,76 @@ public final class PotentialPreselectionUpdate {
      * @return this
      */
     public PotentialPreselectionUpdateReq setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000004;
       nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 DiscIds = 3;</code>
+     * @return whether the discIds field is set
+     */
+    public boolean hasDiscIds() {
+      return (bitField0_ & 0x00000008) != 0;
+    }
+
+    /**
+     * <code>repeated uint32 DiscIds = 3;</code>
+     * @return this
+     */
+    public PotentialPreselectionUpdateReq clearDiscIds() {
+      bitField0_ &= ~0x00000008;
+      discIds.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 DiscIds = 3;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableDiscIds()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedInt getDiscIds() {
+      return discIds;
+    }
+
+    /**
+     * <code>repeated uint32 DiscIds = 3;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedInt getMutableDiscIds() {
+      bitField0_ |= 0x00000008;
+      return discIds;
+    }
+
+    /**
+     * <code>repeated uint32 DiscIds = 3;</code>
+     * @param value the discIds to add
+     * @return this
+     */
+    public PotentialPreselectionUpdateReq addDiscIds(final int value) {
+      bitField0_ |= 0x00000008;
+      discIds.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated uint32 DiscIds = 3;</code>
+     * @param values the discIds to add
+     * @return this
+     */
+    public PotentialPreselectionUpdateReq addAllDiscIds(final int... values) {
+      bitField0_ |= 0x00000008;
+      discIds.addAll(values);
       return this;
     }
 
@@ -166,7 +329,7 @@ public final class PotentialPreselectionUpdate {
      * @return whether the charPotentials field is set
      */
     public boolean hasCharPotentials() {
-      return (bitField0_ & 0x00000004) != 0;
+      return (bitField0_ & 0x00000010) != 0;
     }
 
     /**
@@ -174,7 +337,7 @@ public final class PotentialPreselectionUpdate {
      * @return this
      */
     public PotentialPreselectionUpdateReq clearCharPotentials() {
-      bitField0_ &= ~0x00000004;
+      bitField0_ &= ~0x00000010;
       charPotentials.clear();
       return this;
     }
@@ -203,7 +366,7 @@ public final class PotentialPreselectionUpdate {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<PublicStarTower.StarTowerBookCharPotential> getMutableCharPotentials() {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000010;
       return charPotentials;
     }
 
@@ -214,7 +377,7 @@ public final class PotentialPreselectionUpdate {
      */
     public PotentialPreselectionUpdateReq addCharPotentials(
         final PublicStarTower.StarTowerBookCharPotential value) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000010;
       charPotentials.add(value);
       return this;
     }
@@ -226,8 +389,76 @@ public final class PotentialPreselectionUpdate {
      */
     public PotentialPreselectionUpdateReq addAllCharPotentials(
         final PublicStarTower.StarTowerBookCharPotential... values) {
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000010;
       charPotentials.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 4;</code>
+     * @return whether the subNoteSkills field is set
+     */
+    public boolean hasSubNoteSkills() {
+      return (bitField0_ & 0x00000020) != 0;
+    }
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 4;</code>
+     * @return this
+     */
+    public PotentialPreselectionUpdateReq clearSubNoteSkills() {
+      bitField0_ &= ~0x00000020;
+      subNoteSkills.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 4;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableSubNoteSkills()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<Public.ItemTpl> getSubNoteSkills() {
+      return subNoteSkills;
+    }
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 4;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<Public.ItemTpl> getMutableSubNoteSkills() {
+      bitField0_ |= 0x00000020;
+      return subNoteSkills;
+    }
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 4;</code>
+     * @param value the subNoteSkills to add
+     * @return this
+     */
+    public PotentialPreselectionUpdateReq addSubNoteSkills(final Public.ItemTpl value) {
+      bitField0_ |= 0x00000020;
+      subNoteSkills.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .ItemTpl SubNoteSkills = 4;</code>
+     * @param values the subNoteSkills to add
+     * @return this
+     */
+    public PotentialPreselectionUpdateReq addAllSubNoteSkills(final Public.ItemTpl... values) {
+      bitField0_ |= 0x00000020;
+      subNoteSkills.addAll(values);
       return this;
     }
 
@@ -237,8 +468,11 @@ public final class PotentialPreselectionUpdate {
       if ((bitField0_ | other.bitField0_) != 0) {
         bitField0_ = other.bitField0_;
         id = other.id;
+        potentialPreference.copyFrom(other.potentialPreference);
         nextPackage.copyFrom(other.nextPackage);
+        discIds.copyFrom(other.discIds);
         charPotentials.copyFrom(other.charPotentials);
+        subNoteSkills.copyFrom(other.subNoteSkills);
       }
       return this;
     }
@@ -252,11 +486,20 @@ public final class PotentialPreselectionUpdate {
       if (other.hasId()) {
         setId(other.id);
       }
+      if (other.hasPotentialPreference()) {
+        getMutablePotentialPreference().copyFrom(other.potentialPreference);
+      }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
+      if (other.hasDiscIds()) {
+        getMutableDiscIds().addAll(other.discIds);
+      }
       if (other.hasCharPotentials()) {
         getMutableCharPotentials().addAll(other.charPotentials);
+      }
+      if (other.hasSubNoteSkills()) {
+        getMutableSubNoteSkills().addAll(other.subNoteSkills);
       }
       return this;
     }
@@ -269,8 +512,11 @@ public final class PotentialPreselectionUpdate {
       cachedSize = -1;
       bitField0_ = 0;
       id = 0L;
+      potentialPreference.clear();
       nextPackage.clear();
+      discIds.clear();
       charPotentials.clear();
+      subNoteSkills.clear();
       return this;
     }
 
@@ -281,8 +527,11 @@ public final class PotentialPreselectionUpdate {
       }
       cachedSize = -1;
       bitField0_ = 0;
+      potentialPreference.clear();
       nextPackage.clear();
+      discIds.clear();
       charPotentials.clearQuick();
+      subNoteSkills.clearQuick();
       return this;
     }
 
@@ -297,8 +546,11 @@ public final class PotentialPreselectionUpdate {
       PotentialPreselectionUpdateReq other = (PotentialPreselectionUpdateReq) o;
       return bitField0_ == other.bitField0_
         && (!hasId() || id == other.id)
+        && (!hasPotentialPreference() || potentialPreference.equals(other.potentialPreference))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
-        && (!hasCharPotentials() || charPotentials.equals(other.charPotentials));
+        && (!hasDiscIds() || discIds.equals(other.discIds))
+        && (!hasCharPotentials() || charPotentials.equals(other.charPotentials))
+        && (!hasSubNoteSkills() || subNoteSkills.equals(other.subNoteSkills));
     }
 
     @Override
@@ -308,13 +560,29 @@ public final class PotentialPreselectionUpdate {
         output.writeUInt64NoTag(id);
       }
       if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 42);
+        output.writeBytesNoTag(potentialPreference);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
-      if ((bitField0_ & 0x00000004) != 0) {
+      if ((bitField0_ & 0x00000008) != 0) {
+        for (int i = 0; i < discIds.length(); i++) {
+          output.writeRawByte((byte) 24);
+          output.writeUInt32NoTag(discIds.array()[i]);
+        }
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
         for (int i = 0; i < charPotentials.length(); i++) {
           output.writeRawByte((byte) 18);
           output.writeMessageNoTag(charPotentials.get(i));
+        }
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        for (int i = 0; i < subNoteSkills.length(); i++) {
+          output.writeRawByte((byte) 34);
+          output.writeMessageNoTag(subNoteSkills.get(i));
         }
       }
     }
@@ -326,10 +594,19 @@ public final class PotentialPreselectionUpdate {
         size += 1 + ProtoSink.computeUInt64SizeNoTag(id);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+        size += 1 + ProtoSink.computeBytesSizeNoTag(potentialPreference);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        size += (1 * discIds.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(discIds);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
         size += (1 * charPotentials.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(charPotentials);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        size += (1 * subNoteSkills.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(subNoteSkills);
       }
       return size;
     }
@@ -346,6 +623,15 @@ public final class PotentialPreselectionUpdate {
             id = input.readUInt64();
             bitField0_ |= 0x00000001;
             tag = input.readTag();
+            if (tag != 42) {
+              break;
+            }
+          }
+          case 42: {
+            // potentialPreference
+            input.readBytes(potentialPreference);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
             if (tag != 16378) {
               break;
             }
@@ -353,7 +639,16 @@ public final class PotentialPreselectionUpdate {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000002;
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 26) {
+              break;
+            }
+          }
+          case 26: {
+            // discIds [packed=true]
+            input.readPackedUInt32(discIds, tag);
+            bitField0_ |= 0x00000008;
             tag = input.readTag();
             if (tag != 18) {
               break;
@@ -362,7 +657,15 @@ public final class PotentialPreselectionUpdate {
           case 18: {
             // charPotentials
             tag = input.readRepeatedMessage(charPotentials, tag);
-            bitField0_ |= 0x00000004;
+            bitField0_ |= 0x00000010;
+            if (tag != 34) {
+              break;
+            }
+          }
+          case 34: {
+            // subNoteSkills
+            tag = input.readRepeatedMessage(subNoteSkills, tag);
+            bitField0_ |= 0x00000020;
             if (tag != 0) {
               break;
             }
@@ -377,6 +680,12 @@ public final class PotentialPreselectionUpdate {
             tag = input.readTag();
             break;
           }
+          case 24: {
+            // discIds [packed=false]
+            tag = input.readRepeatedUInt32(discIds, tag);
+            bitField0_ |= 0x00000008;
+            break;
+          }
         }
       }
     }
@@ -388,10 +697,19 @@ public final class PotentialPreselectionUpdate {
         output.writeUInt64(FieldNames.id, id);
       }
       if ((bitField0_ & 0x00000002) != 0) {
-        output.writeBytes(FieldNames.nextPackage, nextPackage);
+        output.writeBytes(FieldNames.potentialPreference, potentialPreference);
       }
       if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000008) != 0) {
+        output.writeRepeatedUInt32(FieldNames.discIds, discIds);
+      }
+      if ((bitField0_ & 0x00000010) != 0) {
         output.writeRepeatedMessage(FieldNames.charPotentials, charPotentials);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
+        output.writeRepeatedMessage(FieldNames.subNoteSkills, subNoteSkills);
       }
       output.endObject();
     }
@@ -414,11 +732,33 @@ public final class PotentialPreselectionUpdate {
             }
             break;
           }
+          case -1356655751: {
+            if (input.isAtField(FieldNames.potentialPreference)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(potentialPreference);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -2082324045: {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -958970685: {
+            if (input.isAtField(FieldNames.discIds)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedUInt32(discIds);
+                bitField0_ |= 0x00000008;
               }
             } else {
               input.skipUnknownField();
@@ -429,7 +769,18 @@ public final class PotentialPreselectionUpdate {
             if (input.isAtField(FieldNames.charPotentials)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(charPotentials);
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000010;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 349821204: {
+            if (input.isAtField(FieldNames.subNoteSkills)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(subNoteSkills);
+                bitField0_ |= 0x00000020;
               }
             } else {
               input.skipUnknownField();
@@ -493,9 +844,15 @@ public final class PotentialPreselectionUpdate {
     static class FieldNames {
       static final FieldName id = FieldName.forField("Id");
 
+      static final FieldName potentialPreference = FieldName.forField("PotentialPreference");
+
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 
+      static final FieldName discIds = FieldName.forField("DiscIds");
+
       static final FieldName charPotentials = FieldName.forField("CharPotentials");
+
+      static final FieldName subNoteSkills = FieldName.forField("SubNoteSkills");
     }
   }
 }

@@ -76,9 +76,14 @@ public final class SoldierInteract {
     private final PublicSoldier.InteractDeploySyncReq deploySyncReq = PublicSoldier.InteractDeploySyncReq.newInstance();
 
     /**
-     * <code>optional .InteractClientEventReq ClientEventReq = 15;</code>
+     * <code>optional .InteractClientSyncReq ClientSyncReq = 15;</code>
      */
-    private final PublicSoldier.InteractClientEventReq clientEventReq = PublicSoldier.InteractClientEventReq.newInstance();
+    private final PublicSoldier.InteractClientSyncReq clientSyncReq = PublicSoldier.InteractClientSyncReq.newInstance();
+
+    /**
+     * <code>optional .InteractEquipSyncReq EquipSyncReq = 16;</code>
+     */
+    private final PublicSoldier.InteractEquipSyncReq equipSyncReq = PublicSoldier.InteractEquipSyncReq.newInstance();
 
     /**
      * <code>optional bytes NextPackage = 2047;</code>
@@ -713,39 +718,39 @@ public final class SoldierInteract {
     }
 
     /**
-     * <code>optional .InteractClientEventReq ClientEventReq = 15;</code>
-     * @return whether the clientEventReq field is set
+     * <code>optional .InteractClientSyncReq ClientSyncReq = 15;</code>
+     * @return whether the clientSyncReq field is set
      */
-    public boolean hasClientEventReq() {
+    public boolean hasClientSyncReq() {
       return (bitField0_ & 0x00000800) != 0;
     }
 
     /**
-     * <code>optional .InteractClientEventReq ClientEventReq = 15;</code>
+     * <code>optional .InteractClientSyncReq ClientSyncReq = 15;</code>
      * @return this
      */
-    public SoldierInteractReq clearClientEventReq() {
+    public SoldierInteractReq clearClientSyncReq() {
       bitField0_ &= ~0x00000800;
-      clientEventReq.clear();
+      clientSyncReq.clear();
       return this;
     }
 
     /**
-     * <code>optional .InteractClientEventReq ClientEventReq = 15;</code>
+     * <code>optional .InteractClientSyncReq ClientSyncReq = 15;</code>
      *
      * This method returns the internal storage object without modifying any has state.
      * The returned object should not be modified and be treated as read-only.
      *
-     * Use {@link #getMutableClientEventReq()} if you want to modify it.
+     * Use {@link #getMutableClientSyncReq()} if you want to modify it.
      *
      * @return internal storage object for reading
      */
-    public PublicSoldier.InteractClientEventReq getClientEventReq() {
-      return clientEventReq;
+    public PublicSoldier.InteractClientSyncReq getClientSyncReq() {
+      return clientSyncReq;
     }
 
     /**
-     * <code>optional .InteractClientEventReq ClientEventReq = 15;</code>
+     * <code>optional .InteractClientSyncReq ClientSyncReq = 15;</code>
      *
      * This method returns the internal storage object and sets the corresponding
      * has state. The returned object will become part of this message and its
@@ -753,19 +758,76 @@ public final class SoldierInteract {
      *
      * @return internal storage object for modifications
      */
-    public PublicSoldier.InteractClientEventReq getMutableClientEventReq() {
+    public PublicSoldier.InteractClientSyncReq getMutableClientSyncReq() {
       bitField0_ |= 0x00000800;
-      return clientEventReq;
+      return clientSyncReq;
     }
 
     /**
-     * <code>optional .InteractClientEventReq ClientEventReq = 15;</code>
-     * @param value the clientEventReq to set
+     * <code>optional .InteractClientSyncReq ClientSyncReq = 15;</code>
+     * @param value the clientSyncReq to set
      * @return this
      */
-    public SoldierInteractReq setClientEventReq(final PublicSoldier.InteractClientEventReq value) {
+    public SoldierInteractReq setClientSyncReq(final PublicSoldier.InteractClientSyncReq value) {
       bitField0_ |= 0x00000800;
-      clientEventReq.copyFrom(value);
+      clientSyncReq.copyFrom(value);
+      return this;
+    }
+
+    /**
+     * <code>optional .InteractEquipSyncReq EquipSyncReq = 16;</code>
+     * @return whether the equipSyncReq field is set
+     */
+    public boolean hasEquipSyncReq() {
+      return (bitField0_ & 0x00001000) != 0;
+    }
+
+    /**
+     * <code>optional .InteractEquipSyncReq EquipSyncReq = 16;</code>
+     * @return this
+     */
+    public SoldierInteractReq clearEquipSyncReq() {
+      bitField0_ &= ~0x00001000;
+      equipSyncReq.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .InteractEquipSyncReq EquipSyncReq = 16;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipSyncReq()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public PublicSoldier.InteractEquipSyncReq getEquipSyncReq() {
+      return equipSyncReq;
+    }
+
+    /**
+     * <code>optional .InteractEquipSyncReq EquipSyncReq = 16;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public PublicSoldier.InteractEquipSyncReq getMutableEquipSyncReq() {
+      bitField0_ |= 0x00001000;
+      return equipSyncReq;
+    }
+
+    /**
+     * <code>optional .InteractEquipSyncReq EquipSyncReq = 16;</code>
+     * @param value the equipSyncReq to set
+     * @return this
+     */
+    public SoldierInteractReq setEquipSyncReq(final PublicSoldier.InteractEquipSyncReq value) {
+      bitField0_ |= 0x00001000;
+      equipSyncReq.copyFrom(value);
       return this;
     }
 
@@ -774,7 +836,7 @@ public final class SoldierInteract {
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00001000) != 0;
+      return (bitField0_ & 0x00002000) != 0;
     }
 
     /**
@@ -782,7 +844,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractReq clearNextPackage() {
-      bitField0_ &= ~0x00001000;
+      bitField0_ &= ~0x00002000;
       nextPackage.clear();
       return this;
     }
@@ -811,7 +873,7 @@ public final class SoldierInteract {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       return nextPackage;
     }
 
@@ -821,7 +883,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractReq addNextPackage(final byte value) {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       nextPackage.add(value);
       return this;
     }
@@ -832,7 +894,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractReq addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       nextPackage.addAll(values);
       return this;
     }
@@ -843,7 +905,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractReq setNextPackage(final byte... values) {
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -864,7 +926,8 @@ public final class SoldierInteract {
         checkStageSettleReq.copyFrom(other.checkStageSettleReq);
         storyEventOfPersonalitySelectReq.copyFrom(other.storyEventOfPersonalitySelectReq);
         deploySyncReq.copyFrom(other.deploySyncReq);
-        clientEventReq.copyFrom(other.clientEventReq);
+        clientSyncReq.copyFrom(other.clientSyncReq);
+        equipSyncReq.copyFrom(other.equipSyncReq);
         nextPackage.copyFrom(other.nextPackage);
       }
       return this;
@@ -909,8 +972,11 @@ public final class SoldierInteract {
       if (other.hasDeploySyncReq()) {
         getMutableDeploySyncReq().mergeFrom(other.deploySyncReq);
       }
-      if (other.hasClientEventReq()) {
-        getMutableClientEventReq().mergeFrom(other.clientEventReq);
+      if (other.hasClientSyncReq()) {
+        getMutableClientSyncReq().mergeFrom(other.clientSyncReq);
+      }
+      if (other.hasEquipSyncReq()) {
+        getMutableEquipSyncReq().mergeFrom(other.equipSyncReq);
       }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
@@ -936,7 +1002,8 @@ public final class SoldierInteract {
       checkStageSettleReq.clear();
       storyEventOfPersonalitySelectReq.clear();
       deploySyncReq.clear();
-      clientEventReq.clear();
+      clientSyncReq.clear();
+      equipSyncReq.clear();
       nextPackage.clear();
       return this;
     }
@@ -958,7 +1025,8 @@ public final class SoldierInteract {
       checkStageSettleReq.clearQuick();
       storyEventOfPersonalitySelectReq.clearQuick();
       deploySyncReq.clearQuick();
-      clientEventReq.clearQuick();
+      clientSyncReq.clearQuick();
+      equipSyncReq.clearQuick();
       nextPackage.clear();
       return this;
     }
@@ -984,7 +1052,8 @@ public final class SoldierInteract {
         && (!hasCheckStageSettleReq() || checkStageSettleReq.equals(other.checkStageSettleReq))
         && (!hasStoryEventOfPersonalitySelectReq() || storyEventOfPersonalitySelectReq.equals(other.storyEventOfPersonalitySelectReq))
         && (!hasDeploySyncReq() || deploySyncReq.equals(other.deploySyncReq))
-        && (!hasClientEventReq() || clientEventReq.equals(other.clientEventReq))
+        && (!hasClientSyncReq() || clientSyncReq.equals(other.clientSyncReq))
+        && (!hasEquipSyncReq() || equipSyncReq.equals(other.equipSyncReq))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
     }
 
@@ -1036,9 +1105,13 @@ public final class SoldierInteract {
       }
       if ((bitField0_ & 0x00000800) != 0) {
         output.writeRawByte((byte) 122);
-        output.writeMessageNoTag(clientEventReq);
+        output.writeMessageNoTag(clientSyncReq);
       }
       if ((bitField0_ & 0x00001000) != 0) {
+        output.writeRawLittleEndian16((short) 386);
+        output.writeMessageNoTag(equipSyncReq);
+      }
+      if ((bitField0_ & 0x00002000) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
@@ -1081,9 +1154,12 @@ public final class SoldierInteract {
         size += 1 + ProtoSink.computeMessageSizeNoTag(deploySyncReq);
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(clientEventReq);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(clientSyncReq);
       }
       if ((bitField0_ & 0x00001000) != 0) {
+        size += 2 + ProtoSink.computeMessageSizeNoTag(equipSyncReq);
+      }
+      if ((bitField0_ & 0x00002000) != 0) {
         size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       return size;
@@ -1196,9 +1272,18 @@ public final class SoldierInteract {
             }
           }
           case 122: {
-            // clientEventReq
-            input.readMessage(clientEventReq);
+            // clientSyncReq
+            input.readMessage(clientSyncReq);
             bitField0_ |= 0x00000800;
+            tag = input.readTag();
+            if (tag != 130) {
+              break;
+            }
+          }
+          case 130: {
+            // equipSyncReq
+            input.readMessage(equipSyncReq);
+            bitField0_ |= 0x00001000;
             tag = input.readTag();
             if (tag != 16378) {
               break;
@@ -1207,7 +1292,7 @@ public final class SoldierInteract {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00001000;
+            bitField0_ |= 0x00002000;
             tag = input.readTag();
             if (tag != 0) {
               break;
@@ -1264,9 +1349,12 @@ public final class SoldierInteract {
         output.writeMessage(FieldNames.deploySyncReq, deploySyncReq);
       }
       if ((bitField0_ & 0x00000800) != 0) {
-        output.writeMessage(FieldNames.clientEventReq, clientEventReq);
+        output.writeMessage(FieldNames.clientSyncReq, clientSyncReq);
       }
       if ((bitField0_ & 0x00001000) != 0) {
+        output.writeMessage(FieldNames.equipSyncReq, equipSyncReq);
+      }
+      if ((bitField0_ & 0x00002000) != 0) {
         output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       output.endObject();
@@ -1400,11 +1488,22 @@ public final class SoldierInteract {
             }
             break;
           }
-          case -580339537: {
-            if (input.isAtField(FieldNames.clientEventReq)) {
+          case -523278952: {
+            if (input.isAtField(FieldNames.clientSyncReq)) {
               if (!input.trySkipNullValue()) {
-                input.readMessage(clientEventReq);
+                input.readMessage(clientSyncReq);
                 bitField0_ |= 0x00000800;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1353299501: {
+            if (input.isAtField(FieldNames.equipSyncReq)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(equipSyncReq);
+                bitField0_ |= 0x00001000;
               }
             } else {
               input.skipUnknownField();
@@ -1415,7 +1514,7 @@ public final class SoldierInteract {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00002000;
               }
             } else {
               input.skipUnknownField();
@@ -1497,7 +1596,9 @@ public final class SoldierInteract {
 
       static final FieldName deploySyncReq = FieldName.forField("DeploySyncReq");
 
-      static final FieldName clientEventReq = FieldName.forField("ClientEventReq");
+      static final FieldName clientSyncReq = FieldName.forField("ClientSyncReq");
+
+      static final FieldName equipSyncReq = FieldName.forField("EquipSyncReq");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
     }
@@ -1578,6 +1679,11 @@ public final class SoldierInteract {
      * <code>optional .InteractStoryEventOfCostlySelectResp StoryEventOfCostlySelectResp = 17;</code>
      */
     private final PublicSoldier.InteractStoryEventOfCostlySelectResp storyEventOfCostlySelectResp = PublicSoldier.InteractStoryEventOfCostlySelectResp.newInstance();
+
+    /**
+     * <code>optional .InteractEquipSyncResp EquipSyncResp = 18;</code>
+     */
+    private final PublicSoldier.InteractEquipSyncResp equipSyncResp = PublicSoldier.InteractEquipSyncResp.newInstance();
 
     /**
      * <code>optional bytes NextPackage = 2047;</code>
@@ -2397,11 +2503,68 @@ public final class SoldierInteract {
     }
 
     /**
+     * <code>optional .InteractEquipSyncResp EquipSyncResp = 18;</code>
+     * @return whether the equipSyncResp field is set
+     */
+    public boolean hasEquipSyncResp() {
+      return (bitField0_ & 0x00004000) != 0;
+    }
+
+    /**
+     * <code>optional .InteractEquipSyncResp EquipSyncResp = 18;</code>
+     * @return this
+     */
+    public SoldierInteractResp clearEquipSyncResp() {
+      bitField0_ &= ~0x00004000;
+      equipSyncResp.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional .InteractEquipSyncResp EquipSyncResp = 18;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableEquipSyncResp()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public PublicSoldier.InteractEquipSyncResp getEquipSyncResp() {
+      return equipSyncResp;
+    }
+
+    /**
+     * <code>optional .InteractEquipSyncResp EquipSyncResp = 18;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public PublicSoldier.InteractEquipSyncResp getMutableEquipSyncResp() {
+      bitField0_ |= 0x00004000;
+      return equipSyncResp;
+    }
+
+    /**
+     * <code>optional .InteractEquipSyncResp EquipSyncResp = 18;</code>
+     * @param value the equipSyncResp to set
+     * @return this
+     */
+    public SoldierInteractResp setEquipSyncResp(final PublicSoldier.InteractEquipSyncResp value) {
+      bitField0_ |= 0x00004000;
+      equipSyncResp.copyFrom(value);
+      return this;
+    }
+
+    /**
      * <code>optional bytes NextPackage = 2047;</code>
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00004000) != 0;
+      return (bitField0_ & 0x00008000) != 0;
     }
 
     /**
@@ -2409,7 +2572,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp clearNextPackage() {
-      bitField0_ &= ~0x00004000;
+      bitField0_ &= ~0x00008000;
       nextPackage.clear();
       return this;
     }
@@ -2438,7 +2601,7 @@ public final class SoldierInteract {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       return nextPackage;
     }
 
@@ -2448,7 +2611,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp addNextPackage(final byte value) {
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       nextPackage.add(value);
       return this;
     }
@@ -2459,7 +2622,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       nextPackage.addAll(values);
       return this;
     }
@@ -2470,7 +2633,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp setNextPackage(final byte... values) {
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -2480,7 +2643,7 @@ public final class SoldierInteract {
      * @return whether the cases field is set
      */
     public boolean hasCases() {
-      return (bitField0_ & 0x00008000) != 0;
+      return (bitField0_ & 0x00010000) != 0;
     }
 
     /**
@@ -2488,7 +2651,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp clearCases() {
-      bitField0_ &= ~0x00008000;
+      bitField0_ &= ~0x00010000;
       cases.clear();
       return this;
     }
@@ -2517,7 +2680,7 @@ public final class SoldierInteract {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<PublicSoldier.SoldierCase> getMutableCases() {
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       return cases;
     }
 
@@ -2527,7 +2690,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp addCases(final PublicSoldier.SoldierCase value) {
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       cases.add(value);
       return this;
     }
@@ -2538,7 +2701,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp addAllCases(final PublicSoldier.SoldierCase... values) {
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       cases.addAll(values);
       return this;
     }
@@ -2548,7 +2711,7 @@ public final class SoldierInteract {
      * @return whether the effects field is set
      */
     public boolean hasEffects() {
-      return (bitField0_ & 0x00010000) != 0;
+      return (bitField0_ & 0x00020000) != 0;
     }
 
     /**
@@ -2556,7 +2719,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp clearEffects() {
-      bitField0_ &= ~0x00010000;
+      bitField0_ &= ~0x00020000;
       effects.clear();
       return this;
     }
@@ -2585,7 +2748,7 @@ public final class SoldierInteract {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<PublicSoldier.SoldierEffect> getMutableEffects() {
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       return effects;
     }
 
@@ -2595,7 +2758,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp addEffects(final PublicSoldier.SoldierEffect value) {
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       effects.add(value);
       return this;
     }
@@ -2606,7 +2769,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp addAllEffects(final PublicSoldier.SoldierEffect... values) {
-      bitField0_ |= 0x00010000;
+      bitField0_ |= 0x00020000;
       effects.addAll(values);
       return this;
     }
@@ -2616,7 +2779,7 @@ public final class SoldierInteract {
      * @return whether the progress field is set
      */
     public boolean hasProgress() {
-      return (bitField0_ & 0x00020000) != 0;
+      return (bitField0_ & 0x00040000) != 0;
     }
 
     /**
@@ -2624,7 +2787,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp clearProgress() {
-      bitField0_ &= ~0x00020000;
+      bitField0_ &= ~0x00040000;
       progress.clear();
       return this;
     }
@@ -2653,7 +2816,7 @@ public final class SoldierInteract {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<PublicSoldier.SoldierBuffProgress> getMutableProgress() {
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       return progress;
     }
 
@@ -2663,7 +2826,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp addProgress(final PublicSoldier.SoldierBuffProgress value) {
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       progress.add(value);
       return this;
     }
@@ -2674,7 +2837,7 @@ public final class SoldierInteract {
      * @return this
      */
     public SoldierInteractResp addAllProgress(final PublicSoldier.SoldierBuffProgress... values) {
-      bitField0_ |= 0x00020000;
+      bitField0_ |= 0x00040000;
       progress.addAll(values);
       return this;
     }
@@ -2698,6 +2861,7 @@ public final class SoldierInteract {
         storyEventOfPersonalitySelectResp.copyFrom(other.storyEventOfPersonalitySelectResp);
         nilResp.copyFrom(other.nilResp);
         storyEventOfCostlySelectResp.copyFrom(other.storyEventOfCostlySelectResp);
+        equipSyncResp.copyFrom(other.equipSyncResp);
         nextPackage.copyFrom(other.nextPackage);
         cases.copyFrom(other.cases);
         effects.copyFrom(other.effects);
@@ -2754,6 +2918,9 @@ public final class SoldierInteract {
       if (other.hasStoryEventOfCostlySelectResp()) {
         getMutableStoryEventOfCostlySelectResp().mergeFrom(other.storyEventOfCostlySelectResp);
       }
+      if (other.hasEquipSyncResp()) {
+        getMutableEquipSyncResp().mergeFrom(other.equipSyncResp);
+      }
       if (other.hasNextPackage()) {
         getMutableNextPackage().copyFrom(other.nextPackage);
       }
@@ -2790,6 +2957,7 @@ public final class SoldierInteract {
       storyEventOfPersonalitySelectResp.clear();
       nilResp.clear();
       storyEventOfCostlySelectResp.clear();
+      equipSyncResp.clear();
       nextPackage.clear();
       cases.clear();
       effects.clear();
@@ -2817,6 +2985,7 @@ public final class SoldierInteract {
       storyEventOfPersonalitySelectResp.clearQuick();
       nilResp.clearQuick();
       storyEventOfCostlySelectResp.clearQuick();
+      equipSyncResp.clearQuick();
       nextPackage.clear();
       cases.clearQuick();
       effects.clearQuick();
@@ -2848,6 +3017,7 @@ public final class SoldierInteract {
         && (!hasStoryEventOfPersonalitySelectResp() || storyEventOfPersonalitySelectResp.equals(other.storyEventOfPersonalitySelectResp))
         && (!hasNilResp() || nilResp.equals(other.nilResp))
         && (!hasStoryEventOfCostlySelectResp() || storyEventOfCostlySelectResp.equals(other.storyEventOfCostlySelectResp))
+        && (!hasEquipSyncResp() || equipSyncResp.equals(other.equipSyncResp))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
         && (!hasCases() || cases.equals(other.cases))
         && (!hasEffects() || effects.equals(other.effects))
@@ -2913,22 +3083,26 @@ public final class SoldierInteract {
         output.writeMessageNoTag(storyEventOfCostlySelectResp);
       }
       if ((bitField0_ & 0x00004000) != 0) {
+        output.writeRawLittleEndian16((short) 402);
+        output.writeMessageNoTag(equipSyncResp);
+      }
+      if ((bitField0_ & 0x00008000) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
-      if ((bitField0_ & 0x00008000) != 0) {
+      if ((bitField0_ & 0x00010000) != 0) {
         for (int i = 0; i < cases.length(); i++) {
           output.writeRawByte((byte) 18);
           output.writeMessageNoTag(cases.get(i));
         }
       }
-      if ((bitField0_ & 0x00010000) != 0) {
+      if ((bitField0_ & 0x00020000) != 0) {
         for (int i = 0; i < effects.length(); i++) {
           output.writeRawByte((byte) 50);
           output.writeMessageNoTag(effects.get(i));
         }
       }
-      if ((bitField0_ & 0x00020000) != 0) {
+      if ((bitField0_ & 0x00040000) != 0) {
         for (int i = 0; i < progress.length(); i++) {
           output.writeRawByte((byte) 122);
           output.writeMessageNoTag(progress.get(i));
@@ -2982,15 +3156,18 @@ public final class SoldierInteract {
         size += 2 + ProtoSink.computeMessageSizeNoTag(storyEventOfCostlySelectResp);
       }
       if ((bitField0_ & 0x00004000) != 0) {
-        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+        size += 2 + ProtoSink.computeMessageSizeNoTag(equipSyncResp);
       }
       if ((bitField0_ & 0x00008000) != 0) {
-        size += (1 * cases.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(cases);
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       if ((bitField0_ & 0x00010000) != 0) {
-        size += (1 * effects.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(effects);
+        size += (1 * cases.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(cases);
       }
       if ((bitField0_ & 0x00020000) != 0) {
+        size += (1 * effects.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(effects);
+      }
+      if ((bitField0_ & 0x00040000) != 0) {
         size += (1 * progress.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(progress);
       }
       return size;
@@ -3125,6 +3302,15 @@ public final class SoldierInteract {
             input.readMessage(storyEventOfCostlySelectResp);
             bitField0_ |= 0x00002000;
             tag = input.readTag();
+            if (tag != 146) {
+              break;
+            }
+          }
+          case 146: {
+            // equipSyncResp
+            input.readMessage(equipSyncResp);
+            bitField0_ |= 0x00004000;
+            tag = input.readTag();
             if (tag != 16378) {
               break;
             }
@@ -3132,7 +3318,7 @@ public final class SoldierInteract {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00004000;
+            bitField0_ |= 0x00008000;
             tag = input.readTag();
             if (tag != 18) {
               break;
@@ -3141,7 +3327,7 @@ public final class SoldierInteract {
           case 18: {
             // cases
             tag = input.readRepeatedMessage(cases, tag);
-            bitField0_ |= 0x00008000;
+            bitField0_ |= 0x00010000;
             if (tag != 50) {
               break;
             }
@@ -3149,7 +3335,7 @@ public final class SoldierInteract {
           case 50: {
             // effects
             tag = input.readRepeatedMessage(effects, tag);
-            bitField0_ |= 0x00010000;
+            bitField0_ |= 0x00020000;
             if (tag != 122) {
               break;
             }
@@ -3157,7 +3343,7 @@ public final class SoldierInteract {
           case 122: {
             // progress
             tag = input.readRepeatedMessage(progress, tag);
-            bitField0_ |= 0x00020000;
+            bitField0_ |= 0x00040000;
             if (tag != 0) {
               break;
             }
@@ -3222,15 +3408,18 @@ public final class SoldierInteract {
         output.writeMessage(FieldNames.storyEventOfCostlySelectResp, storyEventOfCostlySelectResp);
       }
       if ((bitField0_ & 0x00004000) != 0) {
-        output.writeBytes(FieldNames.nextPackage, nextPackage);
+        output.writeMessage(FieldNames.equipSyncResp, equipSyncResp);
       }
       if ((bitField0_ & 0x00008000) != 0) {
-        output.writeRepeatedMessage(FieldNames.cases, cases);
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       if ((bitField0_ & 0x00010000) != 0) {
-        output.writeRepeatedMessage(FieldNames.effects, effects);
+        output.writeRepeatedMessage(FieldNames.cases, cases);
       }
       if ((bitField0_ & 0x00020000) != 0) {
+        output.writeRepeatedMessage(FieldNames.effects, effects);
+      }
+      if ((bitField0_ & 0x00040000) != 0) {
         output.writeRepeatedMessage(FieldNames.progress, progress);
       }
       output.endObject();
@@ -3397,11 +3586,22 @@ public final class SoldierInteract {
             }
             break;
           }
+          case 997388603: {
+            if (input.isAtField(FieldNames.equipSyncResp)) {
+              if (!input.trySkipNullValue()) {
+                input.readMessage(equipSyncResp);
+                bitField0_ |= 0x00004000;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -2082324045: {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00004000;
+                bitField0_ |= 0x00008000;
               }
             } else {
               input.skipUnknownField();
@@ -3412,7 +3612,7 @@ public final class SoldierInteract {
             if (input.isAtField(FieldNames.cases)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(cases);
-                bitField0_ |= 0x00008000;
+                bitField0_ |= 0x00010000;
               }
             } else {
               input.skipUnknownField();
@@ -3423,7 +3623,7 @@ public final class SoldierInteract {
             if (input.isAtField(FieldNames.effects)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(effects);
-                bitField0_ |= 0x00010000;
+                bitField0_ |= 0x00020000;
               }
             } else {
               input.skipUnknownField();
@@ -3434,7 +3634,7 @@ public final class SoldierInteract {
             if (input.isAtField(FieldNames.progress)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(progress);
-                bitField0_ |= 0x00020000;
+                bitField0_ |= 0x00040000;
               }
             } else {
               input.skipUnknownField();
@@ -3521,6 +3721,8 @@ public final class SoldierInteract {
       static final FieldName nilResp = FieldName.forField("NilResp");
 
       static final FieldName storyEventOfCostlySelectResp = FieldName.forField("StoryEventOfCostlySelectResp");
+
+      static final FieldName equipSyncResp = FieldName.forField("EquipSyncResp");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
 

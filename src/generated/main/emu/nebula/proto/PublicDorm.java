@@ -4352,6 +4352,11 @@ public final class PublicDorm {
     private int visitTotalNum;
 
     /**
+     * <code>optional uint32 DefaultRoomId = 10;</code>
+     */
+    private int defaultRoomId;
+
+    /**
      * <code>optional .UI32V TaskGroup = 6;</code>
      */
     private final Public.UI32V taskGroup = Public.UI32V.newInstance();
@@ -4375,6 +4380,11 @@ public final class PublicDorm {
      * <code>repeated .AchievementInfo AchievementList = 7;</code>
      */
     private final RepeatedMessage<AchievementInfo> achievementList = RepeatedMessage.newEmptyInstance(AchievementInfo.getFactory());
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 9;</code>
+     */
+    private final RepeatedMessage<DormRoleSkin> roleSkinList = RepeatedMessage.newEmptyInstance(DormRoleSkin.getFactory());
 
     private DormInfoData() {
     }
@@ -4535,11 +4545,48 @@ public final class PublicDorm {
     }
 
     /**
+     * <code>optional uint32 DefaultRoomId = 10;</code>
+     * @return whether the defaultRoomId field is set
+     */
+    public boolean hasDefaultRoomId() {
+      return (bitField0_ & 0x00000010) != 0;
+    }
+
+    /**
+     * <code>optional uint32 DefaultRoomId = 10;</code>
+     * @return this
+     */
+    public DormInfoData clearDefaultRoomId() {
+      bitField0_ &= ~0x00000010;
+      defaultRoomId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 DefaultRoomId = 10;</code>
+     * @return the defaultRoomId
+     */
+    public int getDefaultRoomId() {
+      return defaultRoomId;
+    }
+
+    /**
+     * <code>optional uint32 DefaultRoomId = 10;</code>
+     * @param value the defaultRoomId to set
+     * @return this
+     */
+    public DormInfoData setDefaultRoomId(final int value) {
+      bitField0_ |= 0x00000010;
+      defaultRoomId = value;
+      return this;
+    }
+
+    /**
      * <code>optional .UI32V TaskGroup = 6;</code>
      * @return whether the taskGroup field is set
      */
     public boolean hasTaskGroup() {
-      return (bitField0_ & 0x00000010) != 0;
+      return (bitField0_ & 0x00000020) != 0;
     }
 
     /**
@@ -4547,7 +4594,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData clearTaskGroup() {
-      bitField0_ &= ~0x00000010;
+      bitField0_ &= ~0x00000020;
       taskGroup.clear();
       return this;
     }
@@ -4576,7 +4623,7 @@ public final class PublicDorm {
      * @return internal storage object for modifications
      */
     public Public.UI32V getMutableTaskGroup() {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000020;
       return taskGroup;
     }
 
@@ -4586,7 +4633,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData setTaskGroup(final Public.UI32V value) {
-      bitField0_ |= 0x00000010;
+      bitField0_ |= 0x00000020;
       taskGroup.copyFrom(value);
       return this;
     }
@@ -4596,7 +4643,7 @@ public final class PublicDorm {
      * @return whether the nextPackage field is set
      */
     public boolean hasNextPackage() {
-      return (bitField0_ & 0x00000020) != 0;
+      return (bitField0_ & 0x00000040) != 0;
     }
 
     /**
@@ -4604,7 +4651,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData clearNextPackage() {
-      bitField0_ &= ~0x00000020;
+      bitField0_ &= ~0x00000040;
       nextPackage.clear();
       return this;
     }
@@ -4633,7 +4680,7 @@ public final class PublicDorm {
      * @return internal storage object for modifications
      */
     public RepeatedByte getMutableNextPackage() {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       return nextPackage;
     }
 
@@ -4643,7 +4690,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData addNextPackage(final byte value) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       nextPackage.add(value);
       return this;
     }
@@ -4654,7 +4701,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData addAllNextPackage(final byte... values) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       nextPackage.addAll(values);
       return this;
     }
@@ -4665,7 +4712,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData setNextPackage(final byte... values) {
-      bitField0_ |= 0x00000020;
+      bitField0_ |= 0x00000040;
       nextPackage.copyFrom(values);
       return this;
     }
@@ -4675,7 +4722,7 @@ public final class PublicDorm {
      * @return whether the dormName field is set
      */
     public boolean hasDormName() {
-      return (bitField0_ & 0x00000040) != 0;
+      return (bitField0_ & 0x00000080) != 0;
     }
 
     /**
@@ -4683,7 +4730,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData clearDormName() {
-      bitField0_ &= ~0x00000040;
+      bitField0_ &= ~0x00000080;
       dormName.clear();
       return this;
     }
@@ -4709,7 +4756,7 @@ public final class PublicDorm {
      * @return internal {@code Utf8String} representation of dormName for modifications
      */
     public Utf8String getMutableDormNameBytes() {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000080;
       return this.dormName;
     }
 
@@ -4719,7 +4766,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData setDormName(final CharSequence value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000080;
       dormName.copyFrom(value);
       return this;
     }
@@ -4730,7 +4777,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData setDormName(final Utf8String value) {
-      bitField0_ |= 0x00000040;
+      bitField0_ |= 0x00000080;
       dormName.copyFrom(value);
       return this;
     }
@@ -4740,7 +4787,7 @@ public final class PublicDorm {
      * @return whether the rewardIds field is set
      */
     public boolean hasRewardIds() {
-      return (bitField0_ & 0x00000080) != 0;
+      return (bitField0_ & 0x00000100) != 0;
     }
 
     /**
@@ -4748,7 +4795,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData clearRewardIds() {
-      bitField0_ &= ~0x00000080;
+      bitField0_ &= ~0x00000100;
       rewardIds.clear();
       return this;
     }
@@ -4777,7 +4824,7 @@ public final class PublicDorm {
      * @return internal storage object for modifications
      */
     public RepeatedInt getMutableRewardIds() {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       return rewardIds;
     }
 
@@ -4787,7 +4834,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData addRewardIds(final int value) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       rewardIds.add(value);
       return this;
     }
@@ -4798,7 +4845,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData addAllRewardIds(final int... values) {
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       rewardIds.addAll(values);
       return this;
     }
@@ -4808,7 +4855,7 @@ public final class PublicDorm {
      * @return whether the achievementList field is set
      */
     public boolean hasAchievementList() {
-      return (bitField0_ & 0x00000100) != 0;
+      return (bitField0_ & 0x00000200) != 0;
     }
 
     /**
@@ -4816,7 +4863,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData clearAchievementList() {
-      bitField0_ &= ~0x00000100;
+      bitField0_ &= ~0x00000200;
       achievementList.clear();
       return this;
     }
@@ -4845,7 +4892,7 @@ public final class PublicDorm {
      * @return internal storage object for modifications
      */
     public RepeatedMessage<AchievementInfo> getMutableAchievementList() {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       return achievementList;
     }
 
@@ -4855,7 +4902,7 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData addAchievementList(final AchievementInfo value) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       achievementList.add(value);
       return this;
     }
@@ -4866,8 +4913,76 @@ public final class PublicDorm {
      * @return this
      */
     public DormInfoData addAllAchievementList(final AchievementInfo... values) {
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       achievementList.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 9;</code>
+     * @return whether the roleSkinList field is set
+     */
+    public boolean hasRoleSkinList() {
+      return (bitField0_ & 0x00000400) != 0;
+    }
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 9;</code>
+     * @return this
+     */
+    public DormInfoData clearRoleSkinList() {
+      bitField0_ &= ~0x00000400;
+      roleSkinList.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 9;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableRoleSkinList()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<DormRoleSkin> getRoleSkinList() {
+      return roleSkinList;
+    }
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 9;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<DormRoleSkin> getMutableRoleSkinList() {
+      bitField0_ |= 0x00000400;
+      return roleSkinList;
+    }
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 9;</code>
+     * @param value the roleSkinList to add
+     * @return this
+     */
+    public DormInfoData addRoleSkinList(final DormRoleSkin value) {
+      bitField0_ |= 0x00000400;
+      roleSkinList.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .DormRoleSkin RoleSkinList = 9;</code>
+     * @param values the roleSkinList to add
+     * @return this
+     */
+    public DormInfoData addAllRoleSkinList(final DormRoleSkin... values) {
+      bitField0_ |= 0x00000400;
+      roleSkinList.addAll(values);
       return this;
     }
 
@@ -4880,11 +4995,13 @@ public final class PublicDorm {
         likeNum = other.likeNum;
         dayVisitNum = other.dayVisitNum;
         visitTotalNum = other.visitTotalNum;
+        defaultRoomId = other.defaultRoomId;
         taskGroup.copyFrom(other.taskGroup);
         nextPackage.copyFrom(other.nextPackage);
         dormName.copyFrom(other.dormName);
         rewardIds.copyFrom(other.rewardIds);
         achievementList.copyFrom(other.achievementList);
+        roleSkinList.copyFrom(other.roleSkinList);
       }
       return this;
     }
@@ -4907,6 +5024,9 @@ public final class PublicDorm {
       if (other.hasVisitTotalNum()) {
         setVisitTotalNum(other.visitTotalNum);
       }
+      if (other.hasDefaultRoomId()) {
+        setDefaultRoomId(other.defaultRoomId);
+      }
       if (other.hasTaskGroup()) {
         getMutableTaskGroup().mergeFrom(other.taskGroup);
       }
@@ -4922,6 +5042,9 @@ public final class PublicDorm {
       if (other.hasAchievementList()) {
         getMutableAchievementList().addAll(other.achievementList);
       }
+      if (other.hasRoleSkinList()) {
+        getMutableRoleSkinList().addAll(other.roleSkinList);
+      }
       return this;
     }
 
@@ -4936,11 +5059,13 @@ public final class PublicDorm {
       likeNum = 0;
       dayVisitNum = 0;
       visitTotalNum = 0;
+      defaultRoomId = 0;
       taskGroup.clear();
       nextPackage.clear();
       dormName.clear();
       rewardIds.clear();
       achievementList.clear();
+      roleSkinList.clear();
       return this;
     }
 
@@ -4956,6 +5081,7 @@ public final class PublicDorm {
       dormName.clear();
       rewardIds.clear();
       achievementList.clearQuick();
+      roleSkinList.clearQuick();
       return this;
     }
 
@@ -4973,11 +5099,13 @@ public final class PublicDorm {
         && (!hasLikeNum() || likeNum == other.likeNum)
         && (!hasDayVisitNum() || dayVisitNum == other.dayVisitNum)
         && (!hasVisitTotalNum() || visitTotalNum == other.visitTotalNum)
+        && (!hasDefaultRoomId() || defaultRoomId == other.defaultRoomId)
         && (!hasTaskGroup() || taskGroup.equals(other.taskGroup))
         && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
         && (!hasDormName() || dormName.equals(other.dormName))
         && (!hasRewardIds() || rewardIds.equals(other.rewardIds))
-        && (!hasAchievementList() || achievementList.equals(other.achievementList));
+        && (!hasAchievementList() || achievementList.equals(other.achievementList))
+        && (!hasRoleSkinList() || roleSkinList.equals(other.roleSkinList));
     }
 
     @Override
@@ -4999,27 +5127,37 @@ public final class PublicDorm {
         output.writeUInt32NoTag(visitTotalNum);
       }
       if ((bitField0_ & 0x00000010) != 0) {
+        output.writeRawByte((byte) 80);
+        output.writeUInt32NoTag(defaultRoomId);
+      }
+      if ((bitField0_ & 0x00000020) != 0) {
         output.writeRawByte((byte) 50);
         output.writeMessageNoTag(taskGroup);
       }
-      if ((bitField0_ & 0x00000020) != 0) {
+      if ((bitField0_ & 0x00000040) != 0) {
         output.writeRawLittleEndian16((short) 32762);
         output.writeBytesNoTag(nextPackage);
       }
-      if ((bitField0_ & 0x00000040) != 0) {
+      if ((bitField0_ & 0x00000080) != 0) {
         output.writeRawByte((byte) 10);
         output.writeStringNoTag(dormName);
       }
-      if ((bitField0_ & 0x00000080) != 0) {
+      if ((bitField0_ & 0x00000100) != 0) {
         for (int i = 0; i < rewardIds.length(); i++) {
           output.writeRawByte((byte) 40);
           output.writeUInt32NoTag(rewardIds.array()[i]);
         }
       }
-      if ((bitField0_ & 0x00000100) != 0) {
+      if ((bitField0_ & 0x00000200) != 0) {
         for (int i = 0; i < achievementList.length(); i++) {
           output.writeRawByte((byte) 58);
           output.writeMessageNoTag(achievementList.get(i));
+        }
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        for (int i = 0; i < roleSkinList.length(); i++) {
+          output.writeRawByte((byte) 74);
+          output.writeMessageNoTag(roleSkinList.get(i));
         }
       }
     }
@@ -5040,19 +5178,25 @@ public final class PublicDorm {
         size += 1 + ProtoSink.computeUInt32SizeNoTag(visitTotalNum);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        size += 1 + ProtoSink.computeMessageSizeNoTag(taskGroup);
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(defaultRoomId);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+        size += 1 + ProtoSink.computeMessageSizeNoTag(taskGroup);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        size += 1 + ProtoSink.computeStringSizeNoTag(dormName);
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        size += (1 * rewardIds.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(rewardIds);
+        size += 1 + ProtoSink.computeStringSizeNoTag(dormName);
       }
       if ((bitField0_ & 0x00000100) != 0) {
+        size += (1 * rewardIds.length()) + ProtoSink.computeRepeatedUInt32SizeNoTag(rewardIds);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
         size += (1 * achievementList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(achievementList);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        size += (1 * roleSkinList.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(roleSkinList);
       }
       return size;
     }
@@ -5096,6 +5240,15 @@ public final class PublicDorm {
             visitTotalNum = input.readUInt32();
             bitField0_ |= 0x00000008;
             tag = input.readTag();
+            if (tag != 80) {
+              break;
+            }
+          }
+          case 80: {
+            // defaultRoomId
+            defaultRoomId = input.readUInt32();
+            bitField0_ |= 0x00000010;
+            tag = input.readTag();
             if (tag != 50) {
               break;
             }
@@ -5103,7 +5256,7 @@ public final class PublicDorm {
           case 50: {
             // taskGroup
             input.readMessage(taskGroup);
-            bitField0_ |= 0x00000010;
+            bitField0_ |= 0x00000020;
             tag = input.readTag();
             if (tag != 16378) {
               break;
@@ -5112,7 +5265,7 @@ public final class PublicDorm {
           case 16378: {
             // nextPackage
             input.readBytes(nextPackage);
-            bitField0_ |= 0x00000020;
+            bitField0_ |= 0x00000040;
             tag = input.readTag();
             if (tag != 10) {
               break;
@@ -5121,7 +5274,7 @@ public final class PublicDorm {
           case 10: {
             // dormName
             input.readString(dormName);
-            bitField0_ |= 0x00000040;
+            bitField0_ |= 0x00000080;
             tag = input.readTag();
             if (tag != 42) {
               break;
@@ -5130,7 +5283,7 @@ public final class PublicDorm {
           case 42: {
             // rewardIds [packed=true]
             input.readPackedUInt32(rewardIds, tag);
-            bitField0_ |= 0x00000080;
+            bitField0_ |= 0x00000100;
             tag = input.readTag();
             if (tag != 58) {
               break;
@@ -5139,7 +5292,15 @@ public final class PublicDorm {
           case 58: {
             // achievementList
             tag = input.readRepeatedMessage(achievementList, tag);
-            bitField0_ |= 0x00000100;
+            bitField0_ |= 0x00000200;
+            if (tag != 74) {
+              break;
+            }
+          }
+          case 74: {
+            // roleSkinList
+            tag = input.readRepeatedMessage(roleSkinList, tag);
+            bitField0_ |= 0x00000400;
             if (tag != 0) {
               break;
             }
@@ -5157,7 +5318,7 @@ public final class PublicDorm {
           case 40: {
             // rewardIds [packed=false]
             tag = input.readRepeatedUInt32(rewardIds, tag);
-            bitField0_ |= 0x00000080;
+            bitField0_ |= 0x00000100;
             break;
           }
         }
@@ -5180,19 +5341,25 @@ public final class PublicDorm {
         output.writeUInt32(FieldNames.visitTotalNum, visitTotalNum);
       }
       if ((bitField0_ & 0x00000010) != 0) {
-        output.writeMessage(FieldNames.taskGroup, taskGroup);
+        output.writeUInt32(FieldNames.defaultRoomId, defaultRoomId);
       }
       if ((bitField0_ & 0x00000020) != 0) {
-        output.writeBytes(FieldNames.nextPackage, nextPackage);
+        output.writeMessage(FieldNames.taskGroup, taskGroup);
       }
       if ((bitField0_ & 0x00000040) != 0) {
-        output.writeString(FieldNames.dormName, dormName);
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
       }
       if ((bitField0_ & 0x00000080) != 0) {
-        output.writeRepeatedUInt32(FieldNames.rewardIds, rewardIds);
+        output.writeString(FieldNames.dormName, dormName);
       }
       if ((bitField0_ & 0x00000100) != 0) {
+        output.writeRepeatedUInt32(FieldNames.rewardIds, rewardIds);
+      }
+      if ((bitField0_ & 0x00000200) != 0) {
         output.writeRepeatedMessage(FieldNames.achievementList, achievementList);
+      }
+      if ((bitField0_ & 0x00000400) != 0) {
+        output.writeRepeatedMessage(FieldNames.roleSkinList, roleSkinList);
       }
       output.endObject();
     }
@@ -5248,11 +5415,22 @@ public final class PublicDorm {
             }
             break;
           }
+          case 1739406551: {
+            if (input.isAtField(FieldNames.defaultRoomId)) {
+              if (!input.trySkipNullValue()) {
+                defaultRoomId = input.readUInt32();
+                bitField0_ |= 0x00000010;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
           case -2132304934: {
             if (input.isAtField(FieldNames.taskGroup)) {
               if (!input.trySkipNullValue()) {
                 input.readMessage(taskGroup);
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000020;
               }
             } else {
               input.skipUnknownField();
@@ -5263,7 +5441,7 @@ public final class PublicDorm {
             if (input.isAtField(FieldNames.nextPackage)) {
               if (!input.trySkipNullValue()) {
                 input.readBytes(nextPackage);
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000040;
               }
             } else {
               input.skipUnknownField();
@@ -5274,7 +5452,7 @@ public final class PublicDorm {
             if (input.isAtField(FieldNames.dormName)) {
               if (!input.trySkipNullValue()) {
                 input.readString(dormName);
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000080;
               }
             } else {
               input.skipUnknownField();
@@ -5285,7 +5463,7 @@ public final class PublicDorm {
             if (input.isAtField(FieldNames.rewardIds)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedUInt32(rewardIds);
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000100;
               }
             } else {
               input.skipUnknownField();
@@ -5296,7 +5474,18 @@ public final class PublicDorm {
             if (input.isAtField(FieldNames.achievementList)) {
               if (!input.trySkipNullValue()) {
                 input.readRepeatedMessage(achievementList);
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000200;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 396846705: {
+            if (input.isAtField(FieldNames.roleSkinList)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(roleSkinList);
+                bitField0_ |= 0x00000400;
               }
             } else {
               input.skipUnknownField();
@@ -5363,6 +5552,8 @@ public final class PublicDorm {
 
       static final FieldName visitTotalNum = FieldName.forField("VisitTotalNum");
 
+      static final FieldName defaultRoomId = FieldName.forField("DefaultRoomId");
+
       static final FieldName taskGroup = FieldName.forField("TaskGroup");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
@@ -5372,6 +5563,8 @@ public final class PublicDorm {
       static final FieldName rewardIds = FieldName.forField("rewardIds");
 
       static final FieldName achievementList = FieldName.forField("AchievementList");
+
+      static final FieldName roleSkinList = FieldName.forField("RoleSkinList");
     }
   }
 
@@ -10853,6 +11046,1381 @@ public final class PublicDorm {
       static final FieldName completeTime = FieldName.forField("CompleteTime");
 
       static final FieldName achievementId = FieldName.forField("AchievementId");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code DormFurnitureBuildDecInfo}
+   */
+  public static final class DormFurnitureBuildDecInfo extends ProtoMessage<DormFurnitureBuildDecInfo> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 OperationType = 3;</code>
+     */
+    private int operationType;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    /**
+     * <code>repeated .ItemTpl ItemInfo = 2;</code>
+     */
+    private final RepeatedMessage<Public.ItemTpl> itemInfo = RepeatedMessage.newEmptyInstance(Public.ItemTpl.getFactory());
+
+    private DormFurnitureBuildDecInfo() {
+    }
+
+    /**
+     * @return a new empty instance of {@code DormFurnitureBuildDecInfo}
+     */
+    public static DormFurnitureBuildDecInfo newInstance() {
+      return new DormFurnitureBuildDecInfo();
+    }
+
+    /**
+     * <code>optional uint32 OperationType = 3;</code>
+     * @return whether the operationType field is set
+     */
+    public boolean hasOperationType() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 OperationType = 3;</code>
+     * @return this
+     */
+    public DormFurnitureBuildDecInfo clearOperationType() {
+      bitField0_ &= ~0x00000001;
+      operationType = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 OperationType = 3;</code>
+     * @return the operationType
+     */
+    public int getOperationType() {
+      return operationType;
+    }
+
+    /**
+     * <code>optional uint32 OperationType = 3;</code>
+     * @param value the operationType to set
+     * @return this
+     */
+    public DormFurnitureBuildDecInfo setOperationType(final int value) {
+      bitField0_ |= 0x00000001;
+      operationType = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public DormFurnitureBuildDecInfo clearNextPackage() {
+      bitField0_ &= ~0x00000002;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000002;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public DormFurnitureBuildDecInfo addNextPackage(final byte value) {
+      bitField0_ |= 0x00000002;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public DormFurnitureBuildDecInfo addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public DormFurnitureBuildDecInfo setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000002;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    /**
+     * <code>repeated .ItemTpl ItemInfo = 2;</code>
+     * @return whether the itemInfo field is set
+     */
+    public boolean hasItemInfo() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>repeated .ItemTpl ItemInfo = 2;</code>
+     * @return this
+     */
+    public DormFurnitureBuildDecInfo clearItemInfo() {
+      bitField0_ &= ~0x00000004;
+      itemInfo.clear();
+      return this;
+    }
+
+    /**
+     * <code>repeated .ItemTpl ItemInfo = 2;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableItemInfo()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedMessage<Public.ItemTpl> getItemInfo() {
+      return itemInfo;
+    }
+
+    /**
+     * <code>repeated .ItemTpl ItemInfo = 2;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedMessage<Public.ItemTpl> getMutableItemInfo() {
+      bitField0_ |= 0x00000004;
+      return itemInfo;
+    }
+
+    /**
+     * <code>repeated .ItemTpl ItemInfo = 2;</code>
+     * @param value the itemInfo to add
+     * @return this
+     */
+    public DormFurnitureBuildDecInfo addItemInfo(final Public.ItemTpl value) {
+      bitField0_ |= 0x00000004;
+      itemInfo.add(value);
+      return this;
+    }
+
+    /**
+     * <code>repeated .ItemTpl ItemInfo = 2;</code>
+     * @param values the itemInfo to add
+     * @return this
+     */
+    public DormFurnitureBuildDecInfo addAllItemInfo(final Public.ItemTpl... values) {
+      bitField0_ |= 0x00000004;
+      itemInfo.addAll(values);
+      return this;
+    }
+
+    @Override
+    public DormFurnitureBuildDecInfo copyFrom(final DormFurnitureBuildDecInfo other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        operationType = other.operationType;
+        nextPackage.copyFrom(other.nextPackage);
+        itemInfo.copyFrom(other.itemInfo);
+      }
+      return this;
+    }
+
+    @Override
+    public DormFurnitureBuildDecInfo mergeFrom(final DormFurnitureBuildDecInfo other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasOperationType()) {
+        setOperationType(other.operationType);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      if (other.hasItemInfo()) {
+        getMutableItemInfo().addAll(other.itemInfo);
+      }
+      return this;
+    }
+
+    @Override
+    public DormFurnitureBuildDecInfo clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      operationType = 0;
+      nextPackage.clear();
+      itemInfo.clear();
+      return this;
+    }
+
+    @Override
+    public DormFurnitureBuildDecInfo clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      itemInfo.clearQuick();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof DormFurnitureBuildDecInfo)) {
+        return false;
+      }
+      DormFurnitureBuildDecInfo other = (DormFurnitureBuildDecInfo) o;
+      return bitField0_ == other.bitField0_
+        && (!hasOperationType() || operationType == other.operationType)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage))
+        && (!hasItemInfo() || itemInfo.equals(other.itemInfo));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 24);
+        output.writeUInt32NoTag(operationType);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        for (int i = 0; i < itemInfo.length(); i++) {
+          output.writeRawByte((byte) 18);
+          output.writeMessageNoTag(itemInfo.get(i));
+        }
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(operationType);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += (1 * itemInfo.length()) + ProtoSink.computeRepeatedMessageSizeNoTag(itemInfo);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public DormFurnitureBuildDecInfo mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 24: {
+            // operationType
+            operationType = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 18) {
+              break;
+            }
+          }
+          case 18: {
+            // itemInfo
+            tag = input.readRepeatedMessage(itemInfo, tag);
+            bitField0_ |= 0x00000004;
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.operationType, operationType);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRepeatedMessage(FieldNames.itemInfo, itemInfo);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public DormFurnitureBuildDecInfo mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case 890961185: {
+            if (input.isAtField(FieldNames.operationType)) {
+              if (!input.trySkipNullValue()) {
+                operationType = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case 1241839233: {
+            if (input.isAtField(FieldNames.itemInfo)) {
+              if (!input.trySkipNullValue()) {
+                input.readRepeatedMessage(itemInfo);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public DormFurnitureBuildDecInfo clone() {
+      return new DormFurnitureBuildDecInfo().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static DormFurnitureBuildDecInfo parseFrom(final byte[] data) throws
+        InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new DormFurnitureBuildDecInfo(), data).checkInitialized();
+    }
+
+    public static DormFurnitureBuildDecInfo parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new DormFurnitureBuildDecInfo(), input).checkInitialized();
+    }
+
+    public static DormFurnitureBuildDecInfo parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new DormFurnitureBuildDecInfo(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating DormFurnitureBuildDecInfo messages
+     */
+    public static MessageFactory<DormFurnitureBuildDecInfo> getFactory() {
+      return DormFurnitureBuildDecInfoFactory.INSTANCE;
+    }
+
+    private enum DormFurnitureBuildDecInfoFactory implements MessageFactory<DormFurnitureBuildDecInfo> {
+      INSTANCE;
+
+      @Override
+      public DormFurnitureBuildDecInfo create() {
+        return DormFurnitureBuildDecInfo.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName operationType = FieldName.forField("OperationType");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+
+      static final FieldName itemInfo = FieldName.forField("ItemInfo");
+    }
+  }
+
+  /**
+   * Protobuf type {@code DormRoleSkin}
+   */
+  public static final class DormRoleSkin extends ProtoMessage<DormRoleSkin> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 RoleId = 1;</code>
+     */
+    private int roleId;
+
+    /**
+     * <code>optional uint32 SkinId = 2;</code>
+     */
+    private int skinId;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private DormRoleSkin() {
+    }
+
+    /**
+     * @return a new empty instance of {@code DormRoleSkin}
+     */
+    public static DormRoleSkin newInstance() {
+      return new DormRoleSkin();
+    }
+
+    /**
+     * <code>optional uint32 RoleId = 1;</code>
+     * @return whether the roleId field is set
+     */
+    public boolean hasRoleId() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 RoleId = 1;</code>
+     * @return this
+     */
+    public DormRoleSkin clearRoleId() {
+      bitField0_ &= ~0x00000001;
+      roleId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 RoleId = 1;</code>
+     * @return the roleId
+     */
+    public int getRoleId() {
+      return roleId;
+    }
+
+    /**
+     * <code>optional uint32 RoleId = 1;</code>
+     * @param value the roleId to set
+     * @return this
+     */
+    public DormRoleSkin setRoleId(final int value) {
+      bitField0_ |= 0x00000001;
+      roleId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 SkinId = 2;</code>
+     * @return whether the skinId field is set
+     */
+    public boolean hasSkinId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 SkinId = 2;</code>
+     * @return this
+     */
+    public DormRoleSkin clearSkinId() {
+      bitField0_ &= ~0x00000002;
+      skinId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 SkinId = 2;</code>
+     * @return the skinId
+     */
+    public int getSkinId() {
+      return skinId;
+    }
+
+    /**
+     * <code>optional uint32 SkinId = 2;</code>
+     * @param value the skinId to set
+     * @return this
+     */
+    public DormRoleSkin setSkinId(final int value) {
+      bitField0_ |= 0x00000002;
+      skinId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public DormRoleSkin clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public DormRoleSkin addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public DormRoleSkin addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public DormRoleSkin setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public DormRoleSkin copyFrom(final DormRoleSkin other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        roleId = other.roleId;
+        skinId = other.skinId;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public DormRoleSkin mergeFrom(final DormRoleSkin other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasRoleId()) {
+        setRoleId(other.roleId);
+      }
+      if (other.hasSkinId()) {
+        setSkinId(other.skinId);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public DormRoleSkin clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      roleId = 0;
+      skinId = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public DormRoleSkin clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof DormRoleSkin)) {
+        return false;
+      }
+      DormRoleSkin other = (DormRoleSkin) o;
+      return bitField0_ == other.bitField0_
+        && (!hasRoleId() || roleId == other.roleId)
+        && (!hasSkinId() || skinId == other.skinId)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(roleId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(skinId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(roleId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(skinId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public DormRoleSkin mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // roleId
+            roleId = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // skinId
+            skinId = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.roleId, roleId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.skinId, skinId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public DormRoleSkin mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -1841549231: {
+            if (input.isAtField(FieldNames.roleId)) {
+              if (!input.trySkipNullValue()) {
+                roleId = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -1816694888: {
+            if (input.isAtField(FieldNames.skinId)) {
+              if (!input.trySkipNullValue()) {
+                skinId = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public DormRoleSkin clone() {
+      return new DormRoleSkin().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static DormRoleSkin parseFrom(final byte[] data) throws InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new DormRoleSkin(), data).checkInitialized();
+    }
+
+    public static DormRoleSkin parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new DormRoleSkin(), input).checkInitialized();
+    }
+
+    public static DormRoleSkin parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new DormRoleSkin(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating DormRoleSkin messages
+     */
+    public static MessageFactory<DormRoleSkin> getFactory() {
+      return DormRoleSkinFactory.INSTANCE;
+    }
+
+    private enum DormRoleSkinFactory implements MessageFactory<DormRoleSkin> {
+      INSTANCE;
+
+      @Override
+      public DormRoleSkin create() {
+        return DormRoleSkin.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName roleId = FieldName.forField("RoleId");
+
+      static final FieldName skinId = FieldName.forField("SkinId");
+
+      static final FieldName nextPackage = FieldName.forField("NextPackage");
+    }
+  }
+
+  /**
+   * Protobuf type {@code DormSceneInfo}
+   */
+  public static final class DormSceneInfo extends ProtoMessage<DormSceneInfo> implements Cloneable {
+    private static final long serialVersionUID = 0L;
+
+    /**
+     * <code>optional uint32 RoomId = 1;</code>
+     */
+    private int roomId;
+
+    /**
+     * <code>optional uint32 SceneId = 2;</code>
+     */
+    private int sceneId;
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     */
+    private final RepeatedByte nextPackage = RepeatedByte.newEmptyInstance();
+
+    private DormSceneInfo() {
+    }
+
+    /**
+     * @return a new empty instance of {@code DormSceneInfo}
+     */
+    public static DormSceneInfo newInstance() {
+      return new DormSceneInfo();
+    }
+
+    /**
+     * <code>optional uint32 RoomId = 1;</code>
+     * @return whether the roomId field is set
+     */
+    public boolean hasRoomId() {
+      return (bitField0_ & 0x00000001) != 0;
+    }
+
+    /**
+     * <code>optional uint32 RoomId = 1;</code>
+     * @return this
+     */
+    public DormSceneInfo clearRoomId() {
+      bitField0_ &= ~0x00000001;
+      roomId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 RoomId = 1;</code>
+     * @return the roomId
+     */
+    public int getRoomId() {
+      return roomId;
+    }
+
+    /**
+     * <code>optional uint32 RoomId = 1;</code>
+     * @param value the roomId to set
+     * @return this
+     */
+    public DormSceneInfo setRoomId(final int value) {
+      bitField0_ |= 0x00000001;
+      roomId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 SceneId = 2;</code>
+     * @return whether the sceneId field is set
+     */
+    public boolean hasSceneId() {
+      return (bitField0_ & 0x00000002) != 0;
+    }
+
+    /**
+     * <code>optional uint32 SceneId = 2;</code>
+     * @return this
+     */
+    public DormSceneInfo clearSceneId() {
+      bitField0_ &= ~0x00000002;
+      sceneId = 0;
+      return this;
+    }
+
+    /**
+     * <code>optional uint32 SceneId = 2;</code>
+     * @return the sceneId
+     */
+    public int getSceneId() {
+      return sceneId;
+    }
+
+    /**
+     * <code>optional uint32 SceneId = 2;</code>
+     * @param value the sceneId to set
+     * @return this
+     */
+    public DormSceneInfo setSceneId(final int value) {
+      bitField0_ |= 0x00000002;
+      sceneId = value;
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return whether the nextPackage field is set
+     */
+    public boolean hasNextPackage() {
+      return (bitField0_ & 0x00000004) != 0;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @return this
+     */
+    public DormSceneInfo clearNextPackage() {
+      bitField0_ &= ~0x00000004;
+      nextPackage.clear();
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object without modifying any has state.
+     * The returned object should not be modified and be treated as read-only.
+     *
+     * Use {@link #getMutableNextPackage()} if you want to modify it.
+     *
+     * @return internal storage object for reading
+     */
+    public RepeatedByte getNextPackage() {
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     *
+     * This method returns the internal storage object and sets the corresponding
+     * has state. The returned object will become part of this message and its
+     * contents may be modified as long as the has state is not cleared.
+     *
+     * @return internal storage object for modifications
+     */
+    public RepeatedByte getMutableNextPackage() {
+      bitField0_ |= 0x00000004;
+      return nextPackage;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param value the nextPackage to add
+     * @return this
+     */
+    public DormSceneInfo addNextPackage(final byte value) {
+      bitField0_ |= 0x00000004;
+      nextPackage.add(value);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to add
+     * @return this
+     */
+    public DormSceneInfo addAllNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.addAll(values);
+      return this;
+    }
+
+    /**
+     * <code>optional bytes NextPackage = 2047;</code>
+     * @param values the nextPackage to set
+     * @return this
+     */
+    public DormSceneInfo setNextPackage(final byte... values) {
+      bitField0_ |= 0x00000004;
+      nextPackage.copyFrom(values);
+      return this;
+    }
+
+    @Override
+    public DormSceneInfo copyFrom(final DormSceneInfo other) {
+      cachedSize = other.cachedSize;
+      if ((bitField0_ | other.bitField0_) != 0) {
+        bitField0_ = other.bitField0_;
+        roomId = other.roomId;
+        sceneId = other.sceneId;
+        nextPackage.copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public DormSceneInfo mergeFrom(final DormSceneInfo other) {
+      if (other.isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      if (other.hasRoomId()) {
+        setRoomId(other.roomId);
+      }
+      if (other.hasSceneId()) {
+        setSceneId(other.sceneId);
+      }
+      if (other.hasNextPackage()) {
+        getMutableNextPackage().copyFrom(other.nextPackage);
+      }
+      return this;
+    }
+
+    @Override
+    public DormSceneInfo clear() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      roomId = 0;
+      sceneId = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public DormSceneInfo clearQuick() {
+      if (isEmpty()) {
+        return this;
+      }
+      cachedSize = -1;
+      bitField0_ = 0;
+      nextPackage.clear();
+      return this;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+      if (o == this) {
+        return true;
+      }
+      if (!(o instanceof DormSceneInfo)) {
+        return false;
+      }
+      DormSceneInfo other = (DormSceneInfo) o;
+      return bitField0_ == other.bitField0_
+        && (!hasRoomId() || roomId == other.roomId)
+        && (!hasSceneId() || sceneId == other.sceneId)
+        && (!hasNextPackage() || nextPackage.equals(other.nextPackage));
+    }
+
+    @Override
+    public void writeTo(final ProtoSink output) throws IOException {
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeRawByte((byte) 8);
+        output.writeUInt32NoTag(roomId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeRawByte((byte) 16);
+        output.writeUInt32NoTag(sceneId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeRawLittleEndian16((short) 32762);
+        output.writeBytesNoTag(nextPackage);
+      }
+    }
+
+    @Override
+    protected int computeSerializedSize() {
+      int size = 0;
+      if ((bitField0_ & 0x00000001) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(roomId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        size += 1 + ProtoSink.computeUInt32SizeNoTag(sceneId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        size += 2 + ProtoSink.computeBytesSizeNoTag(nextPackage);
+      }
+      return size;
+    }
+
+    @Override
+    @SuppressWarnings("fallthrough")
+    public DormSceneInfo mergeFrom(final ProtoSource input) throws IOException {
+      // Enabled Fall-Through Optimization (QuickBuffers)
+      int tag = input.readTag();
+      while (true) {
+        switch (tag) {
+          case 8: {
+            // roomId
+            roomId = input.readUInt32();
+            bitField0_ |= 0x00000001;
+            tag = input.readTag();
+            if (tag != 16) {
+              break;
+            }
+          }
+          case 16: {
+            // sceneId
+            sceneId = input.readUInt32();
+            bitField0_ |= 0x00000002;
+            tag = input.readTag();
+            if (tag != 16378) {
+              break;
+            }
+          }
+          case 16378: {
+            // nextPackage
+            input.readBytes(nextPackage);
+            bitField0_ |= 0x00000004;
+            tag = input.readTag();
+            if (tag != 0) {
+              break;
+            }
+          }
+          case 0: {
+            return this;
+          }
+          default: {
+            if (!input.skipField(tag)) {
+              return this;
+            }
+            tag = input.readTag();
+            break;
+          }
+        }
+      }
+    }
+
+    @Override
+    public void writeTo(final JsonSink output) throws IOException {
+      output.beginObject();
+      if ((bitField0_ & 0x00000001) != 0) {
+        output.writeUInt32(FieldNames.roomId, roomId);
+      }
+      if ((bitField0_ & 0x00000002) != 0) {
+        output.writeUInt32(FieldNames.sceneId, sceneId);
+      }
+      if ((bitField0_ & 0x00000004) != 0) {
+        output.writeBytes(FieldNames.nextPackage, nextPackage);
+      }
+      output.endObject();
+    }
+
+    @Override
+    public DormSceneInfo mergeFrom(final JsonSource input) throws IOException {
+      if (!input.beginObject()) {
+        return this;
+      }
+      while (!input.isAtEnd()) {
+        switch (input.readFieldHash()) {
+          case -1841452170: {
+            if (input.isAtField(FieldNames.roomId)) {
+              if (!input.trySkipNullValue()) {
+                roomId = input.readUInt32();
+                bitField0_ |= 0x00000001;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -715667801: {
+            if (input.isAtField(FieldNames.sceneId)) {
+              if (!input.trySkipNullValue()) {
+                sceneId = input.readUInt32();
+                bitField0_ |= 0x00000002;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          case -2082324045: {
+            if (input.isAtField(FieldNames.nextPackage)) {
+              if (!input.trySkipNullValue()) {
+                input.readBytes(nextPackage);
+                bitField0_ |= 0x00000004;
+              }
+            } else {
+              input.skipUnknownField();
+            }
+            break;
+          }
+          default: {
+            input.skipUnknownField();
+            break;
+          }
+        }
+      }
+      input.endObject();
+      return this;
+    }
+
+    @Override
+    public DormSceneInfo clone() {
+      return new DormSceneInfo().copyFrom(this);
+    }
+
+    @Override
+    public boolean isEmpty() {
+      return ((bitField0_) == 0);
+    }
+
+    public static DormSceneInfo parseFrom(final byte[] data) throws InvalidProtocolBufferException {
+      return ProtoMessage.mergeFrom(new DormSceneInfo(), data).checkInitialized();
+    }
+
+    public static DormSceneInfo parseFrom(final ProtoSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new DormSceneInfo(), input).checkInitialized();
+    }
+
+    public static DormSceneInfo parseFrom(final JsonSource input) throws IOException {
+      return ProtoMessage.mergeFrom(new DormSceneInfo(), input).checkInitialized();
+    }
+
+    /**
+     * @return factory for creating DormSceneInfo messages
+     */
+    public static MessageFactory<DormSceneInfo> getFactory() {
+      return DormSceneInfoFactory.INSTANCE;
+    }
+
+    private enum DormSceneInfoFactory implements MessageFactory<DormSceneInfo> {
+      INSTANCE;
+
+      @Override
+      public DormSceneInfo create() {
+        return DormSceneInfo.newInstance();
+      }
+    }
+
+    /**
+     * Contains name constants used for serializing JSON
+     */
+    static class FieldNames {
+      static final FieldName roomId = FieldName.forField("RoomId");
+
+      static final FieldName sceneId = FieldName.forField("SceneId");
 
       static final FieldName nextPackage = FieldName.forField("NextPackage");
     }
