@@ -1,5 +1,6 @@
 package emu.nebula.game.tower;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashSet;
@@ -11,6 +12,7 @@ import emu.nebula.data.GameData;
 import emu.nebula.data.resources.StarTowerGrowthNodeDef;
 import emu.nebula.game.achievement.AchievementCondition;
 import emu.nebula.game.character.GameCharacter;
+import emu.nebula.game.character.GameDisc;
 import emu.nebula.game.player.Player;
 import emu.nebula.game.player.PlayerChangeInfo;
 import emu.nebula.game.player.PlayerManager;
@@ -19,6 +21,7 @@ import emu.nebula.game.quest.QuestCondition;
 import emu.nebula.proto.Public.TowerVitaProject;
 import emu.nebula.proto.PublicStarTower.StarTowerBookCharPotential;
 import emu.nebula.proto.StarTowerApply.StarTowerApplyReq;
+import emu.nebula.proto.StarTowerBuildGenerator.StarTowerBuildGeneratorReq;
 
 import it.unimi.dsi.fastutil.ints.IntArrayList;
 import it.unimi.dsi.fastutil.ints.IntSet;
@@ -332,6 +335,161 @@ public class StarTowerManager extends PlayerManager {
         return change;
     }
     
+    public PlayerChangeInfo generateBuild(StarTowerBuildGeneratorReq req) {
+        // Check tower express passes
+        if (!this.getPlayer().getInventory().hasItem(GameConstants.TOWER_EXPRESS_PASS_ID, 2)) {
+            return null;
+        }
+
+        // Check build limit
+        if (this.getBuilds().size() >= GameConstants.MAX_BUILDS) {
+            return null;
+        }
+        
+        // Create build
+        var build = new StarTowerBuild(this.getPlayer());
+        var characters = new ArrayList<GameCharacter>();
+        var discs = new ArrayList<GameDisc>();
+        
+        // Parse char potentials
+        for (var charPotential : req.getCharPotentials()) {
+            int charId = charPotential.getCharId();
+            
+            // Get character
+            var character = this.getPlayer().getCharacters().getCharacterById(charId);
+            if (character == null || characters.contains(character)) {
+                continue;
+            }
+            
+            // Add character
+            characters.add(character);
+            
+            // TODO limit max potentials. main = 8 max, support = 7 max. also limit to 2 max core potentials
+            
+            // Parse potentials
+            for (var potential : charPotential.getPotentials()) {
+                // Validate potential data
+                var data = GameData.getPotentialDataTable().get(potential.getId());
+                if (data == null) continue;
+                
+                // Make sure the potential belongs to the char
+                if (data.getCharId() != charId) {
+                    continue;
+                }
+                
+                // Clamp the potential level
+                int level = Math.min(potential.getLevel(), data.getMaxLevel());
+                if (level <= 0) {
+                    continue;
+                }
+                
+                // Add potential
+                build.getPotentials().add(potential.getId(), level);
+            }
+        }
+        
+        // Make sure we have exactly 3 characters
+        if (characters.size() != 3) {
+            return null;
+        }
+        
+        // Parse disc ids (3 main discs + 3 sub discs)
+        var discProto = req.getDiscIds();
+        
+        for (int i = 0; i < 6 && i < discProto.length(); i++) {
+            int discId = discProto.get(i);
+            
+            // Skip empty slots
+            if (discId == 0) continue;
+            
+            // Get disc
+            var disc = this.getPlayer().getCharacters().getDiscById(discId);
+            if (disc == null || discs.contains(disc)) {
+                continue;
+            }
+            
+            // Add disc
+            discs.add(disc);
+        }
+        
+        // Make sure we have 3-6 discs
+        if (discs.size() < 3 || discs.size() > 6) {
+            return null;
+        }
+        
+        // Parse sub note skills
+        for (var skill : req.getSubNoteSkills()) {
+            build.getSubNoteSkills().add(skill.getTid(), skill.getQty());
+        }
+        
+        // Limit max sub notes to 100
+        int skillCount = build.getSubNoteSkills().values().intStream().sum();
+        if (skillCount > 100) {
+            return null;
+        }
+        
+        // Add sub notes from support discs
+        for (int i = 3; i < discs.size(); i++) {
+            var disc = discs.get(i);
+            
+            var subNoteData = disc.getSubNoteSkillDef();
+            if (subNoteData != null) {
+                build.getSubNoteSkills().add(subNoteData.getItems());
+            }
+        }
+        
+        // Set name
+        var name = req.getName();
+        
+        if (name != null) {
+            build.setName(name);
+        }
+        
+        // Set characters and discs
+        build.setChars(characters);
+        build.setDiscs(discs);
+        
+        // Clear character potential cache
+        build.getCharPots().clear();
+        
+        for (int charId : build.getCharIds()) {
+            build.getCharPots().put(charId, 0);
+        }
+        
+        // Add potentials to character potential cache
+        var it = build.getPotentials().iterator();
+        
+        while (it.hasNext()) {
+            var potential = it.next();
+            
+            var data = GameData.getPotentialDataTable().get(potential.getIntKey());
+            if (data == null || !build.getCharPots().containsKey(data.getCharId())) {
+                it.remove();
+                continue;
+            }
+            
+            build.getCharPots().add(data.getCharId(), 1);
+        }
+        
+        // Reset secondary skills
+        build.refreshSecondarySkills();
+        
+        // Calculate score
+        build.calculateScore();
+        
+        // Update seen potentials
+        this.updateSeenPotentials(build);
+        
+        // Add build to the player
+        this.addBuild(build);
+        
+        // Consume express passes
+        var change = this.getPlayer().getInventory().removeItem(GameConstants.TOWER_EXPRESS_PASS_ID, 2);
+        
+        // Success
+        return change.setExtraData(build);
+    }
+    
     // Seen potentials
     
     public void updateSeenPotentials(StarTowerBuild build) {
@@ -546,7 +704,7 @@ public class StarTowerManager extends PlayerManager {
             // Check if the player has any express pass
             if (this.getPlayer().getInventory().hasItem(29, 1)) {
                 expressItemId = 29;
-            } else if (this.getPlayer().getInventory().hasItem(30, 1)) {
+            } else if (this.getPlayer().getInventory().hasItem(GameConstants.TOWER_EXPRESS_PASS_ID, 1)) {
                 expressItemId = 30;
             } else {
                 return null;
