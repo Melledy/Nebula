@@ -20,8 +20,18 @@ public class DataTable<T> implements Iterable<T> {
     @SuppressWarnings("unchecked")
     public void add(Object res) {
         if (res instanceof BaseDef r) {
-            this.map.put(r.getId(), (T) res);
+            int key = r.getId();
+            
+            if (r.hasSecondaryKey()) {
+                key = (key << 16) + r.getSecondaryId();
+            }
+            
+            this.map.put(key, (T) res);
         }
+    }
+    
+    public boolean contains(int id) {
+        return this.map.containsKey(id);
     }
     
     public int size() {
@@ -35,6 +45,10 @@ public class DataTable<T> implements Iterable<T> {
      */
     public T get(int id) {
         return this.map.get(id);
+    }
+    
+    public T get(int id, int secondaryId) {
+        return this.map.get((id << 16) + secondaryId);
     }
 
     /**

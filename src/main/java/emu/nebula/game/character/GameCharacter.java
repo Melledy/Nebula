@@ -1,6 +1,7 @@
 package emu.nebula.game.character;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 import org.bson.Document;
@@ -15,6 +16,8 @@ import dev.morphia.annotations.PreLoad;
 import emu.nebula.GameConstants;
 import emu.nebula.Nebula;
 import emu.nebula.data.GameData;
+import emu.nebula.data.resources.CharItemExpDef;
+import emu.nebula.data.resources.CharRaritySequenceDef;
 import emu.nebula.data.resources.CharacterArchiveDef;
 import emu.nebula.data.resources.CharacterDef;
 import emu.nebula.data.resources.TalentGroupDef;
@@ -265,8 +268,38 @@ public class GameCharacter implements GameDatabaseObject {
         return changes.setSuccess(true);
     }
     
+    private CharRaritySequenceDef getRaritySequence(int advanceLvl) {
+        for (var sequence : GameData.getCharRaritySequenceDataTable()) {
+            if (sequence.getGrade() == this.getData().getGrade() && sequence.getAdvanceLvl() == advanceLvl) {
+                return sequence;
+            }
+        }
+        
+        return null;
+    }
+    
+    private int getWorldClassMaxAdvance() {
+        int maxAdvance = this.getAdvance();
+        int worldClass = this.getPlayer().getLevel();
+        
+        while (true) {
+            var sequence = this.getRaritySequence(maxAdvance + 1);
+            
+            if (sequence == null || worldClass < sequence.getWorldClassLimit()) {
+                return maxAdvance;
+            }
+            
+            maxAdvance++;
+        }
+    }
+    
     public PlayerChangeInfo advance() {
-        // TODO check player level to make sure they can advance this character
+        // Make sure the player's world class allows this advance
+        var sequence = this.getRaritySequence(this.getAdvance() + 1);
+        
+        if (sequence == null || this.getPlayer().getLevel() < sequence.getWorldClassLimit()) {
+            return null;
+        }
         
         // Get advance data
         int advanceId = (this.getData().getAdvanceGroup() * 100) + (this.advance + 1);
@@ -314,6 +347,106 @@ public class GameCharacter implements GameDatabaseObject {
         
         // Success
         return changes.setSuccess(true);
+    }
+    
+    public PlayerChangeInfo advanceAuto(ItemParamMap params) {
+        // Get the highest advance the player's world class allows
+        int targetAdvance = this.getWorldClassMaxAdvance();
+        
+        if (targetAdvance <= this.getAdvance()) {
+            return null;
+        }
+        
+        // Collect the exp item types, cheapest first so that as little exp as possible is wasted
+        var expItems = new ArrayList<CharItemExpDef>();
+        
+        for (var entry : params.entries()) {
+            var data = GameData.getCharItemExpDataTable().get(entry.getIntKey());
+            if (data == null) return null;
+            
+            expItems.add(data);
+        }
+        
+        expItems.sort(Comparator.comparingInt(CharItemExpDef::getExpValue));
+        
+        // Verify that the player has the items
+        if (!this.getPlayer().getInventory().hasItems(params)) {
+            return null;
+        }
+        
+        // Amounts left to use of each exp item
+        var remaining = params.clone();
+        
+        // Track everything we consume
+        var change = new PlayerChangeInfo();
+        int startAdvance = this.getAdvance();
+        
+        // Exp taken from items but not applied yet, and the next item type to take
+        int expPool = 0;
+        int expIndex = 0;
+        
+        while (this.getAdvance() < targetAdvance) {
+            // Level up to this advance's level cap
+            int needed = this.getMaxGainableExp();
+            
+            if (needed > 0) {
+                // Calculate the gold required
+                int gold = (int) Math.ceil(needed * 0.15D);
+                
+                if (!this.getPlayer().getInventory().hasItem(GameConstants.GOLD_ITEM_ID, gold)) {
+                    break;
+                }
+                
+                // Take exp items until we have enough exp for this level cap
+                var used = new ItemParamMap();
+                
+                while (expPool < needed && expIndex < expItems.size()) {
+                    var item = expItems.get(expIndex);
+                    int available = remaining.get(item.getItemId());
+                    
+                    if (available <= 0) {
+                        expIndex++;
+                        continue;
+                    }
+                    
+                    remaining.add(item.getItemId(), -1);
+                    used.add(item.getItemId(), 1);
+                    expPool += item.getExpValue();
+                }
+                
+                // Stop if we still don't have enough exp
+                if (expPool < needed) {
+                    break;
+                }
+                
+                // Consume the exp items and gold
+                this.getPlayer().getInventory().removeItems(used, change);
+                this.getPlayer().getInventory().removeItem(GameConstants.GOLD_ITEM_ID, gold, change);
+                
+                // Add exp
+                this.addExp(needed);
+                expPool -= needed;
+            }
+            
+            // Stop if we didn't reach the level cap
+            if (this.getLevel() < this.getMaxLevel()) {
+                break;
+            }
+            
+            // Advance
+            var advanceChange = this.advance();
+            if (advanceChange == null) break;
+            
+            change.add(advanceChange);
+        }
+        
+        // Fail if nothing happened
+        if (this.getAdvance() == startAdvance && change.isEmpty()) {
+            return null;
+        }
+        
+        // Success
+        return change.setSuccess(true);
     }
     
     public PlayerChangeInfo upgradeSkill(int index) {

@@ -6,8 +6,25 @@ import emu.nebula.util.JsonUtils;
 
 public abstract class BaseDef implements Comparable<BaseDef> {
 
+    /**
+     * Main key for this resource in it's data table
+     */
     public abstract int getId();
 
+    /**
+     * Seconday key for this resource in it's data table. Requires hasSecondaryKey() to be true.
+     */
+    public int getSecondaryId() {
+        return 0;
+    }
+    
+    public boolean hasSecondaryKey() {
+        return false;
+    }
+
+    /**
+     * Called when this resource is loaded
+     */
     public void onLoad() {
 
     }

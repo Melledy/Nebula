@@ -1,5 +1,8 @@
 package emu.nebula.game.character;
 
+import java.util.ArrayList;
+import java.util.Comparator;
+
 import org.bson.types.ObjectId;
 
 import dev.morphia.annotations.Entity;
@@ -9,6 +12,8 @@ import emu.nebula.GameConstants;
 import emu.nebula.Nebula;
 import emu.nebula.data.GameData;
 import emu.nebula.data.resources.DiscDef;
+import emu.nebula.data.resources.DiscItemExpDef;
+import emu.nebula.data.resources.DiscPromoteLimitDef;
 import emu.nebula.data.resources.SubNoteSkillPromoteGroupDef;
 import emu.nebula.database.GameDatabaseObject;
 import emu.nebula.game.achievement.AchievementCondition;
@@ -195,8 +200,40 @@ public class GameDisc implements GameDatabaseObject {
         return change.setSuccess(true);
     }
     
+    private DiscPromoteLimitDef getPromoteLimit(int phase) {
+        int rarity = GameData.getItemDataTable().get(this.getDiscId()).getRarity();
+        
+        for (var limit : GameData.getDiscPromoteLimitDataTable()) {
+            if (limit.getRarity() == rarity && limit.getPhase() == phase) {
+                return limit;
+            }
+        }
+        
+        return null;
+    }
+    
+    private int getWorldClassMaxPhase() {
+        int maxPhase = this.getPhase();
+        int worldClass = this.getPlayer().getLevel();
+        
+        while (true) {
+            var limit = this.getPromoteLimit(maxPhase + 1);
+            
+            if (limit == null || worldClass < limit.getWorldClassLimit()) {
+                return maxPhase;
+            }
+            
+            maxPhase++;
+        }
+    }
+    
     public PlayerChangeInfo promote() {
-        // TODO check player level to make sure they can advance this disc
+        // Make sure the player's world class allows this promotion
+        var limit = this.getPromoteLimit(this.getPhase() + 1);
+        
+        if (limit == null || this.getPlayer().getLevel() < limit.getWorldClassLimit()) {
+            return null;
+        }
         
         // Get promote data
         int phaseId = (this.getData().getPromoteGroupId() * 1000) + (this.phase + 1);
@@ -222,6 +259,106 @@ public class GameDisc implements GameDatabaseObject {
         
         // Trigger quest/achievement
         this.getPlayer().trigger(AchievementCondition.DiscPromoteTotal, 1);
+        
+        // Success
+        return change.setSuccess(true);
+    }
+    
+    public PlayerChangeInfo promoteAuto(ItemParamMap params) {
+        // Get the highest phase the player's world class allows
+        int targetPhase = this.getWorldClassMaxPhase();
+        
+        if (targetPhase <= this.getPhase()) {
+            return null;
+        }
+        
+        // Collect the exp item types, cheapest first so that as little exp as possible is wasted
+        var expItems = new ArrayList<DiscItemExpDef>();
+        
+        for (var entry : params.entries()) {
+            var data = GameData.getDiscItemExpDataTable().get(entry.getIntKey());
+            if (data == null) return null;
+            
+            expItems.add(data);
+        }
+        
+        expItems.sort(Comparator.comparingInt(DiscItemExpDef::getExp));
+        
+        // Verify that the player has the items
+        if (!this.getPlayer().getInventory().hasItems(params)) {
+            return null;
+        }
+        
+        // Amounts left to use of each exp item
+        var remaining = params.clone();
+        
+        // Track everything we consume
+        var change = new PlayerChangeInfo();
+        int startPhase = this.getPhase();
+        
+        // Exp taken from items but not applied yet, and the next item type to take
+        int expPool = 0;
+        int expIndex = 0;
+        
+        while (this.getPhase() < targetPhase) {
+            // Level up to this phase's level cap
+            int needed = this.getMaxGainableExp();
+            
+            if (needed > 0) {
+                // Calculate the gold required
+                int gold = (int) Math.ceil(needed * 0.25D);
+                
+                if (!this.getPlayer().getInventory().hasItem(GameConstants.GOLD_ITEM_ID, gold)) {
+                    break;
+                }
+                
+                // Take exp items until we have enough exp for this level cap
+                var used = new ItemParamMap();
+                
+                while (expPool < needed && expIndex < expItems.size()) {
+                    var item = expItems.get(expIndex);
+                    int available = remaining.get(item.getItemId());
+                    
+                    if (available <= 0) {
+                        expIndex++;
+                        continue;
+                    }
+                    
+                    remaining.add(item.getItemId(), -1);
+                    used.add(item.getItemId(), 1);
+                    expPool += item.getExp();
+                }
+                
+                // Stop if we still don't have enough exp
+                if (expPool < needed) {
+                    break;
+                }
+                
+                // Consume the exp items and gold
+                this.getPlayer().getInventory().removeItems(used, change);
+                this.getPlayer().getInventory().removeItem(GameConstants.GOLD_ITEM_ID, gold, change);
+                
+                // Add exp
+                this.addExp(needed);
+                expPool -= needed;
+            }
+            
+            // Stop if we didn't reach the level cap
+            if (this.getLevel() < this.getMaxLevel()) {
+                break;
+            }
+            
+            // Promote
+            var promoteChange = this.promote();
+            if (promoteChange == null) break;
+            
+            change.add(promoteChange);
+        }
+        
+        // Fail if nothing happened
+        if (this.getPhase() == startPhase && change.isEmpty()) {
+            return null;
+        }
         
         // Success
         return change.setSuccess(true);
