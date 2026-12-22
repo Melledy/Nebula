@@ -15,7 +15,7 @@ public class HandlerPlayerHeadIconSetReq extends NetHandler {
         var req = PlayerHeadIconSetReq.parseFrom(message);
         
         // Set head icon
-        boolean result = session.getPlayer().editHeadIcon(req.getHeadIcon());
+        boolean result = session.getPlayer().editHeadIcon(req.getHeadIcon(), req.getAvatarFrame());
         
         // Encode and send
         return session.encodeMsg(result ? NetMsgId.player_head_icon_set_succeed_ack : NetMsgId.player_head_icon_set_failed_ack);

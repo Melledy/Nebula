@@ -39,6 +39,7 @@ public class Inventory extends PlayerManager implements GameDatabaseObject {
     // Database persistent data
     private IntSet extraSkins;
     private IntSet headIcons;
+    private IntSet avatarFrames;
     private IntSet titles;
     private IntSet honorList;
     
@@ -70,6 +71,7 @@ public class Inventory extends PlayerManager implements GameDatabaseObject {
         
         this.extraSkins = new IntOpenHashSet();
         this.headIcons = new IntOpenHashSet();
+        this.avatarFrames = new IntOpenHashSet();
         this.titles = new IntOpenHashSet();
         this.honorList = new IntOpenHashSet();
         
@@ -236,6 +238,42 @@ public class Inventory extends PlayerManager implements GameDatabaseObject {
         return true;
     }
     
+    public IntCollection getAllAvatarFrames() {
+        return this.getAvatarFrames();
+    }
+
+    public boolean hasAvatarFrame(int id) {
+        // Get avatar frame data
+        if (GameData.getPlayerHeadFrameDataTable().get(id) == null) {
+            return false;
+        }
+
+        // Check to make sure we own this avatar frame
+        return this.getAvatarFrames().contains(id);
+    }
+
+    public boolean addAvatarFrame(int id) {
+        // Make sure we are not adding duplicates
+        if (this.getAvatarFrames().contains(id)) {
+            return false;
+        }
+        
+        // Make sure head frame exists and is valid
+        var data = GameData.getPlayerHeadFrameDataTable().get(id);
+        if (data == null || data.isIsLockShow()) {
+            return false;
+        }
+
+        // Add
+        this.getAvatarFrames().add(id);
+
+        // Save to database
+        Nebula.getGameDatabase().addToSet(this, this.getUid(), "avatarFrames", id);
+
+        // Success
+        return true;
+    }
+
     public boolean addTitle(int id) {
         // Make sure we are not adding duplicates
         if (this.getTitles().contains(id)) {
@@ -639,6 +677,24 @@ public class Inventory extends PlayerManager implements GameDatabaseObject {
                     // Client head-page state/red-dot updates are driven by proto.HeadIcon
                     // in ChangeInfo, not by a generic proto.Item entry.
                     var proto = HeadIcon.newInstance()
+                            .setTid(id);
+
+                    change.add(proto);
+                }
+            }
+            case AvatarFrame -> {
+                // Cannot remove avatar frames
+                if (amount <= 0) {
+                    break;
+                }
+
+                // Ensure the avatar frame exists in data
+                if (GameData.getPlayerHeadFrameDataTable().get(id) == null) {
+                    break;
+                }
+
+                if (this.addAvatarFrame(id)) {
+                    var proto = AvatarFrame.newInstance()
                             .setTid(id);
 
                     change.add(proto);
@@ -1296,6 +1352,11 @@ public class Inventory extends PlayerManager implements GameDatabaseObject {
 
         if (this.monthlyCardBuyCount == null) {
             this.monthlyCardBuyCount = new String2IntMap();
+            save = true;
+        }
+
+        if (this.avatarFrames == null) {
+            this.avatarFrames = new IntOpenHashSet();
             save = true;
         }
 

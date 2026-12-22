@@ -50,6 +50,7 @@ public class GameData {
     @Getter private static DataTable<ItemDef> ItemDataTable = new DataTable<>();
     @Getter private static DataTable<ProductionDef> ProductionDataTable = new DataTable<>();
     @Getter private static DataTable<PlayerHeadDef> PlayerHeadDataTable = new DataTable<>();
+    @Getter private static DataTable<PlayerHeadFrameDef> PlayerHeadFrameDataTable = new DataTable<>();
     @Getter private static DataTable<TitleDef> TitleDataTable = new DataTable<>();
     @Getter private static DataTable<HonorDef> HonorDataTable = new DataTable<>();
     @Getter private static DataTable<DropDef> DropDataTable = new DataTable<>();

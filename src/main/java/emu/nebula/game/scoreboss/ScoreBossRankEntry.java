@@ -33,6 +33,7 @@ public class ScoreBossRankEntry implements GameDatabaseObject {
     private String name;
     private int level;
     private int headIcon;
+    private int avatarFrame;
     private int titlePrefix;
     private int titleSuffix;
     private int[] honor;
@@ -82,6 +83,7 @@ public class ScoreBossRankEntry implements GameDatabaseObject {
         this.name = player.getName();
         this.level = player.getLevel();
         this.headIcon = player.getHeadIcon();
+        this.avatarFrame = player.getAvatarFrame();
         this.titlePrefix = player.getTitlePrefix();
         this.titleSuffix = player.getTitleSuffix();
         this.honor = player.getHonor();
@@ -141,6 +143,7 @@ public class ScoreBossRankEntry implements GameDatabaseObject {
                 .setNickName(this.getName())
                 .setWorldClass(this.getLevel())
                 .setHeadIcon(this.getHeadIcon())
+                .setAvatarFrame(this.getAvatarFrame())
                 .setScore(this.getScore())
                 .setTitlePrefix(this.getTitlePrefix())
                 .setTitleSuffix(this.getTitleSuffix())
