@@ -2,7 +2,7 @@ package emu.nebula.server.handlers;
 
 import emu.nebula.net.NetHandler;
 import emu.nebula.net.NetMsgId;
-import emu.nebula.proto.Public.I64;
+import emu.nebula.proto.Public.UI32S;
 import emu.nebula.net.HandlerId;
 import emu.nebula.net.GameSession;
 
@@ -12,10 +12,10 @@ public class HandlerPlayerMusicSetReq extends NetHandler {
     @Override
     public byte[] handle(GameSession session, byte[] message) throws Exception {
         // Parse request
-        var req = I64.parseFrom(message);
+        var req = UI32S.parseFrom(message);
         
-        // Set music
-        boolean success = session.getPlayer().setMusic(req.getValue());
+        // Set music list
+        boolean success = session.getPlayer().setMusicList(req.getValues());
         
         if (success == false) {
             return session.encodeMsg(NetMsgId.player_music_set_failed_ack);

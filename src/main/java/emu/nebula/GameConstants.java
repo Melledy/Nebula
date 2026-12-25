@@ -48,6 +48,7 @@ public class GameConstants {
     // Client limits
     public static final int MAX_FORMATIONS = 6;
     public static final int MAX_SHOWCASE_IDS = 10;
+    public static final int MAX_MUSIC_LIST_SIZE = 20;
     public static final int MAX_BUILDS = 100;
     public static final int MAX_PRESETS = 50;
     public static final int MAX_VITA_PROJECTS = 5;

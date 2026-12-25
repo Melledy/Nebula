@@ -77,6 +77,7 @@ public class Player implements GameDatabaseObject {
     private int titlePrefix;
     private int titleSuffix;
     private long music;
+    private int[] musicList;
     private int[] honor;
     private int[] showChars;
     private int[] boards;
@@ -164,6 +165,7 @@ public class Player implements GameDatabaseObject {
         this.honor = new int[3];
         this.showChars = new int[3];
         this.boards = new int[] {410301};
+        this.musicList = new int[0];
         
         this.level = 1;
         this.energy = 240;
@@ -366,17 +368,25 @@ public class Player implements GameDatabaseObject {
         return true;
     }
     
-    public boolean setMusic(long id) {
-        // Make sure we own the disc
-        if (id != 0 && !this.getCharacters().hasDisc((int) id)) {
+    public boolean setMusicList(RepeatedInt ids) {
+        // Length check
+        if (ids.length() > GameConstants.MAX_MUSIC_LIST_SIZE) {
             return false;
         }
         
+        // Make sure we own the discs. Some lobby tracks are not discs, so other ids are allowed
+        for (int id : ids) {
+            if (GameData.getDiscDataTable().contains(id) && !this.getCharacters().hasDisc(id)) {
+                return false;
+            }
+        }
+        
         // Set main menu music
-        this.music = id;
+        this.musicList = ids.toArray();
+        this.music = this.musicList.length > 0 ? this.musicList[0] : 0;
         
         // Update in database
-        Nebula.getGameDatabase().update(this, this.getUid(), "music", this.getMusic());
+        Nebula.getGameDatabase().update(this, this.getUid(), "musicList", this.getMusicList(), "music", this.getMusic());
         
         // Success
         return true;
@@ -1312,6 +1322,13 @@ public class Player implements GameDatabaseObject {
         // Add board ids
         for (int boardId : this.getBoards()) {
             proto.addBoard(boardId);
+        }
+
+        // Add music list, older accounts only have a single music id saved
+        if (this.musicList != null) {
+            proto.addAllMusicList(this.musicList);
+        } else if (this.music > 0) {
+            proto.addMusicList((int) this.music);
         }
         
         // Quests
