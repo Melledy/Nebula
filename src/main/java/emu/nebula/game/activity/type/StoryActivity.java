@@ -102,8 +102,10 @@ public class StoryActivity extends GameActivity {
             // Set changed flag
             hasChanged = true;
             
-            // Add rewards
-            this.getPlayer().getInventory().addItems(story.getRewards(), change);
+            // Add rewards, unless they were already claimed through the story archive
+            if (!this.getPlayer().getStoryManager().hasArchiveStory(this.getChapterId(), story.getId())) {
+                this.getPlayer().getInventory().addItems(story.getRewards(), change);
+            }
         }
         
         // Add evidences
