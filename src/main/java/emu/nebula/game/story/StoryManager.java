@@ -10,13 +10,18 @@ import emu.nebula.Nebula;
 import emu.nebula.data.GameData;
 import emu.nebula.database.GameDatabaseObject;
 import emu.nebula.game.achievement.AchievementCondition;
+import emu.nebula.game.activity.type.StoryActivity;
+import emu.nebula.game.activity.type.StoryActivity.ActivityStoryInfo;
 import emu.nebula.game.player.Player;
 import emu.nebula.game.player.PlayerChangeInfo;
 import emu.nebula.game.player.PlayerManager;
 import emu.nebula.net.NetMsgId;
+import emu.nebula.proto.ActivityStorySettleOuterClass.ActivityStorySettle;
 import emu.nebula.proto.PlayerData.PlayerInfo;
+import emu.nebula.proto.Public.ActivityStoryChapter;
 import emu.nebula.proto.Public.HandbookInfo;
 import emu.nebula.proto.Public.Story;
+import emu.nebula.proto.Public.UseBuild;
 import emu.nebula.proto.StorySett.StorySettle;
 import emu.nebula.util.Bitset;
 import it.unimi.dsi.fastutil.ints.Int2IntMap;
@@ -25,6 +30,7 @@ import it.unimi.dsi.fastutil.ints.IntOpenHashSet;
 import it.unimi.dsi.fastutil.ints.IntSet;
 
 import lombok.Getter;
+import lombok.Setter;
 import us.hebi.quickbuf.RepeatedInt;
 import us.hebi.quickbuf.RepeatedMessage;
 
@@ -40,6 +46,7 @@ public class StoryManager extends PlayerManager implements GameDatabaseObject {
     
     // Note: Story options are seperate from regular story ids to save database space, since most stories do not have options
     private Map<Integer, StoryOptionLog> options;
+    private Map<Integer, ArchiveChapterData> archiveChapters;
     
     // Current story
     private transient int storyId;
@@ -56,6 +63,7 @@ public class StoryManager extends PlayerManager implements GameDatabaseObject {
         this.completedSets = new Int2IntOpenHashMap();
         this.evidences = new IntOpenHashSet();
         this.options = new HashMap<>();
+        this.archiveChapters = new HashMap<>();
         
         this.save();
     }
@@ -252,6 +260,122 @@ public class StoryManager extends PlayerManager implements GameDatabaseObject {
         }
     }
     
+    // Archived Event Stories
+
+    /** Accepts a chapter id (10104) or an activity id (1010402). Returns 0 if the chapter doesn't exist. */
+    public int resolveArchiveChapterId(int id) {
+        int chapterId = id > 100000 ? id / 100 : id;
+        return GameData.getActivityStoryChapterDataTable().get(chapterId * 100 + 2) != null ? chapterId : 0;
+    }
+
+    private StoryActivity getLiveStoryActivity(int chapterId) {
+        return this.getPlayer().getActivityManager().getActivity(StoryActivity.class, chapterId * 100 + 2);
+    }
+
+    public boolean hasArchiveStory(int chapterId, int storyId) {
+        var chapter = this.archiveChapters.get(chapterId);
+        return chapter != null && chapter.getStories().containsKey(storyId);
+    }
+
+    private void saveArchiveChapter(int chapterId, ArchiveChapterData chapter) {
+        Nebula.getGameDatabase().update(this, this.getPlayerUid(), "archiveChapters." + chapterId, chapter);
+    }
+
+    public ActivityStoryChapter getArchiveChapterProto(int activityOrChapterId) {
+        int chapterId = this.resolveArchiveChapterId(activityOrChapterId);
+        if (chapterId == 0) {
+            return null;
+        }
+
+        var data = this.archiveChapters.getOrDefault(chapterId, new ArchiveChapterData());
+        var proto = data.toProto();
+
+        // Merge in progress from the event if it is still running
+        var active = this.getLiveStoryActivity(chapterId);
+        if (active != null) {
+            if (data.getBuildId() == 0) {
+                proto.setBuild(UseBuild.newInstance().setBuildId(active.getBuildId()).setTypeValue(1));
+            }
+
+            for (int id : active.getEvidences()) {
+                if (!data.getEvidences().contains(id)) {
+                    proto.addEvidences(id);
+                }
+            }
+
+            for (var info : active.getStories().values()) {
+                if (!data.getStories().containsKey(info.getId())) {
+                    proto.addStories(info.toProto());
+                }
+            }
+        }
+
+        return proto;
+    }
+
+    public boolean applyArchiveStory(int activityOrChapterId, int storyId, UseBuild build) {
+        int chapterId = this.resolveArchiveChapterId(activityOrChapterId);
+        var story = GameData.getActivityStoryDataTable().get(storyId);
+
+        if (story == null || story.getChapterId() != chapterId) {
+            return false;
+        }
+
+        if (build.getBuildId() != 0) {
+            var chapter = this.archiveChapters.computeIfAbsent(chapterId, k -> new ArchiveChapterData());
+            chapter.setBuildId(build.getBuildId());
+            chapter.setBuildType(build.getTypeValue());
+            this.saveArchiveChapter(chapterId, chapter);
+        }
+
+        return true;
+    }
+
+    public PlayerChangeInfo settleArchiveStory(int activityOrChapterId, Iterable<ActivityStorySettle> list, RepeatedInt evidences) {
+        int chapterId = this.resolveArchiveChapterId(activityOrChapterId);
+        if (chapterId == 0) {
+            return null;
+        }
+
+        var change = new PlayerChangeInfo();
+        var chapter = this.archiveChapters.computeIfAbsent(chapterId, k -> new ArchiveChapterData());
+        var active = this.getLiveStoryActivity(chapterId);
+
+        for (var settle : list) {
+            var story = GameData.getActivityStoryDataTable().get(settle.getStoryId());
+            if (story == null || story.getChapterId() != chapterId) {
+                continue;
+            }
+
+            // The running event pays the same reward, so only pay if neither side has cleared this story
+            boolean firstClear = !chapter.getStories().containsKey(story.getId())
+                    && (active == null || !active.getStories().containsKey(story.getId()));
+            var info = chapter.getStories().computeIfAbsent(story.getId(), ActivityStoryInfo::new);
+
+            // Major choices are bit flags that accumulate over replays
+            for (var option : settle.getMajor()) {
+                int prev = info.getMajor() == null ? 0 : info.getMajor().get(option.getGroup());
+                info.addMajor(option.getGroup(), prev | option.getChoice());
+            }
+
+            for (var option : settle.getPersonality()) {
+                info.addPersonality(option.getGroup(), option.getChoice());
+            }
+
+            if (firstClear) {
+                this.getPlayer().getInventory().addItems(story.getRewards(), change);
+            }
+        }
+
+        for (int id : evidences) {
+            chapter.getEvidences().add(id);
+        }
+
+        this.saveArchiveChapter(chapterId, chapter);
+
+        return change;
+    }
+
     // Database fixes
     
     @PostLoad
@@ -269,10 +393,42 @@ public class StoryManager extends PlayerManager implements GameDatabaseObject {
             this.options = new HashMap<>();
             save = true;
         }
+
+        if (this.archiveChapters == null) {
+            this.archiveChapters = new HashMap<>();
+            save = true;
+        }
         
         // Save to database
         if (save) {
             this.save();
+        }
+    }
+
+    @Getter
+    @Setter
+    @Entity(useDiscriminator = false)
+    public static class ArchiveChapterData {
+        private Map<Integer, ActivityStoryInfo> stories = new HashMap<>();
+        private IntSet evidences = new IntOpenHashSet();
+        private long buildId;
+        private int buildType;
+
+        public ActivityStoryChapter toProto() {
+            var proto = ActivityStoryChapter.newInstance()
+                    .setBuild(UseBuild.newInstance()
+                            .setBuildId(this.buildId)
+                            .setTypeValue(this.buildType > 0 ? this.buildType : 1));
+
+            for (int id : this.evidences) {
+                proto.addEvidences(id);
+            }
+
+            for (var info : this.stories.values()) {
+                proto.addStories(info.toProto());
+            }
+
+            return proto;
         }
     }
 }
